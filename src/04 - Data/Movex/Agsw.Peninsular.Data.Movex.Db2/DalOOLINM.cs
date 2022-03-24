@@ -21,50 +21,6 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 
 		public DalOOLINM() { }
 
-		public List<OOLINM> GetByCono(decimal cono, string orno)
-		{
-			var rows = new List<OOLINM>();
-			var connection = new OdbcConnection(Settings.ConnectionString);
-
-			connection.Open();
-
-			var command = new OdbcCommand
-			{
-				Connection = connection,
-				CommandType = System.Data.CommandType.Text,
-				CommandText = @"SELECT OMCONO, OMORNO, OMPONR, OMPOSX, OMPOTR, OMDIEX, OMOBMR, OMRGDT, OMRGTM, OMCHNO, OMCHID
-                                FROM PDLBDTA.OOLINM 
-                                WHERE OMCONO = ? AND OMORNO= ?"
-			};
-
-			command.Parameters.AddWithValue("@Cono", cono);
-			command.Parameters.AddWithValue("@Orno", orno);
-
-			var reader = command.ExecuteReader();
-			while (reader.Read())
-			{
-				rows.Add(new OOLINM
-				{
-					OMCONO = reader.IsDBNull(0) == false ? reader.GetDecimal(0) : decimal.Zero,
-					OMORNO = reader.IsDBNull(1) == false ? reader.GetString(1).Trim() : null,
-					OMPONR = reader.IsDBNull(2) == false ? reader.GetDecimal(2) : decimal.Zero,
-					OMPOSX = reader.IsDBNull(3) == false ? reader.GetDecimal(3) : decimal.Zero,
-					OMPOTR = reader.IsDBNull(4) == false ? reader.GetDecimal(4) : decimal.Zero,
-					OMDIEX = reader.IsDBNull(5) == false ? reader.GetDecimal(5) : decimal.Zero,
-					OMOBMR = reader.IsDBNull(6) == false ? reader.GetString(6).Trim() : null,
-					OMRGDT = reader.IsDBNull(7) == false ? reader.GetDecimal(7) : decimal.Zero,
-					OMRGTM = reader.IsDBNull(8) == false ? reader.GetDecimal(8) : decimal.Zero,
-					OMLMDT = reader.IsDBNull(9) == false ? reader.GetDecimal(9) : decimal.Zero,
-					OMCHNO = reader.IsDBNull(10) == false ? reader.GetDecimal(10) : decimal.Zero,
-					OMCHID = reader.IsDBNull(11) == false ? reader.GetString(11).Trim() : null,
-				});
-			}
-
-			connection.Close();
-
-			return rows;
-		}
-
 		public int Insert(OOLINM entity)
 		{
 			var connection = new OdbcConnection(Settings.ConnectionString);
@@ -79,8 +35,6 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 				OMOBMR, OMRGDT, OMRGTM, OMLMDT, OMCHNO, OMCHID)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
 			};
-
-
 
 			command.Parameters.AddWithValue("@OMCONO", entity.OMCONO);
 			command.Parameters.AddWithValue("@OMORNO", entity.OMORNO);

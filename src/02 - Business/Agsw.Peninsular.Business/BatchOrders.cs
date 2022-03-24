@@ -372,6 +372,8 @@ namespace Agsw.Peninsular.Business
 
 										//	if (!string.IsNullOrEmpty(line.Observations))
 										//	{
+										if (line.Observations.Length > 14)
+											line.Observations = line.Observations.Substring(0, 14);
 
 										_dalOOLINM.Insert(new OOLINM
 										{
@@ -381,7 +383,7 @@ namespace Agsw.Peninsular.Business
 											OMPOSX = decimal.Zero,
 											OMPOTR = 0,
 											OMDIEX = decimal.Zero,
-											OMOBMR = line.Observations.Substring(0, 14),
+											OMOBMR = line.Observations,
 											OMRGDT = decimal.Parse(DateTime.Today.ToString("yyyyMMdd")),
 											OMRGTM = decimal.Zero,
 											OMLMDT = decimal.Parse(DateTime.Today.ToString("yyyyMMdd")),

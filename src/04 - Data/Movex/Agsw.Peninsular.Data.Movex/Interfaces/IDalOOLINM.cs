@@ -13,7 +13,6 @@ namespace Agsw.Peninsular.Data.Movex.Interfaces
 {
 	public interface IDalOOLINM
 	{
-		List<OOLINM> GetByCono(decimal cono, string orno);
 		int Insert(OOLINM entity);
 	}
 }
