@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Configurations>Debug;Release;TeamCity</Configurations>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Insurances\**" />
+    <EmbeddedResource Remove="Insurances\**" />
+    <None Remove="Insurances\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Agsw.Peninsular.Api.Common.Server\Agsw.Peninsular.Api.Common.Server.csproj" />
+  </ItemGroup>
+</Project>

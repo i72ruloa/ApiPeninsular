@@ -1,0 +1,86 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <!--<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>-->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <TieredCompilation>true</TieredCompilation>
+    <LangVersion>7.3</LangVersion>
+    <Configurations>Debug;Release;TeamCity</Configurations>
+    <UserSecretsId>18ecb197-7180-4289-a037-bbae1e5fe86a</UserSecretsId>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DocumentationFile>bin\Debug\netcoreapp2.2\Agsw.Findandgo.Api.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DocumentationFile>bin\Release\netcoreapp2.2\Agsw.Findandgo.Api.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='TeamCity|AnyCPU'">
+    <DocumentationFile>bin\Release\netcoreapp2.2\Agsw.Findandgo.Api.xml</DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="banner.bnn" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.All" />
+    <PackageReference Include="Microsoft.AspNetCore.Server.Kestrel.Transport.Libuv" Version="2.2.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="4.0.1" />
+    <PackageReference Include="TWCore" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Cache" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Cache.Client" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Messaging" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Messaging.RabbitMQ" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Messaging.Redis" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Net.HttpServer" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Net.Rpc" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Net.Rpc.Messaging" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Reflection" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Serialization.PWSerializer" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Serialization.NSerializer" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Services" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Triggers" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Web" Version="2.1.181-beta5" />
+  </ItemGroup>
+  <ItemGroup>
+    <DotNetCliToolReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Tools" Version="2.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="banner.bnn" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\05 - Storages\Agsw.Peninsular.Storages\Agsw.Peninsular.Storages.csproj" />
+    <ProjectReference Include="..\Agsw.Peninsular.Api.Common.Server\Agsw.Peninsular.Api.Common.Server.csproj" />
+    <ProjectReference Include="..\Agsw.Peninsular.Api.Common\Agsw.Peninsular.Api.Common.csproj" />
+    <ProjectReference Include="..\Agsw.Peninsular.Api.Configuration\Agsw.Peninsular.Api.Configuration.csproj" />
+    <ProjectReference Include="..\Agsw.Peninsular.Api.Controllers\Agsw.Peninsular.Api.Controllers.csproj" />
+    <ProjectReference Include="..\Agsw.Peninsular.Api.Mappers\Agsw.Peninsular.Api.Mappers.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Agsw.Peninsular.Api.config.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Autocomplete.es.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="pilato.es.pfx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="settings\caches.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="settings\injector.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="settings\queues.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="settings\settings.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

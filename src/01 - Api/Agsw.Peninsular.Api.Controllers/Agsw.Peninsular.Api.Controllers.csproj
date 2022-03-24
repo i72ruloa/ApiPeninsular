@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Configurations>Debug;Release;TeamCity</Configurations>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DocumentationFile>bin\Debug\netcoreapp2.2\Agsw.Findandgo.Api.Controllers.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DocumentationFile>bin\Release\netcoreapp2.2\Agsw.Findandgo.Budget.Api.Controllers.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='TeamCity|AnyCPU'">
+    <DocumentationFile>bin\Release\netcoreapp2.2\Agsw.Findandgo.Budget.Api.Controllers.xml</DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Formatters.Xml" Version="2.2.0" />
+    <PackageReference Include="TWCore" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Cache" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Cache.Client" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Messaging" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Messaging.RabbitMQ" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Net.Rpc" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Net.Rpc.Messaging" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Reflection" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Serialization.NSerializer" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Services" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Triggers" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Web" Version="2.1.181-beta5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\02 - Business\Agsw.Peninsular.Business\Agsw.Peninsular.Business.csproj" />
+    <ProjectReference Include="..\..\03 - Models\Agsw.Peninsular.Models.Enums\Agsw.Peninsular.Models.Enums.csproj" />
+    <ProjectReference Include="..\..\03 - Models\Agsw.Peninsular.Models\Agsw.Peninsular.Models.csproj" />
+    <ProjectReference Include="..\Agsw.Peninsular.Api.Common.Server\Agsw.Peninsular.Api.Common.Server.csproj" />
+    <ProjectReference Include="..\Agsw.Peninsular.Api.Common\Agsw.Peninsular.Api.Common.csproj" />
+  </ItemGroup>
+</Project>

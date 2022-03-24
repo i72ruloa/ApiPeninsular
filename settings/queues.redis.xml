@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<QueuesConfiguration>
+
+  <QueueConfig Name="Agsw.Peninsular.Data.Backend.Service">
+    <Types Client="TWCore.Messaging.Redis.RedisQueueClient, TWCore.Messaging.Redis"
+           Server="TWCore.Messaging.Redis.RedisQueueServer, TWCore.Messaging.Redis" />
+    <RawTypes Client="TWCore.Messaging.Redis.RedisQueueRawClient, TWCore.Messaging.Redis"
+              Server="TWCore.Messaging.Redis.RedisQueueRawServer, TWCore.Messaging.Redis" />
+
+    <ClientQueues EnvironmentName="DEV" MachineName="">
+      <SendQueue Route="10.10.1.50" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <RecvQueue Route="10.10.1.50" Name="Agsw.Peninsular.Data.Backend.Service.RESPONSE-{MACHINENAME}" />
+    </ClientQueues>
+    <ClientQueues EnvironmentName="DEV" MachineName="AGSW50, AGSW60, TONYPC, aglinux, tony-pi, AGDEV, AGSW64">
+      <SendQueue Route="127.0.0.1" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <RecvQueue Route="127.0.0.1" Name="Agsw.Peninsular.Data.Backend.Service.RESPONSE-{MACHINENAME}" />
+    </ClientQueues>
+
+    <ServerQueues EnvironmentName="DEV" MachineName="">
+      <RecvQueue Route="10.10.1.50" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+    </ServerQueues>
+    <ServerQueues EnvironmentName="DEV" MachineName="AGSW50, AGSW60, TONYPC, aglinux, tony-pi, AGDEV, AGSW64">
+      <RecvQueue Route="127.0.0.1" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+    </ServerQueues>
+
+    <ClientQueues EnvironmentName="PROD01" MachineName="">
+      <SendQueue Route="127.0.0.1" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <RecvQueue Route="127.0.0.1" Name="Agsw.Peninsular.Data.Backend.Service.RESPONSE-{MACHINENAME}" />
+    </ClientQueues>
+    <ServerQueues EnvironmentName="PROD01" MachineName="">
+      <RecvQueue Route="127.0.0.1" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+    </ServerQueues>
+
+    <ClientQueues EnvironmentName="Docker">
+      <SendQueue Route="{Env:CONFIG_REDIS_URI}" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <RecvQueue Route="{Env:CONFIG_REDIS_URI}" Name="Agsw.Peninsular.Data.Backend.Service.RESPONSE-{MACHINENAME}" />
+    </ClientQueues>
+    <ServerQueues EnvironmentName="Docker">
+      <RecvQueue Route="{Env:CONFIG_REDIS_URI}" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+    </ServerQueues>
+
+    
+    <ClientQueues EnvironmentName="REMOTE">
+      <SendQueue Route="10.10.1.52" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <RecvQueue Route="10.10.1.52" Name="Agsw.Peninsular.Data.Backend.Service.RESPONSE-{MACHINENAME}" />
+    </ClientQueues>
+    <ServerQueues EnvironmentName="REMOTE">
+      <RecvQueue Route="10.10.1.52" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <ClientQueueRouteRebinding Key="10.0.100.13" Value="10.10.1.52" />
+    </ServerQueues>
+    
+    <RequestOptions SerializerMimeType="application/n-binary" CompressorEncodingType="deflate">
+      <ClientSenderOptions MessageExpirationInSec="30" MessagePriority="Normal" UseDeadLetter="true" Recoverable="false" Label="Agsw.Peninsular.Data.Backend.Service REQUEST" />
+      <ServerReceiverOptions ProcessingWaitOnFinalizeInSec="10" MaxSimultaneousMessagesPerQueue="200" SleepOnExceptionInSec="1000" />
+    </RequestOptions>
+
+    <ResponseOptions SerializerMimeType="application/n-binary" CompressorEncodingType="deflate">
+      <ServerSenderOptions MessageExpirationInSec="30" MessagePriority="Normal" Recoverable="false" Label="Agsw.Peninsular.Data.Backend.Service RESPONSE" />
+      <ClientReceiverOptions TimeoutInSec="120">
+        <Param Key="SingleResponseQueue" Value="true" />
+      </ClientReceiverOptions>
+    </ResponseOptions>
+
+  </QueueConfig>
+
+
+</QueuesConfiguration>

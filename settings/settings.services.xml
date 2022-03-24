@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<Settings>
+  <Global>
+    <Items>
+      <Item Key="Core.Discovery.DisableReceive" Value="true" />
+      <!--Log Settings-->
+      <Item Key="Core.Log.Storage.File.Enabled" Value="true" />
+      <Item Key="Core.Log.Storage.File.LogLevel" Value="255" />
+      <Item Key="Core.Log.Storage.Html.Enabled" Value="false" />
+      <Item Key="Core.Log.Storage.Html.LogLevel" Value="255" />
+      <Item Key="Core.Log.Storage.Console.Enabled" Value="true" />
+      <Item Key="Core.Log.Storage.Console.LogLevel" Value="1023" />
+      <Item Key="Core.Log.Storage.Messages.Enabled" Value="true" />
+      <Item Key="Core.Log.Storage.Messages.LogLevel" Value="159" />
+
+      <!--Trace Settings-->
+      <Item Key="Core.Trace.UseAbsolutePath" Value="false" />
+      <Item Key="Core.Trace.Serializer" Value="TWCore.Serialization.NSerializer.NBinarySerializer, TWCore.Serialization.NSerializer" />
+      <Item Key="Core.Trace.Compressor" Value="TWCore.Compression.DeflateCompressor, TWCore" />
+      <Item Key="Core.Trace.Storage.File.Enabled" Value="false" />
+      <Item Key="Core.Trace.Storage.Messages.Enabled" Value="true" />
+
+      <!--Status Settings-->
+      <Item Key="Core.Status.Transport.Http.Enabled" Value="true" />
+      <Item Key="Core.Status.Transport.File.Enabled" Value="false" />
+      <Item Key="Core.Status.Transport.File.Triggers.Periodic.Enabled" Value="true" />
+      <Item Key="Core.Status.Transport.File.Triggers.Periodic.TimeInMinutes" Value="60" />
+      <Item Key="Core.Status.Transport.Messages.Enabled" Value="true" />
+
+      <!--Counters Settings-->
+      <Item Key="Core.Counters.Storage.Console.Enabled" Value="false" />
+      <Item Key="Core.Counters.Storage.Messages.Enabled" Value="true" />
+      
+      <Item Key="BackendDbDal.ConnectionString" Value="Data Source=.;Initial Catalog=AGSW_BACKEND;User Id=sa;Password=genesis;Pooling=True" />
+      <Item Key="Core.Services.Queue.ConfigFile" Value="&lt;&lt;/settings/queues.redis.xml" />
+      <Item Key="Core.Services.Cache.ConfigFile" Value="&lt;&lt;/settings/caches.clients.xml" />
+    </Items>
+    <Overwrite EnvironmentName="DEV" MachineName="">
+      <Item Key="BackendDbDal.ConnectionString" Value="Data Source=10.10.1.52;Initial Catalog=AGSW_BACKEND;User Id=sa;Password=Genesis$13;Pooling=True" />
+      <Item Key="Core.Services.Queue.ConfigFile" Value="&lt;&lt;/settings/queues.redis.xml" />
+    </Overwrite>
+    <Overwrite EnvironmentName="DEV" MachineName="aglinux">
+      <Item Key="BackendDbDal.ConnectionString" Value="Data Source=127.0.0.1;Initial Catalog=AGSW_BACKEND;User Id=sa;Password=ElPatr0n;Pooling=True" />
+      <Item Key="Core.Services.Queue.ConfigFile" Value="&lt;&lt;/settings/queues.redis.xml" />
+    </Overwrite>
+    <Overwrite EnvironmentName="QueryAnalyzer">
+      <Item Key="BackendDbDal.ConnectionString" Value="{Env:CONFIG_BACKEND_CONNECTIONSTRING}" />
+    </Overwrite>
+  </Global>
+
+  <AppSettings Name="Agsw.Peninsular.Budget.Service">
+    <Items>
+      <Item Key="Core.Log.Storage.File.Path" Value="./logs/Agsw.Peninsular.Admin.txt" />
+      <Item Key="Core.Log.Storage.Html.Path" Value="./logs/Agsw.Peninsular.Admin.htm" />
+      <Item Key="Core.Trace.BasePath" Value="./traces" />
+      <Item Key="Core.Status.Transport.File.Path" Value="./status" />
+      <Item Key="Core.Status.Transport.File.Format" Value="Agsw.Peninsular.Admin [STATUS]-{yyyy}-{MM}-{dd}_{HH}-{mm}" />
+      <Item Key="Core.Status.Transport.Http.Port" Value="28903" />
+
+      <Item Key="BackendDbDal.ConnectionString" Value="Data Source=AGSERVER;Initial Catalog=BUDGETS;User Id=sa;Password=genesis;Pooling=True" />
+
+    </Items>
+  </AppSettings>
+
+</Settings>

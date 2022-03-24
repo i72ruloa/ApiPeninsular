@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<CacheSettings>
+
+  <Cache Name="Agsw.Peninsular.Api.Cache.Authorization">
+    <ClientOptions EnvironmentName="PROD01" MachineName="">
+      <Pool SerializerMimeType="application/n-binary" CompressorEncoding="deflate" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="10.10.10.105" />
+          <Param Key="Port" Value="27901" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="10.10.10.107" />
+          <Param Key="Port" Value="27901" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+    <ClientOptions EnvironmentName="Docker">
+      <Pool SerializerMimeType="application/n-binary" CompressorEncoding="deflate" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="{Env:CONFIG_CACHE_SERVER_IP}" />
+          <Param Key="Port" Value="27901" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>    
+    <ClientOptions EnvironmentName="" MachineName="">
+      <Pool SerializerMimeType="application/n-binary" CompressorEncoding="deflate" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead" 
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="10.10.1.201" />
+          <Param Key="Port" Value="27901" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+    <ClientOptions EnvironmentName="DEV" MachineName="aglinux, AGSW60, AGDEV">
+      <Pool SerializerMimeType="application/n-binary" CompressorEncoding="deflate" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="127.0.0.1" />
+          <Param Key="Port" Value="27901" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+    <ClientOptions EnvironmentName="DEV" MachineName="tony-pi,AGSW64">
+      <Pool SerializerMimeType="application/n-binary" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+    <ClientOptions EnvironmentName="REMOTE" MachineName="">
+      <Pool SerializerMimeType="application/n-binary" CompressorEncoding="deflate" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="10.10.1.52" />
+          <Param Key="Port" Value="27901" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+  </Cache>
+
+  <Cache Name="Agsw.Peninsular.Api.Cache.Data">
+    <ClientOptions EnvironmentName="PROD01" MachineName="">
+      <Pool SerializerMimeType="application/n-binary" CompressorEncoding="deflate" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="10.10.10.105" />
+          <Param Key="Port" Value="27902" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="10.10.10.107" />
+          <Param Key="Port" Value="27902" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+    <ClientOptions EnvironmentName="Docker">
+      <Pool SerializerMimeType="application/n-binary" CompressorEncoding="deflate" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="{Env:CONFIG_CACHE_SERVER_IP}" />
+          <Param Key="Port" Value="27902" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+    <ClientOptions EnvironmentName="" MachineName="">
+      <Pool SerializerMimeType="application/n-binary" CompressorEncoding="deflate" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="10.10.1.201" />
+          <Param Key="Port" Value="27902" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+    <ClientOptions EnvironmentName="DEV" MachineName="aglinux, AGSW60, AGDEV">
+      <Pool SerializerMimeType="application/n-binary" CompressorEncoding="deflate" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="127.0.0.1" />
+          <Param Key="Port" Value="27902" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+    <ClientOptions EnvironmentName="DEV" MachineName="tony-pi,AGSW64">
+      <Pool SerializerMimeType="application/n-binary" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+    <ClientOptions EnvironmentName="REMOTE" MachineName="">
+      <Pool SerializerMimeType="application/n-binary" CompressorEncoding="deflate" PingDelay="60000" PingDelayOnError="15000" ReadMode="NormalRead"
+            WriteMode="WritesFirstAndThenAsync" WriteNetworkItemsToMemoryOnGet="true" ForceAtLeastOneNetworkItemEnabled="false">
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Net.RPC.Client.Transports.Default.DefaultTransportClientFactory, TWCore.Net.Rpc" Enabled="true">
+          <Param Key="Host" Value="10.10.1.52" />
+          <Param Key="Port" Value="27902" />
+          <Param Key="SocketsPerClient" Value="3" />
+          <Param Key="SerializerMimeType" Value="application/n-binary" />
+        </PoolItem>
+        <PoolItem Mode="ReadAndWrite" TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="1024" />
+        </PoolItem>
+      </Pool>
+    </ClientOptions>
+  </Cache>
+
+</CacheSettings>

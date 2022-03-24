@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ApiConfiguration>
+	
+  <Environments>
+    <Environment Name="DEV">
+      <IpAddresses>
+        <Accept Value="*" />
+        <Deny Value="10.10.2.50" />
+        <Deny Value="10.10.2.52" />
+      </IpAddresses>
+      
+      <FeaturesFlags>
+        <Feature Name="Feature01" Enabled="false" />
+      </FeaturesFlags>
+
+      <Authorizations>
+        <IpAuthorization
+          Name="Test" MaxRequestsPerDay="25000" EnableStats="true" EnableKeepAlive="true" TransactionMode="Synchronous"
+          EnableTrace="true" Enable="true" DebugInfo="true">
+
+          <ClientInfo Company="900" Division="001" Culture="ES" Currency="EUR" />
+
+          <MappingsGroups>
+            <!--<Item Name="BASIC" />-->
+            <!--<Item Name="BYPASS" />-->
+          </MappingsGroups>
+
+          <ControllersGroups>
+            <Item Name="BATCHORDERS" />
+            <Item Name="DATA" />
+            <Item Name="BUSINESS" />
+          </ControllersGroups>
+
+          <IpAddresses>
+            <Item Value="*" />
+          </IpAddresses>
+
+          <FeaturesFlags>
+            <Feature Name="DisableClientInfoValidation" Enabled="true" />
+          </FeaturesFlags>
+        </IpAuthorization>
+        <KeyAuthorization
+          Name="BatchOrders" Key="c4b72bcf-d75a-4cac-a3af-e6d3876082fb" Secret="mySecret"
+          Hosts="*" TokenExpiration="2880" MaxTokenPerDay="1000000" MaxRequestsPerToken="10000"
+          ValidateHost="true" ValidateMaxTokenPerDay="true"
+          ValidateMaxRequestsPerToken="true" ValidateIpAddress="false" ValidateUserAgent="false" TransactionMode="Synchronous"
+          EnableStats="true" EnableKeepAlive="true" EnableTrace="true" Enable="true" DebugInfo="false">
+
+          <ClientInfo Company="900" Division="001" Culture="ES" Currency="EUR" />
+
+          <MappingsGroups>
+            <!-- <Item Name="BASIC" /> -->
+            <!-- <Item Name="BYPASS" /> -->
+          </MappingsGroups>
+
+          <ControllersGroups>
+            <Item Name="BATCHORDERS" />
+            <Item Name="DATA" />
+            <Item Name="BUSINESS" />
+          </ControllersGroups>
+
+          <IpAddresses>
+            <Item Value="*" />
+            <!--<Accept Value="10.10.1.1" />-->
+          </IpAddresses>
+
+          <DebugInfoClientIpAddresses>
+            <Item Value="*" />
+            <!--<Accept Value="10.10.1.1" />-->
+          </DebugInfoClientIpAddresses>
+          
+          <Schedules>
+            <Item DaysOfWeek="Monday Tuesday Wednesday Thursday Friday Saturday Sunday" StartTime="00:00:00" EndTime="23:59:59" />
+          </Schedules>
+
+        </KeyAuthorization>
+      </Authorizations>
+    </Environment>
+  </Environments>
+  
+  <MappingsGroups>
+  </MappingsGroups>
+
+  <ControllersGroups>
+    <Group Name="BATCHORDERS">
+		<Controller Name="BatchOrdersController" Verbs="POST" AuthorizationRequired="true" />
+	</Group>
+    <Group Name="DATA">
+      <Controller Name="DataController" Verbs="GET, POST" AuthorizationRequired="false" />
+    </Group>
+  </ControllersGroups>
+	
+</ApiConfiguration>

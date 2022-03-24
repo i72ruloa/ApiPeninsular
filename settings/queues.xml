@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<QueuesConfiguration>
+
+
+  <QueueConfig Name="Agsw.Peninsular.Data.Backend.Service">
+    <Types Client="TWCore.Messaging.RabbitMQ.RabbitMQueueClient, TWCore.Messaging.RabbitMQ"
+           Server="TWCore.Messaging.RabbitMQ.RabbitMQueueServer, TWCore.Messaging.RabbitMQ"
+           Admin="TWCore.Messaging.RabbitMQ.RabbitMQueueAdmin, TWCore.Messaging.RabbitMQ" />
+    <RawTypes Client="TWCore.Messaging.RabbitMQ.RabbitMQueueRawClient, TWCore.Messaging.RabbitMQ"
+              Server="TWCore.Messaging.RabbitMQ.RabbitMQueueRawServer, TWCore.Messaging.RabbitMQ"
+              Admin="TWCore.Messaging.RabbitMQ.RabbitMQueueAdmin, TWCore.Messaging.RabbitMQ" />
+
+    <ClientQueues EnvironmentName="DEV" MachineName="">
+      <SendQueue Route="amqp://test:test@10.10.1.50:5672/" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <RecvQueue Route="amqp://test:test@10.10.1.50:5672/" Name="Agsw.Peninsular.Data.Backend.Service.RESPONSE-{MACHINENAME}" />
+    </ClientQueues>
+    <ClientQueues EnvironmentName="DEV" MachineName="AGSW50, AGSW60, aglinux, tony-pi, AGDEV">
+      <SendQueue Route="amqp://cdr:cdr@127.0.0.1:5672/" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <RecvQueue Route="amqp://cdr:cdr@127.0.0.1:5672/" Name="Agsw.Peninsular.Data.Backend.Service.RESPONSE-{MACHINENAME}" />
+    </ClientQueues>
+
+    <ServerQueues EnvironmentName="DEV" MachineName="">
+      <RecvQueue Route="amqp://test:test@10.10.1.50:5672/" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+    </ServerQueues>
+    <ServerQueues EnvironmentName="DEV" MachineName="AGSW50, AGSW60, aglinux, tony-pi, AGDEV">
+      <RecvQueue Route="amqp://cdr:cdr@127.0.0.1:5672/" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+    </ServerQueues>
+
+    <ClientQueues EnvironmentName="PROD01" MachineName="">
+      <SendQueue Route="amqp://QueryAnalyzer:cdrQueryAnalyzer@127.0.0.1:5672/" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <RecvQueue Route="amqp://QueryAnalyzer:cdrQueryAnalyzer@127.0.0.1:5672/" Name="Agsw.Peninsular.Data.Backend.Service.RESPONSE-{MACHINENAME}" />
+    </ClientQueues>
+    <ServerQueues EnvironmentName="PROD01" MachineName="">
+      <RecvQueue Route="amqp://QueryAnalyzer:cdrQueryAnalyzer@127.0.0.1:5672/" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+    </ServerQueues>
+
+    <ClientQueues EnvironmentName="Docker">
+      <SendQueue Route="{Env:CONFIG_RABBIT_BROKER_URI}" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <RecvQueue Route="{Env:CONFIG_RABBIT_BROKER_URI}" Name="Agsw.Peninsular.Data.Backend.Service.RESPONSE-{MACHINENAME}" />
+    </ClientQueues>
+    <ServerQueues EnvironmentName="Docker">
+      <RecvQueue Route="{Env:CONFIG_RABBIT_BROKER_URI}" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+    </ServerQueues>
+
+    
+    <ClientQueues EnvironmentName="REMOTE">
+      <SendQueue Route="amqp://agsw:agsw@10.10.1.52:5672/" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <RecvQueue Route="amqp://agsw:agsw@10.10.1.52:5672/" Name="Agsw.Peninsular.Data.Backend.Service.RESPONSE-{MACHINENAME}" />
+    </ClientQueues>
+    <ServerQueues EnvironmentName="REMOTE">
+      <RecvQueue Route="amqp://agsw:agsw@10.10.1.52:5672/" Name="Agsw.Peninsular.Data.Backend.Service.REQUEST" />
+      <ClientQueueRouteRebinding Key="amqp://agsw:agsw@10.0.100.12:5672/" Value="amqp://agsw:agsw@10.10.1.52:5672/" />
+    </ServerQueues>
+    
+    <RequestOptions SerializerMimeType="application/n-binary" CompressorEncodingType="deflate">
+      <ClientSenderOptions MessageExpirationInSec="30" MessagePriority="Normal" UseDeadLetter="true" Recoverable="false" Label="Agsw.Peninsular.Data.Backend.Service REQUEST" />
+      <ServerReceiverOptions ProcessingWaitOnFinalizeInSec="10" MaxSimultaneousMessagesPerQueue="200" SleepOnExceptionInSec="1000" />
+    </RequestOptions>
+
+    <ResponseOptions SerializerMimeType="application/n-binary" CompressorEncodingType="deflate">
+      <ServerSenderOptions MessageExpirationInSec="30" MessagePriority="Normal" Recoverable="false" Label="Agsw.Peninsular.Data.Backend.Service RESPONSE" />
+      <ClientReceiverOptions TimeoutInSec="120">
+        <Param Key="SingleResponseQueue" Value="true" />
+      </ClientReceiverOptions>
+    </ResponseOptions>
+
+  </QueueConfig>
+
+</QueuesConfiguration>

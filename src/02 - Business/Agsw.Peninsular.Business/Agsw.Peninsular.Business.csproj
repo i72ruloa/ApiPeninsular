@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Configurations>Debug;Release;TeamCity</Configurations>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DocumentationFile>bin\Debug\netcoreapp2.2\Agsw.Findandgo.Business.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DocumentationFile>bin\Release\netcoreapp2.2\Agsw.Findandgo.Budget.Business.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='TeamCity'">
+    <DocumentationFile>bin\Release\netcoreapp2.2\Agsw.Findandgo.Budget.Business.xml</DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Data.Odbc" Version="5.0.0" />
+    <PackageReference Include="TWCore" Version="2.1.181-beta5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\03 - Models\Agsw.Peninsular.Models.Enums\Agsw.Peninsular.Models.Enums.csproj" />
+    <ProjectReference Include="..\..\03 - Models\Agsw.Peninsular.Models\Agsw.Peninsular.Models.csproj" />
+    <ProjectReference Include="..\..\04 - Data\Movex\Agsw.Peninsular.Data.Movex.Db2\Agsw.Peninsular.Data.Movex.Db2.csproj" />
+    <ProjectReference Include="..\..\04 - Data\Movex\Agsw.Peninsular.Data.Movex\Agsw.Peninsular.Data.Movex.csproj" />
+  </ItemGroup>
+</Project>

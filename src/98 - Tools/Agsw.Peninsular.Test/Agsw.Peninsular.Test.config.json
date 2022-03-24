@@ -1,0 +1,12 @@
+﻿{
+  "appSettings": {
+    "Core.DebugMode": true
+  },
+  "Core": {
+    "environmentName": "DEV",
+    "applicationName": "Agsw.QueryAnalyzer.Test",
+    "applicationDisplayName": "Agsw.QueryAnalyzer.Test",
+    "settingsFile": "./settings/settings.xml",
+    "injectorFile": "./settings/injector.xml"
+  }
+}

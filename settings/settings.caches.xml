@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<Settings>
+  <Global>
+    <Items>
+      <Item Key="Core.Discovery.DisableReceive" Value="true" />
+      <!--Log Settings-->
+      <Item Key="Core.Log.Storage.File.Enabled" Value="true" />
+      <Item Key="Core.Log.Storage.File.LogLevel" Value="255" />
+      <Item Key="Core.Log.Storage.Html.Enabled" Value="false" />
+      <Item Key="Core.Log.Storage.Html.LogLevel" Value="255" />
+      <Item Key="Core.Log.Storage.Console.Enabled" Value="true" />
+      <Item Key="Core.Log.Storage.Console.LogLevel" Value="1023" />
+      <Item Key="Core.Log.Storage.Messages.Enabled" Value="true" />
+      <Item Key="Core.Log.Storage.Messages.LogLevel" Value="159" />
+
+      <!--Trace Settings-->
+      <Item Key="Core.Trace.UseAbsolutePath" Value="false" />
+      <Item Key="Core.Trace.Serializer" Value="TWCore.Serialization.NSerializer.NBinarySerializer, TWCore.Serialization.NSerializer" />
+      <Item Key="Core.Trace.Compressor" Value="TWCore.Compression.DeflateCompressor, TWCore" />
+      <Item Key="Core.Trace.Storage.File.Enabled" Value="false" />
+      <Item Key="Core.Trace.Storage.Messages.Enabled" Value="true" />
+
+      <!--Status Settings-->
+      <Item Key="Core.Status.Transport.Http.Enabled" Value="true" />
+      <Item Key="Core.Status.Transport.File.Enabled" Value="false" />
+      <Item Key="Core.Status.Transport.File.Triggers.Periodic.Enabled" Value="true" />
+      <Item Key="Core.Status.Transport.File.Triggers.Periodic.TimeInMinutes" Value="60" />
+      <Item Key="Core.Status.Transport.File.Format" Value="Cache [STATUS]-{yyyy}-{MM}-{dd}_{HH}-{mm}" />
+      <Item Key="Core.Status.Transport.Messages.Enabled" Value="false" />
+
+      <!--Counters Settings-->
+      <Item Key="Core.Counters.Storage.Console.Enabled" Value="false" />
+      <Item Key="Core.Counters.Storage.Messages.Enabled" Value="true" />
+
+      <Item Key="Core.Services.Queue.ConfigFile" Value="&lt;&lt;/settings/queues.redis.xml" />
+    </Items>
+    <Overwrite EnvironmentName="Docker">
+      <Item Key="Core.Services.Queue.ConfigFile" Value="{Env:CONFIG_QUEUE_CONFIG}" />
+    </Overwrite>
+  </Global>
+  
+  
+
+  <AppSettings Name="Agsw.Peninsular.Api.Cache.Authorization">
+    <Items>
+      <Item Key="Core.Log.Storage.File.Path" Value="&lt;&lt;(QueryAnalyzer)/data/logs/Agsw.Peninsular.Api.Cache.Authorization/log.txt" />
+      <Item Key="Core.Log.Storage.Html.Path" Value="&lt;&lt;(QueryAnalyzer)/data/logs/Agsw.Peninsular.Api.Cache.Authorization/log.htm" />
+      <Item Key="Core.Trace.BasePath" Value="&lt;&lt;(QueryAnalyzer)/data/traces/Agsw.Peninsular.Api.Cache.Authorization" />
+      <Item Key="Core.Status.Transport.File.Path" Value="&lt;&lt;(QueryAnalyzer)/data/status/Agsw.Peninsular.Api.Cache.Authorization" />
+      <Item Key="Core.Status.Transport.Http.Port" Value="28901" />
+    </Items>
+  </AppSettings>
+
+  <AppSettings Name="Agsw.Peninsular.Api.Cache.Data">
+    <Items>
+      <Item Key="Core.Log.Storage.File.Path" Value="&lt;&lt;(QueryAnalyzer)/data/logs/Agsw.Peninsular.Api.Cache.Data/log.txt" />
+      <Item Key="Core.Log.Storage.Html.Path" Value="&lt;&lt;(QueryAnalyzer)/data/logs/Agsw.Peninsular.Api.Cache.Data/log.htm" />
+      <Item Key="Core.Trace.BasePath" Value="&lt;&lt;(QueryAnalyzer)/data/traces/Agsw.Peninsular.Api.Cache.Data" />
+      <Item Key="Core.Status.Transport.File.Path" Value="&lt;&lt;(QueryAnalyzer)/data/status/Agsw.Peninsular.Api.Cache.Data" />
+      <Item Key="Core.Status.Transport.Http.Port" Value="28902" />
+      <Item Key="RecentOffer.FilePath" Value="&lt;&lt;(QueryAnalyzer)/data/cache/Agsw.Peninsular.Api.Cache.Data/RecentsOffers.nbin" />
+      
+    </Items>
+  </AppSettings>
+
+</Settings>

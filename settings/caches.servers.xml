@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<CacheSettings>
+  <Cache Name="Agsw.Peninsular.Api.Cache.Authorization">
+    <ServerOptions>
+      <StorageStack MaxItemDurationInMinutes="2880">
+        <Storage TypeFactory="TWCore.Cache.Configuration.FileStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="BasePath" Value="&lt;&lt;(QueryAnalyzer)/data/cache/Agsw.Peninsular.Api.Cache.Authorization" />
+          <Param Key="IndexSerializerMimeType" Value="application/n-binary" />
+          <Param Key="NumberOfSubFolder" Value="16" />
+          <Param Key="TransactionLogThreshold" Value="500" />
+          <Param Key="SlowDownWriteThreshold" Value="1000" />
+          <Param Key="StorageType" Value="Normal" />
+        </Storage>
+        <Storage TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="12000" />
+        </Storage>
+      </StorageStack>
+      <Transport TypeFactory="TWCore.Net.RPC.Server.Transports.Default.DefaultTransportServerFactory, TWCore.Net.Rpc">
+        <Param Key="Port" Value="27901" />
+        <Param Key="SerializerMimeType" Value="application/n-binary" />
+      </Transport>
+    </ServerOptions>
+  </Cache>
+
+  <Cache Name="Agsw.Peninsular.Api.Cache.Data">
+    <ServerOptions>
+      <StorageStack MaxItemDurationInMinutes="2880">
+        <Storage TypeFactory="TWCore.Cache.Configuration.FileStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="BasePath" Value="&lt;&lt;(QueryAnalyzer)/data/cache/Agsw.Peninsular.Api.Cache.Data" />
+          <Param Key="IndexSerializerMimeType" Value="application/n-binary" />
+          <Param Key="NumberOfSubFolder" Value="16" />
+          <Param Key="TransactionLogThreshold" Value="500" />
+          <Param Key="SlowDownWriteThreshold" Value="1000" />
+          <Param Key="StorageType" Value="Normal" />
+        </Storage>
+        <Storage TypeFactory="TWCore.Cache.Configuration.MemoryStorageFactory, TWCore.Cache" Enabled="true">
+          <Param Key="Name" Value="LRU2QStorage" />
+          <Param Key="Capacity" Value="12000" />
+        </Storage>
+      </StorageStack>
+      <Transport TypeFactory="TWCore.Net.RPC.Server.Transports.Default.DefaultTransportServerFactory, TWCore.Net.Rpc">
+        <Param Key="Port" Value="27902" />
+        <Param Key="SerializerMimeType" Value="application/n-binary" />
+      </Transport>
+    </ServerOptions>
+  </Cache>
+
+</CacheSettings>

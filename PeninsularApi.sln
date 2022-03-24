@@ -1,0 +1,310 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.32014.148
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01 - Api", "01 - Api", "{B6752E15-9B40-4B4B-AF5B-3692F2A19663}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04 - Data", "04 - Data", "{4610EE0E-F92F-4E1B-A3B6-ED01B0C5ECFB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "03 - Models", "03 - Models", "{A5F6D59F-AFFE-482E-A858-86B738B651F7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "02 - Business", "02 - Business", "{37338EF1-7BB7-4E4A-B863-FECA1D62610C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "99 - Solution Items", "99 - Solution Items", "{6EB1BCF8-87B4-4329-852B-0D9AC68671D7}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		Ports.txt = Ports.txt
+		README.md = README.md
+		Start All.cmd = Start All.cmd
+		Start Api.cmd = Start Api.cmd
+		Start Services - Caches.cmd = Start Services - Caches.cmd
+		Start-All.sh = Start-All.sh
+		Start-Api.sh = Start-Api.sh
+		Start-Caches.sh = Start-Caches.sh
+		TWCORE_ENVIRONMENT = TWCORE_ENVIRONMENT
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build", "Build", "{B7854339-01A3-4A3B-88BF-63A65BFD791D}"
+	ProjectSection(SolutionItems) = preProject
+		build\Build Api.cmd = build\Build Api.cmd
+		build\Build Api.sh = build\Build Api.sh
+		build\Build Caches.cmd = build\Build Caches.cmd
+		build\Build Caches.sh = build\Build Caches.sh
+		build\Publish All - Linux.cmd = build\Publish All - Linux.cmd
+		build\Publish All - Linux.sh = build\Publish All - Linux.sh
+		build\Publish All - MacOs.cmd = build\Publish All - MacOs.cmd
+		build\Publish All - MacOs.sh = build\Publish All - MacOs.sh
+		build\Publish All - RaspberryPi.cmd = build\Publish All - RaspberryPi.cmd
+		build\Publish All - RaspberryPi.sh = build\Publish All - RaspberryPi.sh
+		build\Publish All - Windows.cmd = build\Publish All - Windows.cmd
+		build\Publish All - Windows.sh = build\Publish All - Windows.sh
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Settings", "Settings", "{FA77FF5C-6997-434E-B71E-A9A0AA4D7E9D}"
+	ProjectSection(SolutionItems) = preProject
+		settings\api.config.xml = settings\api.config.xml
+		settings\caches.clients.xml = settings\caches.clients.xml
+		settings\caches.servers.xml = settings\caches.servers.xml
+		settings\injector.xml = settings\injector.xml
+		settings\queues.redis.xml = settings\queues.redis.xml
+		settings\queues.xml = settings\queues.xml
+		settings\settings.api.xml = settings\settings.api.xml
+		settings\settings.caches.xml = settings\settings.caches.xml
+		settings\settings.services.xml = settings\settings.services.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Data", "Data", "{23CAAEE9-4469-4FA8-B28A-4CC559B25E22}"
+	ProjectSection(SolutionItems) = preProject
+		data\readme.txt = data\readme.txt
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{86ADC623-CD54-4C70-A4A7-37ED4E244E12}"
+	ProjectSection(SolutionItems) = preProject
+		build\scripts\installLinuxServices.sh = build\scripts\installLinuxServices.sh
+		build\scripts\removeLinuxServices.sh = build\scripts\removeLinuxServices.sh
+		build\scripts\startLinuxServices.sh = build\scripts\startLinuxServices.sh
+		build\scripts\stopLinuxServices.sh = build\scripts\stopLinuxServices.sh
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "dockerfiles", "dockerfiles", "{9826A7F7-9983-466E-A9EB-CEDFE13802C9}"
+	ProjectSection(SolutionItems) = preProject
+		build\dockerfiles\build.sh = build\dockerfiles\build.sh
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "api", "api", "{B56BAEF4-A37C-4A77-8A5F-0A0BDA1E4055}"
+	ProjectSection(SolutionItems) = preProject
+		build\dockerfiles\api\.dockerignore = build\dockerfiles\api\.dockerignore
+		build\dockerfiles\api\build.cmd = build\dockerfiles\api\build.cmd
+		build\dockerfiles\api\build.sh = build\dockerfiles\api\build.sh
+		build\dockerfiles\api\Dockerfile = build\dockerfiles\api\Dockerfile
+		build\dockerfiles\api\gateway-fix.sh = build\dockerfiles\api\gateway-fix.sh
+		build\dockerfiles\api\netextender = build\dockerfiles\api\netextender
+		build\dockerfiles\api\run.sh = build\dockerfiles\api\run.sh
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "rabbitmq", "rabbitmq", "{91E1BE74-ACD1-4FAE-8467-DD2681DDBC7D}"
+	ProjectSection(SolutionItems) = preProject
+		build\dockerfiles\rabbitmq\.dockerignore = build\dockerfiles\rabbitmq\.dockerignore
+		build\dockerfiles\rabbitmq\build.sh = build\dockerfiles\rabbitmq\build.sh
+		build\dockerfiles\rabbitmq\definitions.json = build\dockerfiles\rabbitmq\definitions.json
+		build\dockerfiles\rabbitmq\Dockerfile = build\dockerfiles\rabbitmq\Dockerfile
+		build\dockerfiles\rabbitmq\rabbitmq.conf = build\dockerfiles\rabbitmq\rabbitmq.conf
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samba", "samba", "{DF3BBAAF-7A58-4B88-92AB-82259A68D409}"
+	ProjectSection(SolutionItems) = preProject
+		build\dockerfiles\samba\.dockerignore = build\dockerfiles\samba\.dockerignore
+		build\dockerfiles\samba\build.sh = build\dockerfiles\samba\build.sh
+		build\dockerfiles\samba\Dockerfile = build\dockerfiles\samba\Dockerfile
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sqlserver", "sqlserver", "{A4DAE06F-A9CA-47F1-8393-B9CE8699C3FC}"
+	ProjectSection(SolutionItems) = preProject
+		build\dockerfiles\sqlserver\.dockerignore = build\dockerfiles\sqlserver\.dockerignore
+		build\dockerfiles\sqlserver\AGSW_BACKEND.bak = build\dockerfiles\sqlserver\AGSW_BACKEND.bak
+		build\dockerfiles\sqlserver\build.sh = build\dockerfiles\sqlserver\build.sh
+		build\dockerfiles\sqlserver\Dockerfile = build\dockerfiles\sqlserver\Dockerfile
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "arm", "arm", "{462408BC-FBE2-4884-9884-51F4FB97F3D0}"
+	ProjectSection(SolutionItems) = preProject
+		build\scripts\arm\installLinuxServices.sh = build\scripts\arm\installLinuxServices.sh
+		build\scripts\arm\removeLinuxServices.sh = build\scripts\arm\removeLinuxServices.sh
+		build\scripts\arm\startLinuxServices.sh = build\scripts\arm\startLinuxServices.sh
+		build\scripts\arm\stopLinuxServices.sh = build\scripts\arm\stopLinuxServices.sh
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "cache", "cache", "{317BEFC6-23A7-4BB2-90FB-11BBCE704861}"
+	ProjectSection(SolutionItems) = preProject
+		build\dockerfiles\caches\.dockerignore = build\dockerfiles\caches\.dockerignore
+		build\dockerfiles\caches\build.sh = build\dockerfiles\caches\build.sh
+		build\dockerfiles\caches\Dockerfile = build\dockerfiles\caches\Dockerfile
+		build\dockerfiles\caches\entrypoint.sh = build\dockerfiles\caches\entrypoint.sh
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "05 - Storages", "05 - Storages", "{1FF533A6-EE34-4905-B8F6-A5625110BDED}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Models.Enums", "src\03 - Models\Agsw.Peninsular.Models.Enums\Agsw.Peninsular.Models.Enums.csproj", "{CE2155E4-6675-49D2-B5C9-0A2799C4C167}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Models", "src\03 - Models\Agsw.Peninsular.Models\Agsw.Peninsular.Models.csproj", "{0CF8A015-B372-405A-B1E8-6732A7A9C896}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Storages", "src\05 - Storages\Agsw.Peninsular.Storages\Agsw.Peninsular.Storages.csproj", "{8D63C191-5DC2-4B87-91B6-3E81B9FC910D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Business", "src\02 - Business\Agsw.Peninsular.Business\Agsw.Peninsular.Business.csproj", "{40087441-07AA-486D-896F-2E105B4AF630}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Api.Mappers", "src\01 - Api\Agsw.Peninsular.Api.Mappers\Agsw.Peninsular.Api.Mappers.csproj", "{41B8CD1C-006F-4494-9A7B-0BD6E91F92F6}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Api.Controllers", "src\01 - Api\Agsw.Peninsular.Api.Controllers\Agsw.Peninsular.Api.Controllers.csproj", "{4E0DC71A-7345-470D-BF7B-207DD8CE8D1A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Api.Configuration", "src\01 - Api\Agsw.Peninsular.Api.Configuration\Agsw.Peninsular.Api.Configuration.csproj", "{6F55EDED-4D92-4430-B10B-9B915E0F46CD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Api.Common.Server", "src\01 - Api\Agsw.Peninsular.Api.Common.Server\Agsw.Peninsular.Api.Common.Server.csproj", "{5B788A25-0BBC-4E1C-91E1-93E04A32C784}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Api.Common", "src\01 - Api\Agsw.Peninsular.Api.Common\Agsw.Peninsular.Api.Common.csproj", "{027C4565-BB78-46E2-8BBA-6E5DA00106AE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Api", "src\01 - Api\Agsw.Peninsular.Api\Agsw.Peninsular.Api.csproj", "{ADD57B48-F62B-487F-A8BB-3514785B74FE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Movex", "Movex", "{C66E2A79-1696-49DA-9AFE-08310F9D593E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "98 - Tools", "98 - Tools", "{31710C0A-34A2-4CB6-ACF7-7ACD92F3E332}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Test", "src\98 - Tools\Agsw.Peninsular.Test\Agsw.Peninsular.Test.csproj", "{78B5062D-CA23-428E-BECF-12D96453CD3D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Data.Movex", "src\04 - Data\Movex\Agsw.Peninsular.Data.Movex\Agsw.Peninsular.Data.Movex.csproj", "{8C1AF3A0-7838-46AE-955F-91E360450115}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Data.Movex.Db2", "src\04 - Data\Movex\Agsw.Peninsular.Data.Movex.Db2\Agsw.Peninsular.Data.Movex.Db2.csproj", "{1C601E4C-90F8-4AB0-BE0C-000B9BCE920C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Sqlserver", "Sqlserver", "{3BAF3565-C243-428E-8619-ABAC99578769}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Data", "src\04 - Data\SqlServer\Agsw.Peninsular.Data\Agsw.Peninsular.Data.csproj", "{97FB45D3-BD7E-41D1-A69F-0D38E329359F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Data.SqlServer", "src\04 - Data\SqlServer\Agsw.Peninsular.Data.SqlServer\Agsw.Peninsular.Data.SqlServer.csproj", "{BAEEA78B-C41C-4C9C-894A-AD853EB90B55}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Agsw.Peninsular.AS400", "src\98 - Tools\Agsw.Peninsular.AS400\Agsw.Peninsular.AS400.csproj", "{AB6DD2DE-6F09-47A6-8502-F75838BA131F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+		TeamCity|Any CPU = TeamCity|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CE2155E4-6675-49D2-B5C9-0A2799C4C167}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE2155E4-6675-49D2-B5C9-0A2799C4C167}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE2155E4-6675-49D2-B5C9-0A2799C4C167}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE2155E4-6675-49D2-B5C9-0A2799C4C167}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE2155E4-6675-49D2-B5C9-0A2799C4C167}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{CE2155E4-6675-49D2-B5C9-0A2799C4C167}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{0CF8A015-B372-405A-B1E8-6732A7A9C896}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0CF8A015-B372-405A-B1E8-6732A7A9C896}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0CF8A015-B372-405A-B1E8-6732A7A9C896}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0CF8A015-B372-405A-B1E8-6732A7A9C896}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0CF8A015-B372-405A-B1E8-6732A7A9C896}.TeamCity|Any CPU.ActiveCfg = Debug|Any CPU
+		{0CF8A015-B372-405A-B1E8-6732A7A9C896}.TeamCity|Any CPU.Build.0 = Debug|Any CPU
+		{8D63C191-5DC2-4B87-91B6-3E81B9FC910D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D63C191-5DC2-4B87-91B6-3E81B9FC910D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D63C191-5DC2-4B87-91B6-3E81B9FC910D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D63C191-5DC2-4B87-91B6-3E81B9FC910D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D63C191-5DC2-4B87-91B6-3E81B9FC910D}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{8D63C191-5DC2-4B87-91B6-3E81B9FC910D}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{40087441-07AA-486D-896F-2E105B4AF630}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40087441-07AA-486D-896F-2E105B4AF630}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40087441-07AA-486D-896F-2E105B4AF630}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40087441-07AA-486D-896F-2E105B4AF630}.Release|Any CPU.Build.0 = Release|Any CPU
+		{40087441-07AA-486D-896F-2E105B4AF630}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{40087441-07AA-486D-896F-2E105B4AF630}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{41B8CD1C-006F-4494-9A7B-0BD6E91F92F6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41B8CD1C-006F-4494-9A7B-0BD6E91F92F6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41B8CD1C-006F-4494-9A7B-0BD6E91F92F6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41B8CD1C-006F-4494-9A7B-0BD6E91F92F6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{41B8CD1C-006F-4494-9A7B-0BD6E91F92F6}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{41B8CD1C-006F-4494-9A7B-0BD6E91F92F6}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{4E0DC71A-7345-470D-BF7B-207DD8CE8D1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E0DC71A-7345-470D-BF7B-207DD8CE8D1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E0DC71A-7345-470D-BF7B-207DD8CE8D1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E0DC71A-7345-470D-BF7B-207DD8CE8D1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4E0DC71A-7345-470D-BF7B-207DD8CE8D1A}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{4E0DC71A-7345-470D-BF7B-207DD8CE8D1A}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{6F55EDED-4D92-4430-B10B-9B915E0F46CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F55EDED-4D92-4430-B10B-9B915E0F46CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F55EDED-4D92-4430-B10B-9B915E0F46CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F55EDED-4D92-4430-B10B-9B915E0F46CD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F55EDED-4D92-4430-B10B-9B915E0F46CD}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{6F55EDED-4D92-4430-B10B-9B915E0F46CD}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{5B788A25-0BBC-4E1C-91E1-93E04A32C784}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B788A25-0BBC-4E1C-91E1-93E04A32C784}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B788A25-0BBC-4E1C-91E1-93E04A32C784}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B788A25-0BBC-4E1C-91E1-93E04A32C784}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B788A25-0BBC-4E1C-91E1-93E04A32C784}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{5B788A25-0BBC-4E1C-91E1-93E04A32C784}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{027C4565-BB78-46E2-8BBA-6E5DA00106AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{027C4565-BB78-46E2-8BBA-6E5DA00106AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{027C4565-BB78-46E2-8BBA-6E5DA00106AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{027C4565-BB78-46E2-8BBA-6E5DA00106AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{027C4565-BB78-46E2-8BBA-6E5DA00106AE}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{027C4565-BB78-46E2-8BBA-6E5DA00106AE}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{ADD57B48-F62B-487F-A8BB-3514785B74FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ADD57B48-F62B-487F-A8BB-3514785B74FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ADD57B48-F62B-487F-A8BB-3514785B74FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ADD57B48-F62B-487F-A8BB-3514785B74FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ADD57B48-F62B-487F-A8BB-3514785B74FE}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{ADD57B48-F62B-487F-A8BB-3514785B74FE}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{78B5062D-CA23-428E-BECF-12D96453CD3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78B5062D-CA23-428E-BECF-12D96453CD3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78B5062D-CA23-428E-BECF-12D96453CD3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78B5062D-CA23-428E-BECF-12D96453CD3D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78B5062D-CA23-428E-BECF-12D96453CD3D}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{78B5062D-CA23-428E-BECF-12D96453CD3D}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{8C1AF3A0-7838-46AE-955F-91E360450115}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C1AF3A0-7838-46AE-955F-91E360450115}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C1AF3A0-7838-46AE-955F-91E360450115}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C1AF3A0-7838-46AE-955F-91E360450115}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8C1AF3A0-7838-46AE-955F-91E360450115}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{8C1AF3A0-7838-46AE-955F-91E360450115}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{1C601E4C-90F8-4AB0-BE0C-000B9BCE920C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C601E4C-90F8-4AB0-BE0C-000B9BCE920C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C601E4C-90F8-4AB0-BE0C-000B9BCE920C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C601E4C-90F8-4AB0-BE0C-000B9BCE920C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C601E4C-90F8-4AB0-BE0C-000B9BCE920C}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{1C601E4C-90F8-4AB0-BE0C-000B9BCE920C}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{97FB45D3-BD7E-41D1-A69F-0D38E329359F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{97FB45D3-BD7E-41D1-A69F-0D38E329359F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{97FB45D3-BD7E-41D1-A69F-0D38E329359F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{97FB45D3-BD7E-41D1-A69F-0D38E329359F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{97FB45D3-BD7E-41D1-A69F-0D38E329359F}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{97FB45D3-BD7E-41D1-A69F-0D38E329359F}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{BAEEA78B-C41C-4C9C-894A-AD853EB90B55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BAEEA78B-C41C-4C9C-894A-AD853EB90B55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BAEEA78B-C41C-4C9C-894A-AD853EB90B55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BAEEA78B-C41C-4C9C-894A-AD853EB90B55}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BAEEA78B-C41C-4C9C-894A-AD853EB90B55}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{BAEEA78B-C41C-4C9C-894A-AD853EB90B55}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{AB6DD2DE-6F09-47A6-8502-F75838BA131F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB6DD2DE-6F09-47A6-8502-F75838BA131F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB6DD2DE-6F09-47A6-8502-F75838BA131F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB6DD2DE-6F09-47A6-8502-F75838BA131F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB6DD2DE-6F09-47A6-8502-F75838BA131F}.TeamCity|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB6DD2DE-6F09-47A6-8502-F75838BA131F}.TeamCity|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B7854339-01A3-4A3B-88BF-63A65BFD791D} = {6EB1BCF8-87B4-4329-852B-0D9AC68671D7}
+		{FA77FF5C-6997-434E-B71E-A9A0AA4D7E9D} = {6EB1BCF8-87B4-4329-852B-0D9AC68671D7}
+		{23CAAEE9-4469-4FA8-B28A-4CC559B25E22} = {6EB1BCF8-87B4-4329-852B-0D9AC68671D7}
+		{86ADC623-CD54-4C70-A4A7-37ED4E244E12} = {B7854339-01A3-4A3B-88BF-63A65BFD791D}
+		{9826A7F7-9983-466E-A9EB-CEDFE13802C9} = {B7854339-01A3-4A3B-88BF-63A65BFD791D}
+		{B56BAEF4-A37C-4A77-8A5F-0A0BDA1E4055} = {9826A7F7-9983-466E-A9EB-CEDFE13802C9}
+		{91E1BE74-ACD1-4FAE-8467-DD2681DDBC7D} = {9826A7F7-9983-466E-A9EB-CEDFE13802C9}
+		{DF3BBAAF-7A58-4B88-92AB-82259A68D409} = {9826A7F7-9983-466E-A9EB-CEDFE13802C9}
+		{A4DAE06F-A9CA-47F1-8393-B9CE8699C3FC} = {9826A7F7-9983-466E-A9EB-CEDFE13802C9}
+		{462408BC-FBE2-4884-9884-51F4FB97F3D0} = {86ADC623-CD54-4C70-A4A7-37ED4E244E12}
+		{317BEFC6-23A7-4BB2-90FB-11BBCE704861} = {9826A7F7-9983-466E-A9EB-CEDFE13802C9}
+		{CE2155E4-6675-49D2-B5C9-0A2799C4C167} = {A5F6D59F-AFFE-482E-A858-86B738B651F7}
+		{0CF8A015-B372-405A-B1E8-6732A7A9C896} = {A5F6D59F-AFFE-482E-A858-86B738B651F7}
+		{8D63C191-5DC2-4B87-91B6-3E81B9FC910D} = {1FF533A6-EE34-4905-B8F6-A5625110BDED}
+		{40087441-07AA-486D-896F-2E105B4AF630} = {37338EF1-7BB7-4E4A-B863-FECA1D62610C}
+		{41B8CD1C-006F-4494-9A7B-0BD6E91F92F6} = {B6752E15-9B40-4B4B-AF5B-3692F2A19663}
+		{4E0DC71A-7345-470D-BF7B-207DD8CE8D1A} = {B6752E15-9B40-4B4B-AF5B-3692F2A19663}
+		{6F55EDED-4D92-4430-B10B-9B915E0F46CD} = {B6752E15-9B40-4B4B-AF5B-3692F2A19663}
+		{5B788A25-0BBC-4E1C-91E1-93E04A32C784} = {B6752E15-9B40-4B4B-AF5B-3692F2A19663}
+		{027C4565-BB78-46E2-8BBA-6E5DA00106AE} = {B6752E15-9B40-4B4B-AF5B-3692F2A19663}
+		{ADD57B48-F62B-487F-A8BB-3514785B74FE} = {B6752E15-9B40-4B4B-AF5B-3692F2A19663}
+		{C66E2A79-1696-49DA-9AFE-08310F9D593E} = {4610EE0E-F92F-4E1B-A3B6-ED01B0C5ECFB}
+		{78B5062D-CA23-428E-BECF-12D96453CD3D} = {31710C0A-34A2-4CB6-ACF7-7ACD92F3E332}
+		{8C1AF3A0-7838-46AE-955F-91E360450115} = {C66E2A79-1696-49DA-9AFE-08310F9D593E}
+		{1C601E4C-90F8-4AB0-BE0C-000B9BCE920C} = {C66E2A79-1696-49DA-9AFE-08310F9D593E}
+		{3BAF3565-C243-428E-8619-ABAC99578769} = {4610EE0E-F92F-4E1B-A3B6-ED01B0C5ECFB}
+		{97FB45D3-BD7E-41D1-A69F-0D38E329359F} = {3BAF3565-C243-428E-8619-ABAC99578769}
+		{BAEEA78B-C41C-4C9C-894A-AD853EB90B55} = {3BAF3565-C243-428E-8619-ABAC99578769}
+		{AB6DD2DE-6F09-47A6-8502-F75838BA131F} = {31710C0A-34A2-4CB6-ACF7-7ACD92F3E332}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FE108C5E-D492-4F80-93A8-4118D2C26C41}
+	EndGlobalSection
+	GlobalSection(Performance) = preSolution
+		HasPerformanceSessions = true
+	EndGlobalSection
+EndGlobal

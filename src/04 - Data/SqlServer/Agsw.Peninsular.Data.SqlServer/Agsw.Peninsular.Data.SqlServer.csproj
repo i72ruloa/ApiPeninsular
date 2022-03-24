@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Configurations>Debug;Release;TeamCity</Configurations>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TWCore" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Data" Version="2.1.181-beta5" />
+    <PackageReference Include="TWCore.Data.SqlServer" Version="2.1.181-beta5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Agsw.Peninsular.Data\Agsw.Peninsular.Data.csproj" />
+  </ItemGroup>
+
+</Project>

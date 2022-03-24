@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+	<Global>
+		<Items>
+			<Item Key="Core.Discovery.DisableReceive" Value="true" />
+			<!--Log Settings-->
+			<Item Key="Core.Log.Storage.File.Enabled" Value="true" />
+			<Item Key="Core.Log.Storage.File.LogLevel" Value="255" />
+			<Item Key="Core.Log.Storage.Html.Enabled" Value="false" />
+			<Item Key="Core.Log.Storage.Html.LogLevel" Value="255" />
+			<Item Key="Core.Log.Storage.Console.Enabled" Value="true" />
+			<Item Key="Core.Log.Storage.Console.LogLevel" Value="1023" />
+			<Item Key="Core.Log.Storage.Messages.Enabled" Value="true" />
+			<Item Key="Core.Log.Storage.Messages.LogLevel" Value="159" />
+
+			<!--Trace Settings-->
+			<Item Key="Core.Trace.UseAbsolutePath" Value="false" />
+			<Item Key="Core.Trace.Serializer" Value="TWCore.Serialization.NSerializer.NBinarySerializer, TWCore.Serialization.NSerializer" />
+			<Item Key="Core.Trace.Compressor" Value="TWCore.Compression.DeflateCompressor, TWCore" />
+			<Item Key="Core.Trace.Storage.File.Enabled" Value="false" />
+			<Item Key="Core.Trace.Storage.Messages.Enabled" Value="true" />
+
+			<!--Status Settings-->
+			<Item Key="Core.Status.Transport.Http.Enabled" Value="true" />
+			<Item Key="Core.Status.Transport.File.Enabled" Value="false" />
+			<Item Key="Core.Status.Transport.File.Triggers.Periodic.Enabled" Value="true" />
+			<Item Key="Core.Status.Transport.File.Triggers.Periodic.TimeInMinutes" Value="60" />
+			<Item Key="Core.Status.Transport.Messages.Enabled" Value="true" />
+
+			<!--Counters Settings-->
+			<Item Key="Core.Counters.Storage.Console.Enabled" Value="false" />
+			<Item Key="Core.Counters.Storage.Messages.Enabled" Value="true" />
+
+			<Item Key="BackendDbDal.ConnectionString" Value="Data Source=10.10.1.50;Initial Catalog=QUERY_ANALYZER;User Id=sa;Password=genesis;Pooling=True" />
+			<Item Key="Movex.ConnectionString" Value="DSN=PENINSULAR;Uid=MCALR;Pwd=JOSELUIS" />
+			<Item Key="Orders.BachOrdersWait" Value="true" />
+			<Item Key="Orders.Users" Value="ALVARO;MANUEL;MCALR" />
+		</Items>
+	</Global>
+
+	<AppSettings Name="Agsw.Peninsular.Api">
+		<Items>
+			<Item Key="Core.Log.Storage.File.Path" Value="data/logs/Agsw.Peninsular.Api/Agsw.Peninsular.Api.txt" />
+			<Item Key="Core.Log.Storage.Html.Path" Value="data/logs/Agsw.Peninsular.Api/Agsw.Peninsular.Api.htm" />
+			<Item Key="Core.Trace.BasePath" Value="data/traces/Agsw.Peninsular.Api" />
+			<Item Key="Core.Status.Transport.File.Path" Value="data/status/Agsw.Peninsular.Api" />
+			<Item Key="Core.Status.Transport.File.Format" Value="Agsw.Peninsular.Api [STATUS]-{yyyy}-{MM}-{dd}_{HH}-{mm}" />
+			<Item Key="Core.Status.Transport.Http.Port" Value="28900" />
+
+			<Item Key="Api.Configuration.FilePath" Value="&lt;&lt;/settings/api.config.xml" />
+			<Item Key="Api.Configuration.ReloadInMinutes" Value="5" />
+
+			<Item Key="WebService.Urls" Value="http://*:50124" />
+
+			<Item Key="Core.Services.Queue.ConfigFile" Value="&lt;&lt;/settings/queues.redis.xml" />
+			<Item Key="Core.Services.Cache.ConfigFile" Value="&lt;&lt;/settings/caches.clients.xml" />
+		</Items>
+		<Overwrite EnvironmentName="PROD01" MachineName="">
+			<Item Key="Core.Services.Queue.ConfigFile" Value="&lt;&lt;/settings/queues.redis.xml" />
+		</Overwrite>
+		<Overwrite EnvironmentName="REMOTE" MachineName="">
+			<Item Key="Core.Services.Queue.ConfigFile" Value="&lt;&lt;/settings/queues.redis.xml" />
+		</Overwrite>
+	</AppSettings>
+
+</Settings>
