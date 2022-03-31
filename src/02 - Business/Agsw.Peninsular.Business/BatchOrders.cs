@@ -245,7 +245,9 @@ namespace Agsw.Peninsular.Business
 					{
 						OACONO = batchOrdersRQ.Company,
 						OAORNO = bachtOrderNumber,
+						OAFACI = batchOrdersRQ.Facility,
 						OAORTP = batchOrdersRQ.OrderType,
+						OADIVI = batchOrdersRQ.Division,
 						OAWHLO = batchOrdersRQ.Warehouse,
 						OACUNO = batchOrdersRQ.Customer,
 						OAYREF = "Certificado de calidad",
@@ -256,9 +258,9 @@ namespace Agsw.Peninsular.Business
 						OARLHZ = decimal.Zero,
 						OARGDT = decimal.Parse(DateTime.Today.ToString("yyyyMMdd")),
 						OARGTM = decimal.Zero,
-						//OABREC = "WEB",
+						OABREC = "WEB",
 						OACUOR = batchOrdersRQ.CustomerOrder,
- 						//OAAGNT = batchOrdersRQ.User,
+ 						OAAGNT = batchOrdersRQ.User,
 						OALMDT = decimal.Parse(DateTime.Today.ToString("yyyyMMdd")),
 						OAADID = batchOrdersRQ.DeliveryAddress,
 						OACHNO = 1M,
@@ -342,6 +344,7 @@ namespace Agsw.Peninsular.Business
 					batchOrdersRS.BachtOrderNumber = bachtOrderNumber;
 
 					#region Lanza el pedido por Lotes
+					Core.Log.InfoDetail(Environment.CurrentDirectory);
 					var users = Settings.Users.Split(';');
 					if (Array.IndexOf(users, batchOrdersRQ.User.ToUpper()) >= 0)
 					{

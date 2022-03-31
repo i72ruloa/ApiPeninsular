@@ -25,6 +25,9 @@ namespace Agsw.Peninsular.Models.BatchOrders
 		[XmlAttribute, DataMember(Name = "Division", EmitDefaultValue = false)]
 		public string Division { get; set; }
 
+		[XmlAttribute, DataMember(Name = "Facility", EmitDefaultValue = false)]
+		public string Facility { get; set; }
+
 		[XmlAttribute, DataMember(Name = "Customer", EmitDefaultValue = false)]
 		public string Customer { get; set; }
 
