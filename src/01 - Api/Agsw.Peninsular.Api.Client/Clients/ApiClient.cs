@@ -18,7 +18,8 @@ namespace Peninsular.Api.Client.Clients
 {
 	public class ApiClient
 	{
-		public ApiClient(string basePath = "http://yomapai.com:50200")
+		//public ApiClient(string basePath = "http://yomapai.com:50300")
+		public ApiClient(string basePath = "http://localhost:50300")
 		//public ApiClient(string basePath = "http://localhost:60962")
 		{
 			BasePath = basePath;

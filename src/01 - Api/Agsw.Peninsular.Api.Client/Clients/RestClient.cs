@@ -13,7 +13,8 @@ namespace Peninsular.Api.Client.Clients
 {
     public class RestClient
     {
-		public RestClient(String basePath = "http://yomapai.com:50200")
+		//public RestClient(String basePath = "http://yomapai.com:50300")
+		public RestClient(String basePath = "http://localhost:50300")
 		//public RestClient(String basePath = "http://localhost:60962")
 		{
             BasePath = basePath;

@@ -8,7 +8,7 @@ Proprietary and confidential
 using System;
 using System.Collections;
 
-namespace Agsw.Peninsular.Business
+namespace Agsw.Peninsular.Business.BatchOrders
 {
 	/// <summary>
 	/// Queues

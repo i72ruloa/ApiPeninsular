@@ -1,0 +1,83 @@
+﻿/*
+Copyright (C) Avant-Garde Software, S.L. - All Rights Reserved
+
+Unauthorized copying of this file, via any medium is strictly prohibited
+Proprietary and confidential
+*/
+
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using TWCore;
+using TWCore.Data;
+using Agsw.RawMaterials.Data.Entities;
+using Agsw.RawMaterials.Data.Interfaces;
+
+namespace Agsw.RawMaterials.Data.SqlServer
+{
+	public class DalZebraPicking : RawMaterialsDbDal, IDalZebraPicking
+	{
+		#region Sync Methods
+		public IEnumerable<ZebraPicking> GetAll()
+			=> Data.SelectElements("sp_zebra_pickings_GetAll", FillEntity);
+
+		public IEnumerable<ZebraPicking> GetByDate(DateTime date)
+			=> Data.SelectElements("sp_zebra_pickings_GetByDate", new { Date = date }, FillEntity);
+
+		public ZebraPicking GetById(Guid id)
+			=> Data.SelectElement("sp_zebra_pickings_GetById", new { Id = id }, FillEntity);
+
+		public int Insert(ZebraPicking entity)
+			=> Data.ExecuteNonQuery("sp_zebra_pickings_Ins", GetParameters(entity));
+
+		public int Update(ZebraPicking entity)
+			=> Data.ExecuteNonQuery("sp_zebra_pickings_Upd", GetParameters(entity));
+
+		public int Delete(Guid id)
+			=> Data.ExecuteNonQuery("sp_zebra_pickings_Del", new { Id = id });
+		#endregion
+
+		#region Async Methods
+		public Task<IEnumerable<ZebraPicking>> GetAllAsync()
+			=> DataAsync.SelectElementsAsync("sp_zebra_pickings_GetAll", FillEntity);
+
+		public Task<IEnumerable<ZebraPicking>> GetByDateAsync(DateTime date)
+			=> DataAsync.SelectElementsAsync("sp_zebra_pickings_GetByDate", new { Date = date }, FillEntity);
+
+		public Task<ZebraPicking> GetByIdAsync(Guid id)
+			=> DataAsync.SelectElementAsync("sp_zebra_pickings_GetById", new { Id = id }, FillEntity);
+
+		public Task<int> InsertAsync(ZebraPicking entity)
+			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_Ins", GetParameters(entity));
+
+		public Task<int> UpdateAsync(ZebraPicking entity)
+			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_Upd", GetParameters(entity));
+
+		public Task<int> DeleteAsync(Guid id)
+			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_Del", new { Id = id });
+		#endregion
+
+		#region Private Methods
+		private static ZebraPicking FillEntity(EntityBinder binder, object[] rowValues)
+		{
+			var zebraPicking = binder.Bind<ZebraPicking>(rowValues);
+			return zebraPicking;
+		}
+		private static Dictionary<string, object> GetParameters(ZebraPicking entity)
+		{
+			Ensure.ArgumentNotNull(entity, "The entity can't be null");
+
+			var param = new Dictionary<string, object>
+			{
+				["@Id"] = entity.Id,
+				["@Id_Entry"] = entity.Id_Entry,
+				["@Timestamp"] = entity.Timestamp,
+				["@User"] = entity.User,
+				["@Status"] = entity.Status
+			};
+
+			return param;
+		}
+		#endregion
+	}
+}

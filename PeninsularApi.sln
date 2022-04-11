@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.0.32014.148
+VisualStudioVersion = 17.1.32228.430
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01 - Api", "01 - Api", "{B6752E15-9B40-4B4B-AF5B-3692F2A19663}"
 EndProject
@@ -163,6 +163,16 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Data.SqlSer
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Agsw.Peninsular.AS400", "src\98 - Tools\Agsw.Peninsular.AS400\Agsw.Peninsular.AS400.csproj", "{AB6DD2DE-6F09-47A6-8502-F75838BA131F}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.RawMaterials.Data", "src\04 - Data\SqlServer\Agsw.Raw_materials.Data\Agsw.RawMaterials.Data.csproj", "{0ECC06B9-7160-40F7-9663-0F396876D57D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.RawMaterials.Data.SqlServer", "src\04 - Data\SqlServer\Agsw.Raw_materials.Data.SqlServer\Agsw.RawMaterials.Data.SqlServer.csproj", "{2AED54B2-B403-4827-A136-561AAB0993C6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "06 - App", "06 - App", "{8DD77A72-C01A-4496-910C-02F40C77AA09}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Peninsular", "src\06 - App\Peninsular\Peninsular.csproj", "{3F2EFCC1-42D5-415E-9C6D-B96572621642}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Peninsular.Api.Client", "src\01 - Api\Agsw.Peninsular.Api.Client\Agsw.Peninsular.Api.Client.csproj", "{81826465-BDF1-421C-9693-E6D82D149F60}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -266,6 +276,30 @@ Global
 		{AB6DD2DE-6F09-47A6-8502-F75838BA131F}.Release|Any CPU.Build.0 = Release|Any CPU
 		{AB6DD2DE-6F09-47A6-8502-F75838BA131F}.TeamCity|Any CPU.ActiveCfg = Debug|Any CPU
 		{AB6DD2DE-6F09-47A6-8502-F75838BA131F}.TeamCity|Any CPU.Build.0 = Debug|Any CPU
+		{0ECC06B9-7160-40F7-9663-0F396876D57D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0ECC06B9-7160-40F7-9663-0F396876D57D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0ECC06B9-7160-40F7-9663-0F396876D57D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0ECC06B9-7160-40F7-9663-0F396876D57D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0ECC06B9-7160-40F7-9663-0F396876D57D}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{0ECC06B9-7160-40F7-9663-0F396876D57D}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{2AED54B2-B403-4827-A136-561AAB0993C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2AED54B2-B403-4827-A136-561AAB0993C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2AED54B2-B403-4827-A136-561AAB0993C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2AED54B2-B403-4827-A136-561AAB0993C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2AED54B2-B403-4827-A136-561AAB0993C6}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
+		{2AED54B2-B403-4827-A136-561AAB0993C6}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
+		{3F2EFCC1-42D5-415E-9C6D-B96572621642}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F2EFCC1-42D5-415E-9C6D-B96572621642}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F2EFCC1-42D5-415E-9C6D-B96572621642}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F2EFCC1-42D5-415E-9C6D-B96572621642}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F2EFCC1-42D5-415E-9C6D-B96572621642}.TeamCity|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F2EFCC1-42D5-415E-9C6D-B96572621642}.TeamCity|Any CPU.Build.0 = Debug|Any CPU
+		{81826465-BDF1-421C-9693-E6D82D149F60}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81826465-BDF1-421C-9693-E6D82D149F60}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81826465-BDF1-421C-9693-E6D82D149F60}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81826465-BDF1-421C-9693-E6D82D149F60}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81826465-BDF1-421C-9693-E6D82D149F60}.TeamCity|Any CPU.ActiveCfg = Debug|Any CPU
+		{81826465-BDF1-421C-9693-E6D82D149F60}.TeamCity|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -300,6 +334,10 @@ Global
 		{97FB45D3-BD7E-41D1-A69F-0D38E329359F} = {3BAF3565-C243-428E-8619-ABAC99578769}
 		{BAEEA78B-C41C-4C9C-894A-AD853EB90B55} = {3BAF3565-C243-428E-8619-ABAC99578769}
 		{AB6DD2DE-6F09-47A6-8502-F75838BA131F} = {31710C0A-34A2-4CB6-ACF7-7ACD92F3E332}
+		{0ECC06B9-7160-40F7-9663-0F396876D57D} = {3BAF3565-C243-428E-8619-ABAC99578769}
+		{2AED54B2-B403-4827-A136-561AAB0993C6} = {3BAF3565-C243-428E-8619-ABAC99578769}
+		{3F2EFCC1-42D5-415E-9C6D-B96572621642} = {8DD77A72-C01A-4496-910C-02F40C77AA09}
+		{81826465-BDF1-421C-9693-E6D82D149F60} = {B6752E15-9B40-4B4B-AF5B-3692F2A19663}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {FE108C5E-D492-4F80-93A8-4118D2C26C41}

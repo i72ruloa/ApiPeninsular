@@ -10,28 +10,29 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Text.Json;
 using Peninsular.Api.Client.Models.Api;
-using Agsw.Peninsular.Models.Security;
 using System.Text.Json.Serialization;
+using Agsw.Peninsular.Models.Zebra;
+using Peninsular.Api.Client.Models.Zebra;
 
 namespace Peninsular.Api.Client.Api
 {
-    public class LoginApi : ApiBase
+    public class ZebraLoginApi : ApiBase
     {
-        private static readonly string Path = "/login";
+        private static readonly string Path = "/zebra/login";
 
         /// <summary>
         /// Post
         /// </summary>
         /// <param name="request">Request object</param> 
         /// <returns>Response object</returns>            
-        public ApiLoginRS Post(LoginRQ request)
+        public ApiZebraLoginRS Post(LoginRQ request)
         {
             var queryParams = new Dictionary<string, string>();
             var postBody = JsonSerializer.Serialize(request);
             var response = ApiClient.CallApi(Path, HttpMethod.Post, queryParams, postBody);
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
 			options.Converters.Add(new JsonStringEnumConverter());
-            return JsonSerializer.Deserialize<ApiLoginRS>(response, options);
+            return JsonSerializer.Deserialize<ApiZebraLoginRS>(response, options);
         }
     }
 }

@@ -31,7 +31,8 @@
 			<Item Key="Core.Counters.Storage.Console.Enabled" Value="false" />
 			<Item Key="Core.Counters.Storage.Messages.Enabled" Value="true" />
 
-			<Item Key="BackendDbDal.ConnectionString" Value="Data Source=10.10.1.50;Initial Catalog=QUERY_ANALYZER;User Id=sa;Password=genesis;Pooling=True" />
+			<Item Key="BackendDbDal.ConnectionString" Value="Data Source=AGSERVER;Initial Catalog=QUERY_ANALYZER;User Id=sa;Password=genesis;Pooling=True" />
+			<Item Key="RawMaterialsDbDal.ConnectionString" Value="Data Source=.;Initial Catalog=raw_materials;User Id=sa;Password=genesis;Pooling=True" />
 			<Item Key="Movex.ConnectionString" Value="DSN=PENINSULAR;Uid=MCALR;Pwd=JOSELUIS" />
 			<Item Key="Orders.BachOrdersWait" Value="true" />
 			<Item Key="Orders.Users" Value="ALVARO;MANUEL;MCALR" />

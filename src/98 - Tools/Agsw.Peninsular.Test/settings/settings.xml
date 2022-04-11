@@ -33,6 +33,7 @@
 			<Item Key="Core.Status.Transport.File.Format" Value="Agsw.QueryAnalyzer.Test [STATUS]-{yyyy}-{MM}-{dd}_{HH}-{mm}" />
 			<Item Key="Core.Status.Transport.Http.Port" Value="28903" />
 			<Item Key="BackendDbDal.ConnectionString" Value="Data Source=AGSERVER;Initial Catalog=QUERY_ANALYZER;User Id=sa;Password=genesis;Pooling=True" />
+			<Item Key="RawMaterialsDbDal.ConnectionString" Value="Data Source=.;Initial Catalog=raw_materials;User Id=sa;Password=genesis;Pooling=True" />
 			<Item Key="Movex.ConnectionString" Value="DSN=PENINSULAR;Uid=MANUEL;Pwd=GENESIS" />
 		</Items>
 	</AppSettings>

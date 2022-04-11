@@ -21,11 +21,11 @@ using System.Diagnostics;
 using System.IO;
 // ReSharper disable UnusedMember.Global
 
-namespace Agsw.Peninsular.Business
+namespace Agsw.Peninsular.Business.BatchOrders
 {
 	/// <inheritdoc />
 	/// <summary>
-	/// Business Security
+	/// Business Batch Orders
 	/// </summary>
 	public class BatchOrders
 	{
