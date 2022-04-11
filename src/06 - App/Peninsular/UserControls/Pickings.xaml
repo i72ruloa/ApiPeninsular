@@ -18,10 +18,10 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <ToolBar Grid.Row="0" Style="{StaticResource MaterialDesignToolBar}" Height="40" Margin="0 0 1 0">
-                    <!--<Button  x:Name="BtConnectionAdd" ToolTip="Nueva..." Click="BtConnectionAdd_Click" Content="{materialDesign:PackIcon Kind=AddBold}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
-                    <Button  x:Name="BtConnectionEdit" ToolTip="Editar" Click="BtConnectionEdit_Click" Content="{materialDesign:PackIcon Kind=Edit}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
-                    <Button x:Name="BtConnectionDelete" ToolTip="Eliminar" Click="BtConnectionDelete_Click" Content="{materialDesign:PackIcon Kind=Delete}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>-->
-                    <Button x:Name="BtRefresh" ToolTip="Actualizar" Click="BtRefresh_Click" Content="{materialDesign:PackIcon Kind=Refresh}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                    <!--<Button  x:Name="BtConnectionAdd" ToolTip="Nueva..." Click="BtConnectionAdd_Click" Content="{materialDesign:PackIcon Kind=AddBold}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>-->
+                    <Button  x:Name="BtPickingsEdit" ToolTip="Editar" Click="BtPickingsEdit_Click" Content="{materialDesign:PackIcon Kind=Edit}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                    <Button x:Name="BtPickingsDelete" ToolTip="Eliminar" Click="BtPickingsDelete_Click" Content="{materialDesign:PackIcon Kind=Delete}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                    <Button x:Name="BtPickingsRefresh" ToolTip="Actualizar" Click="BtPickingsRefresh_Click" Content="{materialDesign:PackIcon Kind=Refresh}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                     <Separator/>
                     <DatePicker  x:Name="DpDate"/>
                 </ToolBar>
@@ -39,25 +39,29 @@
                           ScrollViewer.VerticalScrollBarVisibility="Visible" 
                           SelectionChanged="LvPickings_SelectionChanged" 
                           MouseDoubleClick="LvPickings_MouseDoubleClick">
-                        <ListView.Resources>
-                            <Style TargetType="{x:Type GridViewColumnHeader}">
-                                <Setter Property="Height" Value="36"/>
-                                <Setter Property="HorizontalContentAlignment" Value="Left" />
-                                <Setter Property="Padding" Value="14 0 0 0"/>
-                            </Style>
-                        </ListView.Resources>
-                        <ListView.View>
-                            <GridView>
-                                <GridViewColumn Width="600" DisplayMemberBinding="{Binding Description}" Header="Descripción" />
-                                <GridViewColumn Width="200" DisplayMemberBinding="{Binding Type}" Header="Tipo" />
-                            </GridView>
-                        </ListView.View>
-                    </ListView>
+                            <ListView.Resources>
+                                <Style TargetType="{x:Type GridViewColumnHeader}">
+                                    <Setter Property="Height" Value="36"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                    <Setter Property="Padding" Value="14 0 0 0"/>
+                                </Style>
+                            </ListView.Resources>
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Width="80" DisplayMemberBinding="{Binding Id_Entry}" Header="Id" />
+                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding Name_Transporter}" Header="Transportista" />
+                                    <GridViewColumn Width="120" DisplayMemberBinding="{Binding Nif}" Header="Nif" />
+                                    <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate_1}" Header="Matrícula 1" />
+                                    <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate_2}" Header="Matrícula 2" />
+                                    <GridViewColumn Width="100" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
+                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding Comment}" Header="Comentario" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
                         <GridSplitter Grid.Row="1" Height="5" HorizontalAlignment="Stretch" />
                         <ListView x:Name="LvEntries" Grid.Row="2" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
                           ScrollViewer.HorizontalScrollBarVisibility="Auto" 
                           ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                          SelectionChanged="LvEntries_SelectionChanged" 
                           MouseDoubleClick="LvEntries_MouseDoubleClick">
                             <ListView.Resources>
                                 <Style TargetType="{x:Type GridViewColumnHeader}">
@@ -68,6 +72,7 @@
                             </ListView.Resources>
                             <ListView.View>
                                 <GridView>
+                                    <GridViewColumn Width="80" DisplayMemberBinding="{Binding Id_Entry}" Header="Id" />
                                     <GridViewColumn Width="400" DisplayMemberBinding="{Binding Name_Transporter}" Header="Transportista" />
                                     <GridViewColumn Width="120" DisplayMemberBinding="{Binding Nif}" Header="Nif" />
                                     <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate_1}" Header="Matrícula 1" />

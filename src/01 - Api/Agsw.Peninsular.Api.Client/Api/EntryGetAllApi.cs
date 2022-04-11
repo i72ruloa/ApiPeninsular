@@ -19,7 +19,7 @@ namespace Peninsular.Api.Client.Api
 {
     public class EntryGetAllApi : ApiBase
     {
-        private static readonly string Path = "/zebra/entries";
+        private static readonly string Path = "/zebra/entriesgetall";
 
         /// <summary>
         /// Post

@@ -6,7 +6,6 @@ Proprietary and confidential
 */
 
 using System;
-using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
@@ -16,7 +15,7 @@ namespace Agsw.Peninsular.Models.Zebra.Pickings
     [DataContract, Serializable]
 	public class PickingAddRS : Response
 	{
-		[XmlArray("Pickings"), XmlArrayItem("Picking"), DataMember(Name = "pickings", EmitDefaultValue = false)]
-		public List<Picking> Pickings { get; set; }
+		[XmlAttribute, DataMember(Name = "id_Picking", EmitDefaultValue = false)]
+		public Guid Id_Picking { get; set; }
 	}
 }

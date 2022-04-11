@@ -15,7 +15,7 @@ namespace Agsw.Peninsular.Models.Zebra.Pickings
     [DataContract, Serializable]
 	public class PickingAddRQ
 	{
-		[XmlAttribute, DataMember(Name = "date", EmitDefaultValue = false)]
-		public DateTime Date { get; set; }
+		[XmlAttribute, DataMember(Name = "id_Entry", EmitDefaultValue = false)]
+		public int Id_Entry { get; set; }
 	}
 }

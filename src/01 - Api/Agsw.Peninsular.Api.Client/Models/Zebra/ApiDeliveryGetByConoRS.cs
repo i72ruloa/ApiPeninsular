@@ -7,16 +7,15 @@ Proprietary and confidential
 
 using System;
 using System.Runtime.Serialization;
-using Agsw.Peninsular.Models.Zebra;
 using Agsw.Peninsular.Models.Zebra.Deliveries;
 using Peninsular.Api.Client.Models.Api;
 
 namespace Peninsular.Api.Client.Models.Zebra
 {
-    /// <summary>
-    /// Api Login response object
-    /// </summary>
-    [DataContract]
+	/// <summary>
+	/// Api Delivery Get By Cono response object
+	/// </summary>
+	[DataContract]
     public class ApiDeliveryGetByConoRS : ApiResponse
     {
         /// <summary>

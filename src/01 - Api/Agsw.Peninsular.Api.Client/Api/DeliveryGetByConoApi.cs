@@ -19,7 +19,7 @@ namespace Peninsular.Api.Client.Api
 {
     public class DeliveryGetByConoApi : ApiBase
     {
-        private static readonly string Path = "/zebra/deliveries";
+        private static readonly string Path = "/zebra/deliveriesgetbycono";
 
         /// <summary>
         /// Post

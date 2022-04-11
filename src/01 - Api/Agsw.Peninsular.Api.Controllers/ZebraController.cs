@@ -74,30 +74,62 @@ namespace Agsw.Peninsular.Api.Controllers
 		/// <param name="entryGetAllRQ">Entries Api request model</param>
 		/// <param name="cancellationToken">Cancellation token</param>
 		/// <returns>Entries api response</returns>
-		[HttpPost("zebra/entries")]
+		[HttpPost("zebra/entriesgetall")]
 		[ApiExplorerSettings(GroupName = "v1")]
 		[FormatFilter]
 		[ProducesResponseType(typeof(ApiResponse<EntryGetAllRS>), 200)]
-		public EntryGetAllRS Entries([FromBody] EntryGetAllRQ entryGetAllRQ, CancellationToken cancellationToken)
+		public EntryGetAllRS EntriesGetAll([FromBody] EntryGetAllRQ entryGetAllRQ, CancellationToken cancellationToken)
 		{
 			var entries = new Entries();
-			return entries.EntriesAsync(entryGetAllRQ).WaitAndResults();
+			return entries.EntriesGetAllAsync(entryGetAllRQ).WaitAndResults();
 		}
 
 		/// <summary>
-		/// Post Pickings request
+		/// Post Pickings Get By Date request
 		/// </summary>
-		/// <param name="pickingGetByDateRQ">Pickings Api request model</param>
+		/// <param name="pickingGetByDateRQ">Pickings Get By Date Api request model</param>
 		/// <param name="cancellationToken">Cancellation token</param>
-		/// <returns>Pickings api response</returns>
-		[HttpPost("zebra/pickings")]
+		/// <returns>Pickings Get By Date api response</returns>
+		[HttpPost("zebra/pickingsgetbydate")]
 		[ApiExplorerSettings(GroupName = "v1")]
 		[FormatFilter]
 		[ProducesResponseType(typeof(ApiResponse<PickingGetByDateRS>), 200)]
-		public PickingGetByDateRS Entries([FromBody] PickingGetByDateRQ pickingGetByDateRQ, CancellationToken cancellationToken)
+		public PickingGetByDateRS PickingsGetByDate([FromBody] PickingGetByDateRQ pickingGetByDateRQ, CancellationToken cancellationToken)
 		{
 			var pickings = new Pickings();
-			return pickings.PickingsAsync(pickingGetByDateRQ).WaitAndResults();
+			return pickings.PickingsGetByDateAsync(pickingGetByDateRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Pickings Add request
+		/// </summary>
+		/// <param name="pickingAddRQ">Pickings Add Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Add api response</returns>
+		[HttpPost("zebra/pickingsadd")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingAddRS>), 200)]
+		public PickingAddRS PickingsAdd([FromBody] PickingAddRQ pickingAddRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsAddAsync(pickingAddRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Pickings Del request
+		/// </summary>
+		/// <param name="pickingDelRQ">Pickings Del Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Del api response</returns>
+		[HttpPost("zebra/pickingsdel")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingDelRS>), 200)]
+		public PickingDelRS PickingsDel([FromBody] PickingDelRQ pickingDelRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsDelAsync(pickingDelRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -106,14 +138,14 @@ namespace Agsw.Peninsular.Api.Controllers
 		/// <param name="deliveryGetByConoRQ">Deliveries Api request model</param>
 		/// <param name="cancellationToken">Cancellation token</param>
 		/// <returns>Deliveries api response</returns>
-		[HttpPost("zebra/deliveries")]
+		[HttpPost("zebra/deliveriesgetbycono")]
 		[ApiExplorerSettings(GroupName = "v1")]
 		[FormatFilter]
 		[ProducesResponseType(typeof(ApiResponse<DeliveryGetByConoRS>), 200)]
-		public DeliveryGetByConoRS Deliveries([FromBody] DeliveryGetByConoRQ deliveryGetByConoRQ, CancellationToken cancellationToken)
+		public DeliveryGetByConoRS DeliveriesGetByCono([FromBody] DeliveryGetByConoRQ deliveryGetByConoRQ, CancellationToken cancellationToken)
 		{
 			var deliveries = new Deliveries();
-			return deliveries.DeliveriesAsync(deliveryGetByConoRQ).WaitAndResults();
+			return deliveries.DeliveriesGetByConoAsync(deliveryGetByConoRQ).WaitAndResults();
 		}
 		#endregion
 	}

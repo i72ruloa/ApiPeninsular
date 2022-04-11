@@ -44,7 +44,7 @@ namespace Agsw.Peninsular.Business.Zebra
 		/// <summary>
 		/// Enties
 		/// </summary>
-		public async Task<DeliveryGetByConoRS> DeliveriesAsync(DeliveryGetByConoRQ deliveryGetByConoRQ)
+		public async Task<DeliveryGetByConoRS> DeliveriesGetByConoAsync(DeliveryGetByConoRQ deliveryGetByConoRQ)
 		{
 			var deliveryGetByConoRS = new DeliveryGetByConoRS
 			{

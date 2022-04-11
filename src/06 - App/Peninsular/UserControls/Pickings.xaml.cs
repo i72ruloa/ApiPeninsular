@@ -15,6 +15,7 @@ using Peninsular.Windows;
 using Agsw.Peninsular.Models.Zebra;
 using Agsw.Peninsular.Models.Zebra.Entries;
 using Agsw.Peninsular.Models.Zebra.Deliveries;
+using Agsw.Peninsular.Models.Zebra.Pickings;
 
 namespace Peninsular.UserControls
 {
@@ -42,58 +43,45 @@ namespace Peninsular.UserControls
 		private void UserControl_Loaded(object sender, RoutedEventArgs e)
 		{
 			DpDate.SelectedDate = DateTime.Today;
+			LvPickingsRefersh();
 			LvEntriesRefersh();
 		}
 
 		#region Pickings
 
-		//private void LvPickingsRefersh()
-		//{
-		//	LvPickingsRefersh(null);
-		//}
-		//private void LvPickingsRefersh(Connection connection)
-		//{
-		//	this.Cursor = Cursors.Wait;
-		//	var settings = Settings.GetInstance();
+		private void LvPickingsRefersh()
+		{
+			LvPickingsRefersh(Guid.Empty);
+		}
+		private void LvPickingsRefersh(Guid id_picking)
+		{
+			this.Cursor = Cursors.Wait;
+			var pickingGetByDateApi = new PickingGetByDateApi();
+			var pickingGetByDateRQ = new PickingGetByDateRQ { Date = DpDate.SelectedDate.Value };
+			var pickingGetByDateRS = pickingGetByDateApi.Post(pickingGetByDateRQ);
+			if (pickingGetByDateRS.Status == "Ok" && pickingGetByDateRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
+				LvPickings.ItemsSource = pickingGetByDateRS.Response.Pickings;
+			else
+			{
+				MainOpacity(0.5d);
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				MainOpacity(1d);
+			}
 
-		//	var entryGetAllApi = new EntryGetAllApi();
-		//	var entryGetAllRQ = new EntryGetAllRQ();
-		//	var entryGetAllRS = entryGetAllApi.Post(entryGetAllRQ);
-		//	if (entryGetAllRS.Status == "Ok" && entryGetAllRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
-		//	{
-		//	}
-		//	else
-		//	{
-		//	}
-
-
-		//	//var connectionGetAllApi = new ConnectionGetAllApi();
-		//	//var connectionGetAllRQ = new ConnectionGetAllRQ { UserId = settings.UserId };
-		//	//var connectionGetAllRS = connectionGetAllApi.Post(connectionGetAllRQ);
-		//	//if (connectionGetAllRS.Status == "Ok" && connectionGetAllRS.Response.Status == ResponseStatus.Success)
-		//	//	LvConnections.ItemsSource = connectionGetAllRS.Response.Connections;
-		//	//else
-		//	//{
-		//	//	MainOpacity(0.5d);
-		//	//	Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-		//	//	MainOpacity(1d);
-		//	//}
-
-		//	//if (connection != null)
-		//	//{
-		//	//	foreach (var item in LvConnections.Items)
-		//	//	{
-		//	//		if (((Connection)item).ConnectionId == connection.ConnectionId)
-		//	//		{
-		//	//			LvConnections.SelectedItem = item;
-		//	//			break;
-		//	//		}
-		//	//	}
-		//	//}
-		//	//LvConnections_SelectionChanged(LvConnections, null);
-		//	//this.Cursor = Cursors.Arrow;
-		//}
-
+			if (id_picking != Guid.Empty)
+			{
+				foreach (var item in LvPickings.Items)
+				{
+					if (((Picking)item).Id == id_picking)
+					{
+						LvPickings.SelectedItem = item;
+						break;
+					}
+				}
+			}
+			LvPickings_SelectionChanged(LvEntries, null);
+			this.Cursor = Cursors.Arrow;
+		}
 		private void LvPickings_SelectionChanged(object sender, SelectionChangedEventArgs e)
 		{
 		}
@@ -102,14 +90,48 @@ namespace Peninsular.UserControls
 
 		}
 
+
+		private void BtPickingsEdit_Click(object sender, RoutedEventArgs e)
+		{
+
+		}
+		private void BtPickingsDelete_Click(object sender, RoutedEventArgs e)
+		{
+
+			if (LvPickings.SelectedItems.Count > 0)
+			{
+				var picking = (Picking)LvPickings.SelectedItem;
+
+				var pickingDelApi = new PickingDelApi();
+				var pickingDelRQ = new PickingDelRQ { Id_Picking = picking.Id };
+				var pickingDelRS = pickingDelApi.Post(pickingDelRQ);
+				if (pickingDelRS.Status == "Ok" && pickingDelRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
+				{
+					LvPickingsRefersh();
+					LvEntriesRefersh();
+				}
+				else
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+					MainOpacity(1d);
+				}
+			}
+		}
+		private void BtPickingsRefresh_Click(object sender, RoutedEventArgs e)
+		{
+			LvPickingsRefersh();
+			LvEntriesRefersh();
+		}
+
 		#endregion
 
 		#region Entries
 		private void LvEntriesRefersh()
 		{
-			LvEntriesRefersh(null);
+			LvEntriesRefersh(0);
 		}
-		private void LvEntriesRefersh(Entry entry)
+		private void LvEntriesRefersh(int id_entry)
 		{
 			this.Cursor = Cursors.Wait;
 			var entryGetAllApi = new EntryGetAllApi();
@@ -124,32 +146,18 @@ namespace Peninsular.UserControls
 				MainOpacity(1d);
 			}
 
-			if (entry != null)
+			if (id_entry != 0)
 			{
 				foreach (var item in LvEntries.Items)
 				{
-					if (((Entry)item).Id_Entry == entry.Id_Entry)
+					if (((Entry)item).Id_Entry == id_entry)
 					{
 						LvEntries.SelectedItem = item;
 						break;
 					}
 				}
 			}
-			LvEntries_SelectionChanged(LvEntries, null);
 			this.Cursor = Cursors.Arrow;
-		}
-		private void LvEntries_SelectionChanged(object sender, SelectionChangedEventArgs e)
-		{
-			if (LvEntries.SelectedItems.Count > 0)
-			{
-				//BtConnectionEdit.IsEnabled = true;
-				//BtConnectionDelete.IsEnabled = true;
-			}
-			else
-			{
-				//BtConnectionEdit.IsEnabled = false;
-				//BtConnectionDelete.IsEnabled = false;
-			}
 		}
 		private void LvEntries_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
@@ -157,7 +165,20 @@ namespace Peninsular.UserControls
 			{
 				var entry = (Entry)LvEntries.SelectedItem;
 
-
+				var pickingAddApi = new PickingAddApi();
+				var pickingAddRQ = new PickingAddRQ { Id_Entry = entry.Id_Entry };
+				var pickingAddRS = pickingAddApi.Post(pickingAddRQ);
+				if (pickingAddRS.Status == "Ok" && pickingAddRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
+				{
+					LvPickingsRefersh(pickingAddRS.Response.Id_Picking);
+					LvEntriesRefersh();
+				}
+				else
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+					MainOpacity(1d);
+				}
 			}
 		}
 		#endregion
@@ -187,9 +208,5 @@ namespace Peninsular.UserControls
 			}
 		}
 
-		private void BtRefresh_Click(object sender, RoutedEventArgs e)
-		{
-
-		}
 	}
 }

@@ -34,9 +34,9 @@ namespace Agsw.Peninsular.Business.Zebra
 
 		/// <inheritdoc />
 		/// <summary>
-		/// Pickings
+		/// Pickings Get By Date
 		/// </summary>
-		public async Task<PickingGetByDateRS> PickingsAsync(PickingGetByDateRQ pickingGetByDateRQ)
+		public async Task<PickingGetByDateRS> PickingsGetByDateAsync(PickingGetByDateRQ pickingGetByDateRQ)
 		{
 			var pickingGetByDateRS = new PickingGetByDateRS
 			{
@@ -46,7 +46,7 @@ namespace Agsw.Peninsular.Business.Zebra
 				Pickings = new List<Picking>()
 			};
 
-			using (var watch = Watch.Create("Pickings request process", LogLevel.Stats))
+			using (var watch = Watch.Create("Pickings Get By Date request process", LogLevel.Stats))
 			{
 				try
 				{
@@ -92,6 +92,109 @@ namespace Agsw.Peninsular.Business.Zebra
 			return pickingGetByDateRS;
 		}
 
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Add
+		/// </summary>
+		public async Task<PickingAddRS> PickingsAddAsync(PickingAddRQ pickingAddRQ)
+		{
+			var pickingAddRS = new PickingAddRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Pickings Add request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Add Picking
+					var ret = await _dalZebraPicking.InsertAsync(new RawMaterials.Data.Entities.ZebraPicking
+					{
+						Id = Guid.NewGuid(),
+						Id_Entry = pickingAddRQ.Id_Entry,
+						Timestamp = DateTime.Now,
+						User = String.Empty,
+						Status = ZebraPickingStatus.Disabled
+
+					}).ConfigureAwait(false);
+
+					if (ret == 0)
+					{
+						Core.Log.Verbose($"Picking could not be created from entry {pickingAddRQ.Id_Entry}.");
+						pickingAddRS.Status = ResponseStatus.Error;
+						pickingAddRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"Picking could not be created from entry {pickingAddRQ.Id_Entry}." });
+						pickingAddRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+					else
+						pickingAddRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+					#endregion
+
+				}
+				catch (Exception ex)
+				{
+					pickingAddRS.Status = ResponseStatus.Error;
+					pickingAddRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingAddRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingAddRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Del
+		/// </summary>
+		public async Task<PickingDelRS> PickingsDelAsync(PickingDelRQ pickingDelRQ)
+		{
+			var pickingDelRS = new PickingDelRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Pickings Del request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Del Picking
+					var ret = await _dalZebraPicking.DeleteAsync(pickingDelRQ.Id_Picking).ConfigureAwait(false);
+
+					if (ret == 0)
+					{
+						Core.Log.Verbose($"picking {pickingDelRQ.Id_Picking} has not been removed.");
+						pickingDelRS.Status = ResponseStatus.Error;
+						pickingDelRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"picking {pickingDelRQ.Id_Picking} has not been removed." });
+						pickingDelRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+					else
+						pickingDelRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+					#endregion
+
+				}
+				catch (Exception ex)
+				{
+					pickingDelRS.Status = ResponseStatus.Error;
+					pickingDelRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingDelRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingDelRS;
+		}
 		#endregion
 	}
 }

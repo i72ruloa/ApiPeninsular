@@ -36,7 +36,7 @@ namespace Agsw.Peninsular.Business.Zebra
 		/// <summary>
 		/// Entries
 		/// </summary>
-		public async Task<EntryGetAllRS> EntriesAsync(EntryGetAllRQ entryGetAllRQ)
+		public async Task<EntryGetAllRS> EntriesGetAllAsync(EntryGetAllRQ entryGetAllRQ)
 		{
 			var entryGetAllRS = new EntryGetAllRS
 			{
