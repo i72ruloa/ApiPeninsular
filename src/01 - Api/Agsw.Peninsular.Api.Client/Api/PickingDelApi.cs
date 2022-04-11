@@ -17,7 +17,7 @@ namespace Peninsular.Api.Client.Api
 {
     public class PickingDelApi : ApiBase
     {
-        private static readonly string Path = "/zebra/pickingsdell";
+        private static readonly string Path = "/zebra/pickingsdel";
 
         /// <summary>
         /// Post

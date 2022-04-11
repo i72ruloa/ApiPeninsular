@@ -84,14 +84,28 @@ namespace Peninsular.UserControls
 		}
 		private void LvPickings_SelectionChanged(object sender, SelectionChangedEventArgs e)
 		{
+			if (LvPickings.SelectedItems.Count > 0)
+			{
+				BtPickingsDelivery.IsEnabled = true;
+				BtPickingsDelete.IsEnabled = true;
+			}
+			else
+			{
+				BtPickingsDelivery.IsEnabled = false;
+				BtPickingsDelete.IsEnabled = false;
+			}
 		}
 		private void LvPickings_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
 
 		}
 
+		private void DpDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+		{
+			LvPickingsRefersh();
+		}
 
-		private void BtPickingsEdit_Click(object sender, RoutedEventArgs e)
+		private void BtPickingsDelivery_Click(object sender, RoutedEventArgs e)
 		{
 
 		}
@@ -100,22 +114,26 @@ namespace Peninsular.UserControls
 
 			if (LvPickings.SelectedItems.Count > 0)
 			{
+				MainOpacity(0.5d);
 				var picking = (Picking)LvPickings.SelectedItem;
-
-				var pickingDelApi = new PickingDelApi();
-				var pickingDelRQ = new PickingDelRQ { Id_Picking = picking.Id };
-				var pickingDelRS = pickingDelApi.Post(pickingDelRQ);
-				if (pickingDelRS.Status == "Ok" && pickingDelRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
+				if (Message.ShowWindow($"¿Desea eliminar el picking {picking.Id_Entry}?", Message.MessageType.YesNo) == Message.MessageReturn.Yes)
 				{
-					LvPickingsRefersh();
-					LvEntriesRefersh();
+					var pickingDelApi = new PickingDelApi();
+					var pickingDelRQ = new PickingDelRQ { Id_Picking = picking.Id };
+					var pickingDelRS = pickingDelApi.Post(pickingDelRQ);
+					if (pickingDelRS.Status == "Ok" && pickingDelRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
+					{
+						LvPickingsRefersh();
+						LvEntriesRefersh();
+					}
+					else
+					{
+						MainOpacity(0.5d);
+						Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+						MainOpacity(1d);
+					}
 				}
-				else
-				{
-					MainOpacity(0.5d);
-					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-					MainOpacity(1d);
-				}
+				MainOpacity(1d);
 			}
 		}
 		private void BtPickingsRefresh_Click(object sender, RoutedEventArgs e)
@@ -182,31 +200,6 @@ namespace Peninsular.UserControls
 			}
 		}
 		#endregion
-
-		private void BtEntries_Click(object sender, RoutedEventArgs e)
-		{
-			var entryGetAllApi = new EntryGetAllApi();
-			var entryGetAllRQ = new EntryGetAllRQ();
-			var entryGetAllRS = entryGetAllApi.Post(entryGetAllRQ);
-			if (entryGetAllRS.Status == "Ok" && entryGetAllRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
-			{
-			}
-			else
-			{
-			}
-		}
-		private void BtDeliveries_Click(object sender, RoutedEventArgs e)
-		{
-			var deliveryGetByConoApi = new DeliveryGetByConoApi();
-			var deliveryGetByConoRQ = new DeliveryGetByConoRQ { Cono = 1M };
-			var deliveryGetByConoRS = deliveryGetByConoApi.Post(deliveryGetByConoRQ);
-			if (deliveryGetByConoRS.Status == "Ok" && deliveryGetByConoRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
-			{
-			}
-			else
-			{
-			}
-		}
 
 	}
 }

@@ -8,8 +8,6 @@
              xmlns:vsc="clr-namespace:Peninsular.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
-    <!--<Button x:Name="BtEntries" Content="Entries" Click="BtEntries_Click"/>
-        <Button x:Name="BtDeliveries" Content="Deliveries" Margin="0,20,0,0" Click="BtDeliveries_Click"/>-->
     <Border Background="{DynamicResource SecundaryBackgroundColor}">
         <Grid>
             <Grid x:Name="ConnectionPanel1" Visibility="Visible">
@@ -18,12 +16,12 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <ToolBar Grid.Row="0" Style="{StaticResource MaterialDesignToolBar}" Height="40" Margin="0 0 1 0">
-                    <!--<Button  x:Name="BtConnectionAdd" ToolTip="Nueva..." Click="BtConnectionAdd_Click" Content="{materialDesign:PackIcon Kind=AddBold}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>-->
-                    <Button  x:Name="BtPickingsEdit" ToolTip="Editar" Click="BtPickingsEdit_Click" Content="{materialDesign:PackIcon Kind=Edit}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                    <Button x:Name="BtPickingsDelivery" ToolTip="Entregas" Click="BtPickingsDelivery_Click" Content="{materialDesign:PackIcon Kind=Truck}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                     <Button x:Name="BtPickingsDelete" ToolTip="Eliminar" Click="BtPickingsDelete_Click" Content="{materialDesign:PackIcon Kind=Delete}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                    <Separator/>
                     <Button x:Name="BtPickingsRefresh" ToolTip="Actualizar" Click="BtPickingsRefresh_Click" Content="{materialDesign:PackIcon Kind=Refresh}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                     <Separator/>
-                    <DatePicker  x:Name="DpDate"/>
+                    <DatePicker  x:Name="DpDate" SelectedDateChanged="DpDate_SelectedDateChanged"/>
                 </ToolBar>
 
                 <Border Grid.Row="1" Margin="3 0 3 3" BorderThickness="1" BorderBrush="LightGray">
