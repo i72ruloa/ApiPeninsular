@@ -10,13 +10,13 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Zebra
+namespace Agsw.Peninsular.Models.Zebra.Pickings
 {
-    [XmlRoot("EntryGetAllRS", Namespace = "http://agsw.es/queryanalyzer/models/zebra")]
+    [XmlRoot("PickingAddRS", Namespace = "http://agsw.es/queryanalyzer/models/zebra/pickings")]
     [DataContract, Serializable]
-	public class EntryGetAllRS : Response
+	public class PickingAddRS : Response
 	{
-		[XmlArray("Entries"), XmlArrayItem("Entry"), DataMember(Name = "entries", EmitDefaultValue = false)]
-		public List<Entry> Entries { get; set; }
+		[XmlArray("Pickings"), XmlArrayItem("Picking"), DataMember(Name = "pickings", EmitDefaultValue = false)]
+		public List<Picking> Pickings { get; set; }
 	}
 }

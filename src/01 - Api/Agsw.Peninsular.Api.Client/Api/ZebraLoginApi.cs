@@ -11,7 +11,7 @@ using System.Net.Http;
 using System.Text.Json;
 using Peninsular.Api.Client.Models.Api;
 using System.Text.Json.Serialization;
-using Agsw.Peninsular.Models.Zebra;
+using Agsw.Peninsular.Models.Zebra.Login;
 using Peninsular.Api.Client.Models.Zebra;
 
 namespace Peninsular.Api.Client.Api

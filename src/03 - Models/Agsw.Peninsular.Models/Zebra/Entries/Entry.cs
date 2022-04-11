@@ -5,31 +5,18 @@ Unauthorized copying of this file, via any medium is strictly prohibited
 Proprietary and confidential
 */
 
-using Agsw.Peninsular.Models.Enums;
 using System;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Zebra
+namespace Agsw.Peninsular.Models.Zebra.Entries
 {
-    [XmlRoot("Picking", Namespace = "http://agsw.es/queryanalyzer/models/zebra")]
+    [XmlRoot("Entry", Namespace = "http://agsw.es/queryanalyzer/models/zebra/entries")]
     [DataContract, Serializable]
-	public class Picking
+	public class Entry
 	{
-		[XmlAttribute, DataMember(Name = "id", EmitDefaultValue = false)]
-		public Guid Id { get; set; }
-
 		[XmlAttribute, DataMember(Name = "id_Entry", EmitDefaultValue = false)]
 		public int Id_Entry { get; set; }
-
-		[XmlAttribute, DataMember(Name = "timestamp", EmitDefaultValue = false)]
-		public DateTime Timestamp { get; set; }
-
-		[XmlAttribute, DataMember(Name = "user", EmitDefaultValue = false)]
-		public string User { get; set; }
-
-		[XmlAttribute, DataMember(Name = "status", EmitDefaultValue = false)]
-		public ZebraPickingStatus Status { get; set; }
 
 		[XmlAttribute, DataMember(Name = "id_Company", EmitDefaultValue = false)]
 		public int Id_Company { get; set; }
@@ -55,11 +42,13 @@ namespace Agsw.Peninsular.Models.Zebra
 		[XmlAttribute, DataMember(Name = "nif", EmitDefaultValue = false)]
 		public string Nif { get; set; }
 
+		[XmlAttribute, DataMember(Name = "status", EmitDefaultValue = false)]
+		public int Status { get; set; }
+
 		[XmlAttribute, DataMember(Name = "weight", EmitDefaultValue = false)]
 		public float Weight { get; set; }
 
 		[XmlAttribute, DataMember(Name = "comment", EmitDefaultValue = false)]
 		public string Comment { get; set; }
-
 	}
 }

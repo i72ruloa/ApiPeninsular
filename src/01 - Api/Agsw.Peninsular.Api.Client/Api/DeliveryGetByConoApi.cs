@@ -13,6 +13,7 @@ using Peninsular.Api.Client.Models.Api;
 using System.Text.Json.Serialization;
 using Agsw.Peninsular.Models.Zebra;
 using Peninsular.Api.Client.Models.Zebra;
+using Agsw.Peninsular.Models.Zebra.Deliveries;
 
 namespace Peninsular.Api.Client.Api
 {

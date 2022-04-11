@@ -9,11 +9,13 @@ using System;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Zebra
+namespace Agsw.Peninsular.Models.Zebra.Pickings
 {
-    [XmlRoot("EntryGetAllRQ", Namespace = "http://agsw.es/queryanalyzer/models/zebra")]
+    [XmlRoot("PickingAddRQ", Namespace = "http://agsw.es/queryanalyzer/models/zebra/pickings")]
     [DataContract, Serializable]
-	public class EntryGetAllRQ
+	public class PickingAddRQ
 	{
+		[XmlAttribute, DataMember(Name = "date", EmitDefaultValue = false)]
+		public DateTime Date { get; set; }
 	}
 }

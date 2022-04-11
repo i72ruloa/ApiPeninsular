@@ -10,9 +10,9 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Zebra
+namespace Agsw.Peninsular.Models.Zebra.Deliveries
 {
-    [XmlRoot("Customer", Namespace = "http://agsw.es/queryanalyzer/models/zebra")]
+    [XmlRoot("Customer", Namespace = "http://agsw.es/queryanalyzer/models/zebra/deliveries")]
     [DataContract, Serializable]
 	public class Customer
 	{

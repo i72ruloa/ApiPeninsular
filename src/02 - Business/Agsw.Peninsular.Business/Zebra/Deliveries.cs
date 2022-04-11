@@ -17,6 +17,7 @@ using Agsw.Peninsular.Models.Zebra;
 using Agsw.RawMaterials.Data.Interfaces;
 using Agsw.Peninsular.Data.Movex.Interfaces;
 using Agsw.Peninsular.Data.Movex.Db2;
+using Agsw.Peninsular.Models.Zebra.Deliveries;
 // ReSharper disable UnusedMember.Global
 
 namespace Agsw.Peninsular.Business.Zebra

@@ -14,7 +14,7 @@ using TWCore;
 using TWCore.Diagnostics.Log;
 using Agsw.Peninsular.Models.Enums;
 using Agsw.Peninsular.Models;
-using Agsw.Peninsular.Models.Zebra;
+using Agsw.Peninsular.Models.Zebra.Login;
 using Agsw.RawMaterials.Data.Interfaces;
 // ReSharper disable UnusedMember.Global
 

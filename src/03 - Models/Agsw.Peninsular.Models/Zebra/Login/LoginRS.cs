@@ -9,9 +9,9 @@ using System;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Zebra
+namespace Agsw.Peninsular.Models.Zebra.Login
 {
-    [XmlRoot("LoginRS", Namespace = "http://agsw.es/queryanalyzer/models/zebra")]
+    [XmlRoot("LoginRS", Namespace = "http://agsw.es/queryanalyzer/models/zebra/login")]
     [DataContract, Serializable]
 	public class LoginRS : Response
 	{

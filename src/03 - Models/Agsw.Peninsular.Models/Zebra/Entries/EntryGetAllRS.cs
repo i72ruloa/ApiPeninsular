@@ -10,13 +10,13 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Zebra
+namespace Agsw.Peninsular.Models.Zebra.Entries
 {
-    [XmlRoot("DeliveryGetByConoRS", Namespace = "http://agsw.es/queryanalyzer/models/zebra")]
+    [XmlRoot("EntryGetAllRS", Namespace = "http://agsw.es/queryanalyzer/models/zebra/entries")]
     [DataContract, Serializable]
-	public class DeliveryGetByConoRS : Response
+	public class EntryGetAllRS : Response
 	{
-		[XmlArray("Divisions"), XmlArrayItem("Division"), DataMember(Name = "divisions", EmitDefaultValue = false)]
-		public List<Division> Divisions { get; set; }
+		[XmlArray("Entries"), XmlArrayItem("Entry"), DataMember(Name = "entries", EmitDefaultValue = false)]
+		public List<Entry> Entries { get; set; }
 	}
 }

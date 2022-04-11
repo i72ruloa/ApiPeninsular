@@ -13,6 +13,8 @@ using System.Windows.Shapes;
 using Peninsular.Api.Client.Api;
 using Peninsular.Windows;
 using Agsw.Peninsular.Models.Zebra;
+using Agsw.Peninsular.Models.Zebra.Entries;
+using Agsw.Peninsular.Models.Zebra.Deliveries;
 
 namespace Peninsular.UserControls
 {

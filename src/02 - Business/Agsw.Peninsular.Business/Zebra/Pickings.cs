@@ -15,6 +15,7 @@ using Agsw.Peninsular.Models.Enums;
 using Agsw.Peninsular.Models;
 using Agsw.Peninsular.Models.Zebra;
 using Agsw.RawMaterials.Data.Interfaces;
+using Agsw.Peninsular.Models.Zebra.Pickings;
 // ReSharper disable UnusedMember.Global
 
 namespace Agsw.Peninsular.Business.Zebra

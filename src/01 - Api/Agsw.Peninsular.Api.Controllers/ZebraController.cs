@@ -10,9 +10,12 @@ using Microsoft.AspNetCore.Mvc;
 using TWCore;
 using Agsw.Peninsular.Api.Common.Server.Controllers;
 using Agsw.Peninsular.Api.Common.Server;
-using Agsw.Peninsular.Models.Zebra;
+using Agsw.Peninsular.Models.Zebra.Login;
 using Agsw.Peninsular.Business;
 using Agsw.Peninsular.Business.Zebra;
+using Agsw.Peninsular.Models.Zebra.Entries;
+using Agsw.Peninsular.Models.Zebra.Pickings;
+using Agsw.Peninsular.Models.Zebra.Deliveries;
 
 namespace Agsw.Peninsular.Api.Controllers
 {

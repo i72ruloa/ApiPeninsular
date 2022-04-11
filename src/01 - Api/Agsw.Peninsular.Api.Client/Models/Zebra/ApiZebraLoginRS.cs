@@ -7,7 +7,7 @@ Proprietary and confidential
 
 using System;
 using System.Runtime.Serialization;
-using Agsw.Peninsular.Models.Zebra;
+using Agsw.Peninsular.Models.Zebra.Login;
 using Peninsular.Api.Client.Models.Api;
 
 namespace Peninsular.Api.Client.Models.Zebra

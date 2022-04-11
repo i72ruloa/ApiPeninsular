@@ -9,7 +9,7 @@ using System;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
-using Agsw.Peninsular.Models.Zebra;
+using Agsw.Peninsular.Models.Zebra.Login;
 using Peninsular.Api.Client.Api;
 
 namespace Peninsular.Windows

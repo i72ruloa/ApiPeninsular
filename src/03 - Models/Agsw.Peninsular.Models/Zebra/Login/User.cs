@@ -9,16 +9,19 @@ using System;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Zebra
+namespace Agsw.Peninsular.Models.Zebra.Login
 {
-    [XmlRoot("LoginRQ", Namespace = "http://agsw.es/queryanalyzer/models/zebra")]
+    [XmlRoot("User", Namespace = "http://agsw.es/queryanalyzer/models/zebra/login")]
     [DataContract, Serializable]
-	public class LoginRQ
+	public class User
 	{
+		[XmlAttribute, DataMember(Name = "id", EmitDefaultValue = false)]
+		public Guid Id { get; set; }
+
 		[XmlAttribute, DataMember(Name = "account", EmitDefaultValue = false)]
 		public string Account { get; set; }
 
-		[XmlAttribute, DataMember(Name = "password", EmitDefaultValue = false)]
-		public string Password { get; set; }
+		[XmlAttribute, DataMember(Name = "name", EmitDefaultValue = false)]
+		public string Name { get; set; }
 	}
 }
