@@ -133,11 +133,11 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
-		/// Post Deliveries request
+		/// Post Deliveries Get By Cono request
 		/// </summary>
-		/// <param name="deliveryGetByConoRQ">Deliveries Api request model</param>
+		/// <param name="deliveryGetByConoRQ">DeliveriesGet By Cono Api request model</param>
 		/// <param name="cancellationToken">Cancellation token</param>
-		/// <returns>Deliveries api response</returns>
+		/// <returns>DeliveriesGet By Cono api response</returns>
 		[HttpPost("zebra/deliveriesgetbycono")]
 		[ApiExplorerSettings(GroupName = "v1")]
 		[FormatFilter]
@@ -146,6 +146,22 @@ namespace Agsw.Peninsular.Api.Controllers
 		{
 			var deliveries = new Deliveries();
 			return deliveries.DeliveriesGetByConoAsync(deliveryGetByConoRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Deliveries Add request
+		/// </summary>
+		/// <param name="deliveryAddRQ">Deliveries Add Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Deliveries Add api response</returns>
+		[HttpPost("zebra/deliveriesadd")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<DeliveryAddRS>), 200)]
+		public DeliveryAddRS DeliveriesAdd([FromBody] DeliveryAddRQ deliveryAddRQ, CancellationToken cancellationToken)
+		{
+			var deliveries = new Deliveries();
+			return deliveries.DeliveriesAddAsync(deliveryAddRQ).WaitAndResults();
 		}
 		#endregion
 	}

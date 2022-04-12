@@ -110,9 +110,10 @@ namespace Agsw.Peninsular.Business.Zebra
 				try
 				{
 					#region Add Picking
+					var pickingId = Guid.NewGuid();
 					var ret = await _dalZebraPicking.InsertAsync(new RawMaterials.Data.Entities.ZebraPicking
 					{
-						Id = Guid.NewGuid(),
+						Id = pickingId,
 						Id_Entry = pickingAddRQ.Id_Entry,
 						Timestamp = DateTime.Now,
 						User = String.Empty,
@@ -128,7 +129,10 @@ namespace Agsw.Peninsular.Business.Zebra
 						pickingAddRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 					}
 					else
+					{
+						pickingAddRS.Id_Picking = pickingId;
 						pickingAddRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+					}
 					#endregion
 
 				}

@@ -30,6 +30,10 @@ namespace Agsw.Peninsular.Business.Zebra
 	{
 		private IDalTICKET _dalTICKET;
 
+		#region Field
+		private readonly IDalZebraPickingDelivery _dalZebraPickingDelivery = Core.Injector.New<IDalZebraPickingDelivery>();
+		#endregion
+
 
 		/// <summary>
 		/// BatchOrders
@@ -42,7 +46,7 @@ namespace Agsw.Peninsular.Business.Zebra
 
 		/// <inheritdoc />
 		/// <summary>
-		/// Enties
+		/// Deliveries Get By Cono
 		/// </summary>
 		public async Task<DeliveryGetByConoRS> DeliveriesGetByConoAsync(DeliveryGetByConoRQ deliveryGetByConoRQ)
 		{
@@ -54,7 +58,7 @@ namespace Agsw.Peninsular.Business.Zebra
 				Divisions = new List<Division>()
 			};
 
-			using (var watch = Watch.Create("Deliveries request process", LogLevel.Stats))
+			using (var watch = Watch.Create("Deliveries Get By Cono request process", LogLevel.Stats))
 			{
 				try
 				{
@@ -146,6 +150,58 @@ namespace Agsw.Peninsular.Business.Zebra
 			return deliveryGetByConoRS;
 		}
 
+		/// <inheritdoc />
+		/// <summary>
+		/// Deliveries Add
+		/// </summary>
+		public async Task<DeliveryAddRS> DeliveriesAddAsync(DeliveryAddRQ deliveryGetByConoRQ)
+		{
+			var deliveryAddRS = new DeliveryAddRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Deliveries Add request process", LogLevel.Stats))
+			{
+				try
+				{
+					foreach (var delivery in deliveryGetByConoRQ.Deliveries)
+					{
+						await _dalZebraPickingDelivery.InsertAsync(new RawMaterials.Data.Entities.ZebraPickingDelivery
+						{
+							Picking = new RawMaterials.Data.Entities.ZebraPicking { Id = deliveryGetByConoRQ.Id_Picking },
+							Divi = delivery.Divi,
+							Cuno = delivery.Cuno,
+							Orno = delivery.Orno,
+							Dlix = delivery.Dlix,
+							Ponr = delivery.Ponr,
+							Itno = delivery.Itno,
+							Bono = delivery.Bono,
+							Bref = delivery.Bref,
+							Trqt = delivery.Trqt,
+							ChargedTicket = null
+						}).ConfigureAwait(false);
+					}
+
+					deliveryAddRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					deliveryAddRS.Status = ResponseStatus.Error;
+					deliveryAddRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					deliveryAddRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return deliveryAddRS;
+		}
 		#endregion
 	}
 }

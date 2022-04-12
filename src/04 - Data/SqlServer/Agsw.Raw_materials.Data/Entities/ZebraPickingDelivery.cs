@@ -9,17 +9,18 @@ using System;
 
 namespace Agsw.RawMaterials.Data.Entities
 {
-	public class ZebraPickingTicket
+	public class ZebraPickingDelivery
 	{
         public ZebraPicking Picking { get; set; }
-        public string ProposedTicket { get; set; }
-        public string Cuno { get; set; }
+        public string Divi { get; set; }
+        public int Cuno { get; set; }
         public string Orno { get; set; }
         public int Dlix { get; set; }
         public int Ponr { get; set; }
         public string Itno { get; set; }
+        public string Bono { get; set; }
         public string Bref { get; set; }
-        public decimal Trqt { get; set; }
+		public decimal Trqt { get; set; }
         public string ChargedTicket { get; set; }
     }
 }

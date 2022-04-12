@@ -15,68 +15,69 @@ using Agsw.RawMaterials.Data.Interfaces;
 
 namespace Agsw.RawMaterials.Data.SqlServer
 {
-	public class DalZebraPickingTicket : RawMaterialsDbDal, IDalZebraPickingTicket
+	public class DalZebraPickingDelivery : RawMaterialsDbDal, IDalZebraPickingDelivery
 	{
 		#region Sync Methods
-		public IEnumerable<ZebraPickingTicket> GetAll()
+		public IEnumerable<ZebraPickingDelivery> GetAll()
 			=> Data.SelectElements("sp_zebra_pickings_tickets_GetAll", FillEntity);
 
-		public IEnumerable<ZebraPickingTicket> GetByIdPicking(Guid idPicking)
+		public IEnumerable<ZebraPickingDelivery> GetByIdPicking(Guid idPicking)
 			=> Data.SelectElements("sp_zebra_pickings_tickets_GetByIdPicking", new { IdPicking = idPicking }, FillEntity);
 
-		public ZebraPickingTicket GetByIdPickingProposedTicket(Guid idPicking, string proposedTicket)
-			=> Data.SelectElement("sp_zebra_pickings_tickets_GetByIdPickingProposedTicket", new { IdPicking = idPicking, ProposedTicket = proposedTicket }, FillEntity);
+		public ZebraPickingDelivery GetByIdPickingTicket(Guid idPicking, string ticket)
+			=> Data.SelectElement("sp_zebra_pickings_tickets_GetByIdPickingTicket", new { IdPicking = idPicking, Bono = ticket }, FillEntity);
 
-		public int Insert(ZebraPickingTicket entity)
+		public int Insert(ZebraPickingDelivery entity)
 			=> Data.ExecuteNonQuery("sp_zebra_pickings_tickets_Ins", GetParameters(entity));
 
-		public int Update(ZebraPickingTicket entity)
+		public int Update(ZebraPickingDelivery entity)
 			=> Data.ExecuteNonQuery("sp_zebra_pickings_tickets_Upd", GetParameters(entity));
 
-		public int Delete(Guid idPicking, string proposedTicket)
-			=> Data.ExecuteNonQuery("sp_zebra_pickings_tickets_Del", new { IdPicking = idPicking, ProposedTicket = proposedTicket });
+		public int Delete(Guid idPicking, string ticket)
+			=> Data.ExecuteNonQuery("sp_zebra_pickings_tickets_Del", new { IdPicking = idPicking, Bono = ticket });
 		#endregion
 
 		#region Async Methods
-		public Task<IEnumerable<ZebraPickingTicket>> GetAllAsync()
+		public Task<IEnumerable<ZebraPickingDelivery>> GetAllAsync()
 			=> DataAsync.SelectElementsAsync("sp_zebra_pickings_tickets_GetAll", FillEntity);
 
-		public Task<IEnumerable<ZebraPickingTicket>> GetByIdPickingAsync(Guid idPicking)
+		public Task<IEnumerable<ZebraPickingDelivery>> GetByIdPickingAsync(Guid idPicking)
 			=> DataAsync.SelectElementsAsync("sp_zebra_pickings_tickets_GetByIdPicking", new { IdPicking = idPicking }, FillEntity);
 
-		public Task<ZebraPickingTicket> GetByIdPickingProposedTicketIdAsync(Guid idPicking, string proposedTicket)
-			=> DataAsync.SelectElementAsync("sp_zebra_pickings_tickets_GetByIdPickingProposedTicket", new { IdPicking = idPicking, ProposedTicket = proposedTicket }, FillEntity);
+		public Task<ZebraPickingDelivery> GetByIdPickingTicketIdAsync(Guid idPicking, string ticket)
+			=> DataAsync.SelectElementAsync("sp_zebra_pickings_tickets_GetByIdPickingTicket", new { IdPicking = idPicking, Bono = ticket }, FillEntity);
 
-		public Task<int> InsertAsync(ZebraPickingTicket entity)
+		public Task<int> InsertAsync(ZebraPickingDelivery entity)
 			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_tickets_Ins", GetParameters(entity));
 
-		public Task<int> UpdateAsync(ZebraPickingTicket entity)
+		public Task<int> UpdateAsync(ZebraPickingDelivery entity)
 			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_tickets_Upd", GetParameters(entity));
 
-		public Task<int> DeleteAsync(Guid idPicking, string proposedTicket)
-			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_tickets_Del", new { IdPicking = idPicking, ProposedTicket = proposedTicket });
+		public Task<int> DeleteAsync(Guid idPicking, string ticket)
+			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_tickets_Del", new { IdPicking = idPicking, Bono = ticket });
 		#endregion
 
 		#region Private Methods
-		private static ZebraPickingTicket FillEntity(EntityBinder binder, object[] rowValues)
+		private static ZebraPickingDelivery FillEntity(EntityBinder binder, object[] rowValues)
 		{
-			var ZebraPickingTicket = binder.Bind<ZebraPickingTicket>(rowValues);
+			var ZebraPickingTicket = binder.Bind<ZebraPickingDelivery>(rowValues);
 			ZebraPickingTicket.Picking = binder.Bind<ZebraPicking>(rowValues, "zebra_pickings_%");
 			return ZebraPickingTicket;
 		}
-		private static Dictionary<string, object> GetParameters(ZebraPickingTicket entity)
+		private static Dictionary<string, object> GetParameters(ZebraPickingDelivery entity)
 		{
 			Ensure.ArgumentNotNull(entity, "The entity can't be null");
 
 			var param = new Dictionary<string, object>
 			{
 				["@Id"] = entity.Picking.Id,
-				["@ProposedTicket"] = entity.ProposedTicket,
+				["@Divi"] = entity.Divi,
 				["@Cuno"] = entity.Cuno,
 				["@Orno"] = entity.Orno,
 				["@Dlix"] = entity.Dlix,
 				["@Ponr"] = entity.Ponr,
 				["@Itno"] = entity.Itno,
+				["@Bono"] = entity.Bono,
 				["@Bref"] = entity.Bref,
 				["@Trqt"] = entity.Trqt,
 				["@ChargedTicket"] = entity.ChargedTicket

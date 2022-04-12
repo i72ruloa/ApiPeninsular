@@ -42,13 +42,13 @@ namespace Peninsular.UserControls
 		}
 		private void UserControl_Loaded(object sender, RoutedEventArgs e)
 		{
+			PickingDisplayPanel(1);
 			DpDate.SelectedDate = DateTime.Today;
 			LvPickingsRefersh();
 			LvEntriesRefersh();
 		}
 
 		#region Pickings
-
 		private void LvPickingsRefersh()
 		{
 			LvPickingsRefersh(Guid.Empty);
@@ -86,30 +86,29 @@ namespace Peninsular.UserControls
 		{
 			if (LvPickings.SelectedItems.Count > 0)
 			{
-				BtPickingsDelivery.IsEnabled = true;
-				BtPickingsDelete.IsEnabled = true;
+				BtPickingDelivery.IsEnabled = true;
+				BtPickingDelete.IsEnabled = true;
 			}
 			else
 			{
-				BtPickingsDelivery.IsEnabled = false;
-				BtPickingsDelete.IsEnabled = false;
+				BtPickingDelivery.IsEnabled = false;
+				BtPickingDelete.IsEnabled = false;
 			}
 		}
 		private void LvPickings_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
-
+			BtPickingDelivery_Click(BtPickingDelivery, new RoutedEventArgs());
 		}
 
-		private void DpDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+		private void BtPickingDelivery_Click(object sender, RoutedEventArgs e)
 		{
-			LvPickingsRefersh();
+			if (LvPickings.SelectedItems.Count > 0)
+			{
+				PickingDisplayPanel(2);
+				LvDelyveryRefersh((Picking)LvPickings.SelectedItem);
+			}
 		}
-
-		private void BtPickingsDelivery_Click(object sender, RoutedEventArgs e)
-		{
-
-		}
-		private void BtPickingsDelete_Click(object sender, RoutedEventArgs e)
+		private void BtPickingDelete_Click(object sender, RoutedEventArgs e)
 		{
 
 			if (LvPickings.SelectedItems.Count > 0)
@@ -136,12 +135,37 @@ namespace Peninsular.UserControls
 				MainOpacity(1d);
 			}
 		}
-		private void BtPickingsRefresh_Click(object sender, RoutedEventArgs e)
+		private void BtPickingRefresh_Click(object sender, RoutedEventArgs e)
 		{
-			LvPickingsRefersh();
-			LvEntriesRefersh();
+			if (LvPickings.SelectedItems.Count > 0)
+				LvPickingsRefersh(((Picking)LvPickings.SelectedItem).Id);
+			else
+				LvPickingsRefersh();
+
+			if (LvEntries.SelectedItems.Count > 0)
+				LvEntriesRefersh(((Entry)LvEntries.SelectedItem).Id_Entry);
+			else
+				LvEntriesRefersh();
 		}
 
+		private void PickingDisplayPanel(int panel)
+		{
+			switch (panel)
+			{
+				case 1:
+					PickingPanel1.Visibility = Visibility.Visible;
+					PickingPanel2.Visibility = Visibility.Collapsed;
+					break;
+				case 2:
+					PickingPanel1.Visibility = Visibility.Collapsed;
+					PickingPanel2.Visibility = Visibility.Visible;
+					break;
+			}
+		}
+		private void DpDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+		{
+			LvPickingsRefersh();
+		}
 		#endregion
 
 		#region Entries
@@ -201,5 +225,49 @@ namespace Peninsular.UserControls
 		}
 		#endregion
 
+		#region Deliveries
+		private void LvDelyveryRefersh(Picking picking)
+		{
+			LvDelyveryRefersh(picking, string.Empty);
+		}
+		private void LvDelyveryRefersh(Picking picking, string delivery)
+		{
+			this.Cursor = Cursors.Wait;
+			LbDeliveryIdEntry.Content = picking.Id_Entry.ToString();
+			LbDeliveryTransporter.Content = $"{picking.Id_Transporter} - {picking.Name_Transporter}";
+			LbDeliveryNif.Content = picking.Nif;
+			LbDeliveryPlate.Content = picking.Plate_1;
+			if (!string.IsNullOrEmpty(picking.Plate_2))
+				LbDeliveryPlate.Content += $" - {picking.Plate_2}";
+			LbDeliveryWeight.Content = picking.Weight.ToString("###,###,##0");
+
+			this.Cursor = Cursors.Arrow;
+		}
+
+		private void BtDeliveryAdd_Click(object sender, RoutedEventArgs e)
+		{
+			MainOpacity(0.5d);
+			Deliveries.ShowWindow();
+			MainOpacity(1d);
+		}
+		private void BtDeliveryDelete_Click(object sender, RoutedEventArgs e)
+		{
+
+		}
+		private void BtDeliveryDetail_Click(object sender, RoutedEventArgs e)
+		{
+
+		}
+		private void BtDeliveryRefresh_Click(object sender, RoutedEventArgs e)
+		{
+			LvDelyveryRefersh((Picking)LvPickings.SelectedItem);
+		}
+
+		private void BtBack_Click(object sender, RoutedEventArgs e)
+		{
+			PickingDisplayPanel(1);
+		}
+
+		#endregion
 	}
 }
