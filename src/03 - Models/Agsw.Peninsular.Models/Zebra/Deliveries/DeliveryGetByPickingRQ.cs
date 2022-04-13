@@ -11,7 +11,7 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.Zebra.Deliveries
 {
-    [XmlRoot("DeliveryGetByPickingRQ", Namespace = "http://agsw.es/queryanalyzer/models/zebra/deliveries")]
+    [XmlRoot("DeliveryGetByPickingRQ", Namespace = "http://agsw.es/peninsular/models/zebra/deliveries")]
     [DataContract, Serializable]
 	public class DeliveryGetByPickingRQ
 	{

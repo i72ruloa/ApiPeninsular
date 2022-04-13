@@ -11,7 +11,7 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.Zebra.Login
 {
-    [XmlRoot("User", Namespace = "http://agsw.es/queryanalyzer/models/zebra/login")]
+    [XmlRoot("User", Namespace = "http://agsw.es/peninsular/models/zebra/login")]
     [DataContract, Serializable]
 	public class User
 	{

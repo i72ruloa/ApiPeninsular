@@ -11,7 +11,7 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.Zebra.Entries
 {
-    [XmlRoot("EntryGetAllRQ", Namespace = "http://agsw.es/queryanalyzer/models/zebra/entries")]
+    [XmlRoot("EntryGetAllRQ", Namespace = "http://agsw.es/peninsular/models/zebra/entries")]
     [DataContract, Serializable]
 	public class EntryGetAllRQ
 	{

@@ -12,7 +12,7 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.Zebra.Pickings
 {
-    [XmlRoot("PickingGetByDateRS", Namespace = "http://agsw.es/queryanalyzer/models/zebra/pickings")]
+    [XmlRoot("PickingGetByDateRS", Namespace = "http://agsw.es/peninsular/models/zebra/pickings")]
     [DataContract, Serializable]
 	public class PickingGetByDateRS : Response
 	{

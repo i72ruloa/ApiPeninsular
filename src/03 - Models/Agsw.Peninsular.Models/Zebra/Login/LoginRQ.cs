@@ -11,7 +11,7 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.Zebra.Login
 {
-    [XmlRoot("LoginRQ", Namespace = "http://agsw.es/queryanalyzer/models/zebra/login")]
+    [XmlRoot("LoginRQ", Namespace = "http://agsw.es/peninsular/models/zebra/login")]
     [DataContract, Serializable]
 	public class LoginRQ
 	{

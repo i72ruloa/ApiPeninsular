@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using TWCore;
 using TWCore.Data;
+using Agsw.Peninsular.Models.Enums;
 using Agsw.RawMaterials.Data.Entities;
 using Agsw.RawMaterials.Data.Interfaces;
 
@@ -33,6 +34,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 		public int Update(ZebraPicking entity)
 			=> Data.ExecuteNonQuery("sp_zebra_pickings_Upd", GetParameters(entity));
 
+		public int UpdateStatus(Guid id, ZebraPickingStatus status)
+			=> Data.ExecuteNonQuery("sp_zebra_pickings_UpdStatus", new { Id = id, Status = status });
+
 		public int Delete(Guid id)
 			=> Data.ExecuteNonQuery("sp_zebra_pickings_Del", new { Id = id });
 		#endregion
@@ -52,6 +56,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 
 		public Task<int> UpdateAsync(ZebraPicking entity)
 			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_Upd", GetParameters(entity));
+
+		public Task<int> UpdateStatusAsync(Guid id, ZebraPickingStatus status)
+			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_UpdStatus", new { Id = id, Status = status });
 
 		public Task<int> DeleteAsync(Guid id)
 			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_Del", new { Id = id });

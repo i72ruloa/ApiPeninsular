@@ -11,7 +11,7 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.BatchOrders
 {
-	[XmlRoot("BatchOrdersRS", Namespace = "http://agsw.es/queryanalyzer/models/batchorders")]
+	[XmlRoot("BatchOrdersRS", Namespace = "http://agsw.es/peninsular/models/batchorders")]
 	[DataContract, Serializable]
 	public sealed class BatchOrdersRS : Response
 	{

@@ -154,6 +154,54 @@ namespace Agsw.Peninsular.Business.Zebra
 
 		/// <inheritdoc />
 		/// <summary>
+		/// Pickings Upd Status
+		/// </summary>
+		public async Task<PickingUpdStatusRS> PickingsUpdStatusAsync(PickingUpdStatusRQ pickingUpdStatusRQ)
+		{
+			var pickingUpdStatusRS = new PickingUpdStatusRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Pickings Upd Status request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Upd Status Picking
+					var ret = await _dalZebraPicking.UpdateStatusAsync(pickingUpdStatusRQ.Id_Picking, pickingUpdStatusRQ.Status).ConfigureAwait(false);
+
+					if (ret == 0)
+					{
+						Core.Log.Verbose($"The status of picking {pickingUpdStatusRQ.Id_Picking} has not been changed.");
+						pickingUpdStatusRS.Status = ResponseStatus.Error;
+						pickingUpdStatusRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"The status of picking {pickingUpdStatusRQ.Id_Picking} has not been changed." });
+						pickingUpdStatusRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+					else
+						pickingUpdStatusRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+					#endregion
+
+				}
+				catch (Exception ex)
+				{
+					pickingUpdStatusRS.Status = ResponseStatus.Error;
+					pickingUpdStatusRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingUpdStatusRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingUpdStatusRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
 		/// Pickings Del
 		/// </summary>
 		public async Task<PickingDelRS> PickingsDelAsync(PickingDelRQ pickingDelRQ)

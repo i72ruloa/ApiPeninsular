@@ -13,6 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\03 - Models\Agsw.Peninsular.Models.Enums\Agsw.Peninsular.Models.Enums.csproj" />
     <ProjectReference Include="..\Agsw.Raw_materials.Data\Agsw.RawMaterials.Data.csproj" />
   </ItemGroup>
 

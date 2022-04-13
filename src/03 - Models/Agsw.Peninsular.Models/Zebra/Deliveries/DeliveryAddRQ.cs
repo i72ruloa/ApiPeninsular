@@ -12,7 +12,7 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.Zebra.Deliveries
 {
-    [XmlRoot("DeliveryAddRQ", Namespace = "http://agsw.es/queryanalyzer/models/zebra/deliveries")]
+    [XmlRoot("DeliveryAddRQ", Namespace = "http://agsw.es/peninsular/models/zebra/deliveries")]
     [DataContract, Serializable]
 	public class DeliveryAddRQ
 	{

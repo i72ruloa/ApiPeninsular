@@ -11,7 +11,7 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.Zebra.Entries
 {
-    [XmlRoot("Entry", Namespace = "http://agsw.es/queryanalyzer/models/zebra/entries")]
+    [XmlRoot("Entry", Namespace = "http://agsw.es/peninsular/models/zebra/entries")]
     [DataContract, Serializable]
 	public class Entry
 	{

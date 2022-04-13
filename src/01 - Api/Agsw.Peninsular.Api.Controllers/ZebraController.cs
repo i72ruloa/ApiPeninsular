@@ -117,6 +117,22 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
+		/// Post Pickings Upd Status request
+		/// </summary>
+		/// <param name="pickingUpdStatusRQ">Pickings Upd Status Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Upd Status api response</returns>
+		[HttpPost("zebra/pickingsupdstatus")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingUpdStatusRS>), 200)]
+		public PickingUpdStatusRS PickingsUpdStatus([FromBody] PickingUpdStatusRQ pickingUpdStatusRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsUpdStatusAsync(pickingUpdStatusRQ).WaitAndResults();
+		}
+
+		/// <summary>
 		/// Post Pickings Del request
 		/// </summary>
 		/// <param name="pickingDelRQ">Pickings Del Api request model</param>
