@@ -47,12 +47,12 @@
                             <ListView.View>
                                 <GridView>
                                     <GridViewColumn Width="80" DisplayMemberBinding="{Binding Id_Entry}" Header="Id" />
-                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding Name_Transporter}" Header="Transportista" />
+                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding Transporter}" Header="Transportista" />
                                     <GridViewColumn Width="120" DisplayMemberBinding="{Binding Nif}" Header="Nif" />
-                                    <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate_1}" Header="Matrícula 1" />
-                                    <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate_2}" Header="Matrícula 2" />
+                                    <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate1}" Header="Matrícula 1" />
+                                    <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate2}" Header="Matrícula 2" />
                                     <GridViewColumn Width="100" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
-                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding Comment}" Header="Comentario" />
+                                    <GridViewColumn Width="300" DisplayMemberBinding="{Binding StatusText}" Header="Estado" />
                                 </GridView>
                             </ListView.View>
                         </ListView>
@@ -95,31 +95,90 @@
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="50"/>
                                 <RowDefinition Height="*"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="200"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="200"/>
                             </Grid.RowDefinitions>
                             <ToolBar Grid.Row="0" Style="{StaticResource MaterialDesignToolBar}" Height="40" Margin="0 0 1 0">
                                 <Button x:Name="BtDeliveryAdd" ToolTip="Añadir" Click="BtDeliveryAdd_Click" Content="{materialDesign:PackIcon Kind=AddBold}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                                 <Button x:Name="BtDeliveryDelete" ToolTip="Eliminar" Click="BtDeliveryDelete_Click" Content="{materialDesign:PackIcon Kind=Delete}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                                 <Separator/>
-                                <Button x:Name="BtDeliveryDetail" ToolTip="Detalle" Click="BtDeliveryDetail_Click" Content="{materialDesign:PackIcon Kind=BarcodeScan}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
-                                <Separator/>
                                 <Button x:Name="BtDeliveryRefresh" ToolTip="Actualizar" Click="BtDeliveryRefresh_Click" Content="{materialDesign:PackIcon Kind=Refresh}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                                <Separator/>
+                                <Label Content="Id:"  Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                                <Label x:Name="LbDeliveryIdEntry" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                                <Label Content="Transportista:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                                <Label x:Name="LbDeliveryTransporter" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                                <Label Content="Nif:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                                <Label x:Name="LbDeliveryNif" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                                <Label Content="Matrícula:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                                <Label x:Name="LbDeliveryPlate" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                                <Label Content="Peso:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                                <Label x:Name="LbDeliveryWeight" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
                             </ToolBar>
-
-                            <StackPanel Grid.Row="1" Orientation="Horizontal">
-                                <Label Content="Id:" Margin="20 10 0 20" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="14"/>
-                                <Label x:Name="LbDeliveryIdEntry" Content="XXXXXXXXXXXX" Margin="0 10 0 30" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="14" FontWeight="DemiBold"/>
-                                <Label Content="Transportista:" Margin="20 10 0 20" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="14"/>
-                                <Label x:Name="LbDeliveryTransporter" Content="XXXXXXXXXXXX" Margin="0 10 0 30" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="14" FontWeight="DemiBold"/>
-                                <Label Content="Nif:" Margin="20 10 0 20" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="14"/>
-                                <Label x:Name="LbDeliveryNif" Content="XXXXXXXXXXXX" Margin="0 10 0 30" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="14" FontWeight="DemiBold"/>
-                                <Label Content="Matrícula:" Margin="20 10 0 20" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="14"/>
-                                <Label x:Name="LbDeliveryPlate" Content="XXXXXXXXXXXX" Margin="0 10 0 30" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="14" FontWeight="DemiBold"/>
-                                <Label Content="Peso:" Margin="20 10 0 20" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="14"/>
-                                <Label x:Name="LbDeliveryWeight" Content="XXXXXXXXXXXX" Margin="0 10 0 30" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="14" FontWeight="DemiBold"/>
-                            </StackPanel>
-
+                            <ListView x:Name="LvDeliveries" Grid.Row="1" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                                      ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                                      SelectionChanged="LvDeliveries_SelectionChanged"
+                                      MouseDoubleClick="LvDeliveries_MouseDoubleClick">
+                                <ListView.Resources>
+                                    <Style TargetType="{x:Type GridViewColumnHeader}">
+                                        <Setter Property="Height" Value="36"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                        <Setter Property="Padding" Value="14 0 0 0"/>
+                                    </Style>
+                                </ListView.Resources>
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Width="100" DisplayMemberBinding="{Binding Division}" Header="División" />
+                                        <GridViewColumn Width="600" DisplayMemberBinding="{Binding Customer}" Header="Cliente" />
+                                        <GridViewColumn Width="140" DisplayMemberBinding="{Binding Delivery}" Header="Entrega" />
+                                        <GridViewColumn Width="140" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                            <GridSplitter Grid.Row="2" Height="5" HorizontalAlignment="Stretch" />
+                            <ListView x:Name="LvOrderLines" Grid.Row="3" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                                      ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                                      SelectionChanged="LvOrderLines_SelectionChanged">
+                                <ListView.Resources>
+                                    <Style TargetType="{x:Type GridViewColumnHeader}">
+                                        <Setter Property="Height" Value="36"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                        <Setter Property="Padding" Value="14 0 0 0"/>
+                                    </Style>
+                                </ListView.Resources>
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Width="100" DisplayMemberBinding="{Binding Line}" Header="Línea" />
+                                        <GridViewColumn Width="100" DisplayMemberBinding="{Binding Code}" Header="Código" />
+                                        <GridViewColumn Width="600" DisplayMemberBinding="{Binding Item}" Header="Artículo" />
+                                        <GridViewColumn Width="140" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                            <GridSplitter Grid.Row="4" Height="5" HorizontalAlignment="Stretch" />
+                            <ListView x:Name="LvTickets" Grid.Row="5" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                                      ScrollViewer.VerticalScrollBarVisibility="Visible">
+                                <ListView.Resources>
+                                    <Style TargetType="{x:Type GridViewColumnHeader}">
+                                        <Setter Property="Height" Value="36"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                        <Setter Property="Padding" Value="14 0 0 0"/>
+                                    </Style>
+                                </ListView.Resources>
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Width="200" DisplayMemberBinding="{Binding Ticket}" Header="Ticket" />
+                                        <GridViewColumn Width="200" DisplayMemberBinding="{Binding Reference}" Header="Referencia" />
+                                        <GridViewColumn Width="140" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
                         </Grid>
-
                     </TabItem>
                 </TabControl>
                 <StackPanel Grid.Row="1" FlowDirection="RightToLeft" Orientation="Horizontal" >

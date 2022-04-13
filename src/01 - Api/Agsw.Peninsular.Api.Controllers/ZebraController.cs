@@ -149,6 +149,22 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
+		/// Post Deliveries Get By Picking request
+		/// </summary>
+		/// <param name="deliveryGetByPickingRQ">DeliveriesGet By Picking Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>DeliveriesGet By Picking api response</returns>
+		[HttpPost("zebra/deliveriesgetbypicking")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<DeliveryGetByPickingRS>), 200)]
+		public DeliveryGetByPickingRS DeliveriesGetByPicking([FromBody] DeliveryGetByPickingRQ deliveryGetByPickingRQ, CancellationToken cancellationToken)
+		{
+			var deliveries = new Deliveries();
+			return deliveries.DeliveriesGetByPickingAsync(deliveryGetByPickingRQ).WaitAndResults();
+		}
+
+		/// <summary>
 		/// Post Deliveries Add request
 		/// </summary>
 		/// <param name="deliveryAddRQ">Deliveries Add Api request model</param>
@@ -162,6 +178,22 @@ namespace Agsw.Peninsular.Api.Controllers
 		{
 			var deliveries = new Deliveries();
 			return deliveries.DeliveriesAddAsync(deliveryAddRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Deliveries Del By Picking Delivery request
+		/// </summary>
+		/// <param name="deliveryDelByPickingDeliveryRQ">Deliveries Del By Picking Delivery Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Deliveries Del By Picking Delivery api response</returns>
+		[HttpPost("zebra/deliveriesdelbypickingdelivery")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<DeliveryDelByPickingDeliveryRS>), 200)]
+		public DeliveryDelByPickingDeliveryRS DeliveriesDelByPicking([FromBody] DeliveryDelByPickingDeliveryRQ deliveryDelByPickingDeliveryRQ, CancellationToken cancellationToken)
+		{
+			var deliveries = new Deliveries();
+			return deliveries.DeliveriesDelByPickingDeliveryAsync(deliveryDelByPickingDeliveryRQ).WaitAndResults();
 		}
 		#endregion
 	}

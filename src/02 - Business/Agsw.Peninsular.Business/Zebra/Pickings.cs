@@ -117,7 +117,7 @@ namespace Agsw.Peninsular.Business.Zebra
 						Id_Entry = pickingAddRQ.Id_Entry,
 						Timestamp = DateTime.Now,
 						User = String.Empty,
-						Status = ZebraPickingStatus.Disabled
+						Status = ZebraPickingStatus.Preparation
 
 					}).ConfigureAwait(false);
 

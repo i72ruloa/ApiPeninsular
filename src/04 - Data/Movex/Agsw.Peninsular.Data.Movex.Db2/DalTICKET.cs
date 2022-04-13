@@ -31,10 +31,12 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 			{
 				Connection = connection,
 				CommandType = System.Data.CommandType.Text,
-				CommandText = @"SELECT MTCONO, UADIVI, UACUNO, MTRIDN, UBDLIX, UBPONR, MTITNO, MTWHLO, MTWHSL, MTBANO, MTBREF, MTTRQT
+				CommandText = @"SELECT MTCONO, UADIVI, UACUNO, OKCUNM, MTRIDN, UBDLIX, UBPONR, MTITNO, MMFUDS, MTWHLO, MTWHSL, MTBANO, MTBREF, MTTRQT
 								FROM MVXBDTA.MITTRA
 									 LEFT OUTER JOIN MVXBDTA.ODLINE ON UBCONO = MTCONO AND UBORNO = MTRIDN AND UBPONR * 100 = MTRIDL AND UBDLIX = MTRIDI
-									 LEFT OUTER JOIN MVXBDTA.ODHEAD ON UACONO = MTCONO AND UAORNO = MTRIDN
+									 LEFT OUTER JOIN MVXBDTA.ODHEAD ON UACONO = MTCONO AND UAORNO = MTRIDN AND UADLIX = MTRIDI
+                                     LEFT OUTER JOIN MVXBDTA.OCUSMA ON OKCONO = MTCONO AND OKCUNO = UACUNO
+                                     LEFT OUTER JOIN MVXBDTA.MITMAS ON MMCONO = MTCONO AND MMITNO = MTITNO
 								WHERE MTCONO = ?
 								  AND MTTTYP = '31'
 								  AND UAORST = '60'
@@ -51,15 +53,17 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 					CONO = reader.IsDBNull(0) == false ? reader.GetDecimal(0) : decimal.Zero,
 					DIVI = reader.IsDBNull(1) == false ? reader.GetString(1).Trim() : null,
 					CUNO = reader.IsDBNull(2) == false ? reader.GetString(2).Trim() : null,
-					ORNO = reader.IsDBNull(3) == false ? reader.GetString(3).Trim() : null,
-					DLIX = reader.IsDBNull(4) == false ? reader.GetDecimal(4) : decimal.Zero,
-					PONR = reader.IsDBNull(5) == false ? reader.GetDecimal(5) : decimal.Zero,
-					ITNO = reader.IsDBNull(6) == false ? reader.GetString(6).Trim() : null,
-					WHLO = reader.IsDBNull(7) == false ? reader.GetString(7).Trim() : null,
-					WHSL = reader.IsDBNull(8) == false ? reader.GetString(8).Trim() : null,
-					BANO = reader.IsDBNull(9) == false ? reader.GetString(9).Trim() : null,
-					BREF = reader.IsDBNull(10) == false ? reader.GetString(10).Trim() : null,
-					TRQT = reader.IsDBNull(11) == false ? reader.GetDecimal(11) : decimal.Zero
+					CUNM = reader.IsDBNull(3) == false ? reader.GetString(3).Trim() : null,
+					ORNO = reader.IsDBNull(4) == false ? reader.GetString(4).Trim() : null,
+					DLIX = reader.IsDBNull(5) == false ? reader.GetDecimal(5) : decimal.Zero,
+					PONR = reader.IsDBNull(6) == false ? reader.GetDecimal(6) : decimal.Zero,
+					ITNO = reader.IsDBNull(7) == false ? reader.GetString(7).Trim() : null,
+					FUDS = reader.IsDBNull(8) == false ? reader.GetString(8).Trim() : null,
+					WHLO = reader.IsDBNull(9) == false ? reader.GetString(9).Trim() : null,
+					WHSL = reader.IsDBNull(10) == false ? reader.GetString(10).Trim() : null,
+					BANO = reader.IsDBNull(11) == false ? reader.GetString(11).Trim() : null,
+					BREF = reader.IsDBNull(12) == false ? reader.GetString(12).Trim() : null,
+					TRQT = reader.IsDBNull(13) == false ? reader.GetDecimal(13) : decimal.Zero
 				});
 			}
 

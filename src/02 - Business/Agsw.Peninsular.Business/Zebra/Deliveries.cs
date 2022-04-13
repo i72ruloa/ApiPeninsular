@@ -34,7 +34,6 @@ namespace Agsw.Peninsular.Business.Zebra
 		private readonly IDalZebraPickingDelivery _dalZebraPickingDelivery = Core.Injector.New<IDalZebraPickingDelivery>();
 		#endregion
 
-
 		/// <summary>
 		/// BatchOrders
 		/// </summary>
@@ -42,8 +41,8 @@ namespace Agsw.Peninsular.Business.Zebra
 		{
 			_dalTICKET = new DalTICKET();
 		}
-		#region Deliveries
 
+		#region Deliveries
 		/// <inheritdoc />
 		/// <summary>
 		/// Deliveries Get By Cono
@@ -71,10 +70,12 @@ namespace Agsw.Peninsular.Business.Zebra
 							Cono = Convert.ToInt32(dl.CONO),
 							Divi = dl.DIVI,
 							Cuno = Convert.ToInt32(dl.CUNO),
+							Cunm = dl.CUNM,
 							Orno = dl.ORNO,
 							Dlix = Convert.ToInt32(dl.DLIX),
 							Ponr = Convert.ToInt32(dl.PONR),
 							Itno = dl.ITNO,
+							Fuds = dl.FUDS,
 							Whlo = dl.WHLO,
 							Whsl = dl.WHSL,
 							Bano = dl.BANO,
@@ -100,6 +101,67 @@ namespace Agsw.Peninsular.Business.Zebra
 			}
 
 			return deliveryGetByConoRS;
+		}
+
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Deliveries Get By Picking
+		/// </summary>
+		public async Task<DeliveryGetByPickingRS> DeliveriesGetByPickingAsync(DeliveryGetByPickingRQ deliveryGetByPickingRQ)
+		{
+			var deliveryGetByPickingRS = new DeliveryGetByPickingRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Deliveries = new List<Delivery>()
+			};
+
+			using (var watch = Watch.Create("Deliveries Get By Picking request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Mapping fields
+
+					foreach (var dl in await _dalZebraPickingDelivery.GetByIdPickingAsync(deliveryGetByPickingRQ.Id_Picking).ConfigureAwait(false))
+					{
+						deliveryGetByPickingRS.Deliveries.Add(new Delivery
+						{
+							Cono = dl.Cono,
+							Divi = dl.Divi,
+							Cuno = dl.Cuno,
+							Cunm = dl.Cunm,
+							Orno = dl.Orno,
+							Dlix = dl.Dlix,
+							Ponr = dl.Ponr,
+							Itno = dl.Itno,
+							Fuds = dl.Fuds,
+							Whlo = dl.Whlo,
+							Whsl = dl.Whsl,
+							Bano = dl.Bano,
+							Bref = dl.Bref,
+							Trqt = dl.Trqt
+						});
+					}
+					#endregion
+
+					deliveryGetByPickingRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					deliveryGetByPickingRS.Status = ResponseStatus.Error;
+					deliveryGetByPickingRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					deliveryGetByPickingRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return deliveryGetByPickingRS;
 		}
 
 		/// <inheritdoc />
@@ -156,6 +218,45 @@ namespace Agsw.Peninsular.Business.Zebra
 			}
 
 			return deliveryAddRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Deliveries By Picking Delivery
+		/// </summary>
+		public async Task<DeliveryDelByPickingDeliveryRS> DeliveriesDelByPickingDeliveryAsync(DeliveryDelByPickingDeliveryRQ deliveryDelByPickingDeliveryRQ)
+		{
+			var deliveryDelByPickingDeliveryRS = new DeliveryDelByPickingDeliveryRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Deliveries Del By Picking Delivery request process", LogLevel.Stats))
+			{
+				try
+				{
+					var ret = await _dalZebraPickingDelivery.DeleteByPickingDeliveryAsync(deliveryDelByPickingDeliveryRQ.Id_Picking, deliveryDelByPickingDeliveryRQ.Cono, deliveryDelByPickingDeliveryRQ.Divi, deliveryDelByPickingDeliveryRQ.Cuno, deliveryDelByPickingDeliveryRQ.Orno, deliveryDelByPickingDeliveryRQ.Dlix).ConfigureAwait(false);
+					if (ret == 0)
+						deliveryDelByPickingDeliveryRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "No records have been deleted" });
+					else
+						deliveryDelByPickingDeliveryRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					deliveryDelByPickingDeliveryRS.Status = ResponseStatus.Error;
+					deliveryDelByPickingDeliveryRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					deliveryDelByPickingDeliveryRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return deliveryDelByPickingDeliveryRS;
 		}
 		#endregion
 	}

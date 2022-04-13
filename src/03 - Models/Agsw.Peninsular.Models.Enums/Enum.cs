@@ -142,9 +142,9 @@ namespace Agsw.Peninsular.Models.Enums
 	[JsonConverter(typeof(JsonStringEnumConverter))]
 	public enum ZebraPickingStatus
 	{
-		Disabled = 0,
-		Enabled = 1,
-		Locked = 2
+		Preparation = 0,
+		Ready = 1,
+		Assigned = 2,
+		Completed = 3
 	}
-
 }

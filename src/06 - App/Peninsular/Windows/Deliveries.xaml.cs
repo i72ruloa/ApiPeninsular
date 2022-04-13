@@ -1,17 +1,12 @@
-﻿using Agsw.Peninsular.Models.Zebra.Deliveries;
-using Agsw.Peninsular.Models.Zebra.Pickings;
-using Peninsular.Api.Client.Api;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using Agsw.Peninsular.Models.Zebra.Deliveries;
+using Agsw.Peninsular.Models.Zebra.Pickings;
+using Peninsular.Api.Client.Api;
 
 namespace Peninsular.Windows
 {
@@ -20,7 +15,8 @@ namespace Peninsular.Windows
 	/// </summary>
 	public partial class Deliveries : Window
 	{
-		private Picking _picking;
+		private Guid _idPicking;
+		private bool _ret;
 
 		public Deliveries()
 		{
@@ -46,7 +42,7 @@ namespace Peninsular.Windows
 						deliveryList.Add(new DeliveryList
 						{
 							Division = delivery.Divi,
-							Customer = $"{delivery.Cuno} - ",
+							Customer = $"{delivery.Cuno} - {delivery.Cunm}",
 							Delivery = $"{delivery.Orno} - {delivery.Dlix.ToString("####0")}",
 							Tag = deliveries.Where(i => i.Cono == delivery.Cono && i.Divi == delivery.Divi && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix).ToList()
 						});
@@ -79,7 +75,7 @@ namespace Peninsular.Windows
 			{
 				this.Cursor = Cursors.Wait;
 				var deliveryAddApi = new DeliveryAddApi();
-				var deliveryAddRQ = new DeliveryAddRQ { Id_Picking = _picking.Id, Deliveries = new List<Delivery>() };
+				var deliveryAddRQ = new DeliveryAddRQ { Id_Picking = _idPicking, Deliveries = new List<Delivery>() };
 
 				foreach (DeliveryList item in LvDeliveries.SelectedItems)
 				{
@@ -105,7 +101,10 @@ namespace Peninsular.Windows
 
 				var deliveryAddRS = deliveryAddApi.Post(deliveryAddRQ);
 				if (deliveryAddRS.Status == "Ok" && deliveryAddRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
+				{
+					_ret = true;
 					this.Close();
+				}
 				else
 					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
 				BtSelect.IsEnabled = false;
@@ -115,15 +114,16 @@ namespace Peninsular.Windows
 		}
 		private void BtCancel_Click(object sender, RoutedEventArgs e)
 		{
+			_ret = false;
 			this.Close();
 		}
 
-		public static void ShowWindow(Picking picking)
+		public static bool ShowWindow(Guid idPicking)
 		{
 			var window = new Deliveries();
-			window._picking = picking;
+			window._idPicking = idPicking;
 			window.ShowDialog();
-			//return window._user;
+			return window._ret;
 		}
 
 		public class DeliveryList
@@ -131,7 +131,6 @@ namespace Peninsular.Windows
 			public string Division { get; set; }
 			public string Customer { get; set; }
 			public string Delivery { get; set; }
-			public string Cuno { get; set; }
 			public List<Delivery> Tag { get; set; }
 		}
 	}

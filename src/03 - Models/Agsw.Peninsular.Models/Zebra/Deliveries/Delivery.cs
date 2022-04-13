@@ -24,6 +24,9 @@ namespace Agsw.Peninsular.Models.Zebra.Deliveries
 		[XmlAttribute, DataMember(Name = "cuno", EmitDefaultValue = false)]
 		public int Cuno { get; set; }
 
+		[XmlAttribute, DataMember(Name = "cunm", EmitDefaultValue = false)]
+		public string Cunm { get; set; }
+
 		[XmlAttribute, DataMember(Name = "orno", EmitDefaultValue = false)]
 		public string Orno { get; set; }
 
@@ -35,6 +38,9 @@ namespace Agsw.Peninsular.Models.Zebra.Deliveries
 
 		[XmlAttribute, DataMember(Name = "itno", EmitDefaultValue = false)]
 		public string Itno { get; set; }
+
+		[XmlAttribute, DataMember(Name = "fuds", EmitDefaultValue = false)]
+		public string Fuds { get; set; }
 
 		[XmlAttribute, DataMember(Name = "whlo", EmitDefaultValue = false)]
 		public string Whlo { get; set; }

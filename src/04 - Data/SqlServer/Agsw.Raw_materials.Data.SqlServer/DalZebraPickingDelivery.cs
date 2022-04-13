@@ -35,6 +35,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 
 		public int Delete(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix, int ponr, string itno, string whlo, string whsl, string bono)
 			=> Data.ExecuteNonQuery("sp_zebra_pickings_deliveries_Del", new { IdPicking = idPicking, Cono = cono, Divi = divi, Cuno = cuno, Orno = orno, Dlix = dlix, Ponr = ponr, Itno = itno, Whlo = whlo, Whsl = whsl, Bono = bono });
+
+		public int DeleteByPickingDelivery(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix)
+			=> Data.ExecuteNonQuery("sp_zebra_pickings_deliveries_DelByPickingDelivery", new { IdPicking = idPicking, Cono = cono, Divi = divi, Cuno = cuno, Orno = orno, Dlix = dlix });
 		#endregion
 
 		#region Async Methods
@@ -55,6 +58,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 
 		public Task<int> DeleteAsync(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix, int ponr, string itno, string whlo, string whsl, string bono)
 			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_deliveries_Del", new { IdPicking = idPicking, Cono = cono, Divi = divi, Cuno = cuno, Orno = orno, Dlix = dlix, Ponr = ponr, Itno = itno, Whlo = whlo, Whsl = whsl, Bono = bono });
+
+		public Task<int> DeleteByPickingDeliveryAsync(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix)
+			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_deliveries_DelByPickingDelivery", new { IdPicking = idPicking, Cono = cono, Divi = divi, Cuno = cuno, Orno = orno, Dlix = dlix });
 		#endregion
 
 		#region Private Methods

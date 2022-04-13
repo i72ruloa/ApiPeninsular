@@ -13,7 +13,7 @@ using Peninsular.Api.Client.Models.Api;
 namespace Peninsular.Api.Client.Models.Zebra
 {
 	/// <summary>
-	/// Api Delivery Get By Cono response object
+	/// Api Delivery Add response object
 	/// </summary>
 	[DataContract]
     public class ApiDeliveryAddRS : ApiResponse

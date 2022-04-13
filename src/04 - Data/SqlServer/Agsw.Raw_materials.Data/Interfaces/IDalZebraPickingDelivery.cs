@@ -21,6 +21,7 @@ namespace Agsw.RawMaterials.Data.Interfaces
 		int Insert(ZebraPickingDelivery entity);
 		int Update(ZebraPickingDelivery entity);
 		int Delete(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix, int ponr, string itno, string whlo, string whsl, string bono);
+		int DeleteByPickingDelivery(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix);
 		#endregion
 
 		#region Async Methods
@@ -30,6 +31,7 @@ namespace Agsw.RawMaterials.Data.Interfaces
 		Task<int> InsertAsync(ZebraPickingDelivery entity);
 		Task<int> UpdateAsync(ZebraPickingDelivery entity);
 		Task<int> DeleteAsync(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix, int ponr, string itno, string whlo, string whsl, string bono);
+		Task<int> DeleteByPickingDeliveryAsync(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix);
 		#endregion
 	}
 }
