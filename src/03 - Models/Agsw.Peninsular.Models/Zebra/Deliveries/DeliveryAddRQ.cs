@@ -20,6 +20,6 @@ namespace Agsw.Peninsular.Models.Zebra.Deliveries
 		public Guid Id_Picking { get; set; }
 
 		[XmlArray("Deliveries"), XmlArrayItem("Delivery"), DataMember(Name = "deliveries", EmitDefaultValue = false)]
-		public List<DeliveryAdd> Deliveries { get; set; }
+		public List<Delivery> Deliveries { get; set; }
 	}
 }

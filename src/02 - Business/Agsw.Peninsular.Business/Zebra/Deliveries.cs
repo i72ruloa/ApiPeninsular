@@ -55,7 +55,7 @@ namespace Agsw.Peninsular.Business.Zebra
 				Status = ResponseStatus.Success,
 				ResponseTime = 0,
 				Messages = new List<Message>(),
-				Divisions = new List<Division>()
+				Deliveries = new List<Delivery>()
 			};
 
 			using (var watch = Watch.Create("Deliveries Get By Cono request process", LogLevel.Stats))
@@ -63,71 +63,23 @@ namespace Agsw.Peninsular.Business.Zebra
 				try
 				{
 					#region Mapping fields
-					Division division = null;
-					Customer customer = null;
-					Delivery delivery = null;
-					DeliveryLine deliveryLine = null;
 
-					var divisionOld = string.Empty;
-					var CustomerOld = string.Empty;
-					var deliveryOld = string.Empty;
-					var deliveryLineOld = string.Empty;
-
-					foreach (var tk in _dalTICKET.GetByCono(deliveryGetByConoRQ.Cono))
+					foreach (var dl in _dalTICKET.GetByCono(deliveryGetByConoRQ.Cono))
 					{
-						if (divisionOld != tk.DIVI)
+						deliveryGetByConoRS.Deliveries.Add(new Delivery
 						{
-							division = new Division
-							{
-								Divi = tk.DIVI,
-								Conm = tk.CONM,
-								Customers = new List<Customer>()
-							};
-							deliveryGetByConoRS.Divisions.Add(division);
-							divisionOld = tk.DIVI;
-						}
-
-						if (CustomerOld != tk.CUNO)
-						{
-							customer = new Customer
-							{
-								Cuno = tk.CUNO,
-								Cunm = tk.CUNM,
-								Deliveries = new List<Delivery>()
-							};
-							division.Customers.Add(customer);
-							CustomerOld = tk.CUNO;
-						}
-
-						if (deliveryOld != $"{tk.ORNO}|{tk.DLIX}")
-						{
-							delivery = new Delivery
-							{
-								Orno = tk.ORNO,
-								Dlix = tk.DLIX,
-								DeliveryLines = new List<DeliveryLine>()
-							};
-							customer.Deliveries.Add(delivery);
-							deliveryOld = $"{tk.ORNO}|{tk.DLIX}";
-						}
-
-						if (deliveryLineOld != $"{tk.ORNO}|{tk.DLIX}|{tk.PONR}")
-						{
-							deliveryLine = new DeliveryLine
-							{
-								Ponr = tk.PONR,
-								Itno = tk.ITNO,
-								Tickets = new List<Ticket>()
-							};
-							delivery.DeliveryLines.Add(deliveryLine);
-							deliveryLineOld = $"{tk.ORNO}|{tk.DLIX}|{tk.PONR}";
-						}
-
-						deliveryLine.Tickets.Add(new Ticket
-						{
-							Bano = tk.BANO,
-							Bref = tk.BREF,
-							Trqt = tk.TRQT
+							Cono = Convert.ToInt32(dl.CONO),
+							Divi = dl.DIVI,
+							Cuno = Convert.ToInt32(dl.CUNO),
+							Orno = dl.ORNO,
+							Dlix = Convert.ToInt32(dl.DLIX),
+							Ponr = Convert.ToInt32(dl.PONR),
+							Itno = dl.ITNO,
+							Whlo = dl.WHLO,
+							Whsl = dl.WHSL,
+							Bano = dl.BANO,
+							Bref = dl.BREF,
+							Trqt = dl.TRQT
 						});
 					}
 					#endregion
@@ -172,16 +124,19 @@ namespace Agsw.Peninsular.Business.Zebra
 						await _dalZebraPickingDelivery.InsertAsync(new RawMaterials.Data.Entities.ZebraPickingDelivery
 						{
 							Picking = new RawMaterials.Data.Entities.ZebraPicking { Id = deliveryGetByConoRQ.Id_Picking },
+							Cono = delivery.Cono,
 							Divi = delivery.Divi,
 							Cuno = delivery.Cuno,
 							Orno = delivery.Orno,
 							Dlix = delivery.Dlix,
 							Ponr = delivery.Ponr,
 							Itno = delivery.Itno,
-							Bono = delivery.Bono,
+							Whlo = delivery.Whlo,
+							Whsl = delivery.Whsl,
+							Bano = delivery.Bano,
 							Bref = delivery.Bref,
 							Trqt = delivery.Trqt,
-							ChargedTicket = null
+							Ticket = null
 						}).ConfigureAwait(false);
 					}
 

@@ -22,19 +22,9 @@ namespace Agsw.Peninsular.Data.Movex.Entities
 		public string DIVI { get; set; }
 
 		/// <summary>
-		/// Division Name
-		/// </summary>
-		public string CONM { get; set; }
-
-		/// <summary>
 		/// Customer
 		/// </summary>
 		public string CUNO { get; set; }
-
-		/// <summary>
-		/// Customer Name
-		/// </summary>
-		public string CUNM { get; set; }
 
 		/// <summary>
 		/// Order Number
@@ -55,6 +45,16 @@ namespace Agsw.Peninsular.Data.Movex.Entities
 		/// Item Number
 		/// </summary>
 		public string ITNO { get; set; }
+
+		/// <summary>
+		/// Warehouse
+		/// </summary>
+		public string WHLO { get; set; }
+
+		/// <summary>
+		/// Location
+		/// </summary>
+		public string WHSL { get; set; }
 
 		/// <summary>
 		/// Lot number

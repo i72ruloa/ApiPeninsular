@@ -16,7 +16,7 @@ namespace Agsw.Peninsular.Models.Zebra.Deliveries
     [DataContract, Serializable]
 	public class DeliveryGetByConoRS : Response
 	{
-		[XmlArray("Divisions"), XmlArrayItem("Division"), DataMember(Name = "divisions", EmitDefaultValue = false)]
-		public List<Division> Divisions { get; set; }
+		[XmlArray("Deliveries"), XmlArrayItem("Delivery"), DataMember(Name = "deliveries", EmitDefaultValue = false)]
+		public List<Delivery> Deliveries { get; set; }
 	}
 }

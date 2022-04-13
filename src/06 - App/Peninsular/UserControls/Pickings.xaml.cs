@@ -247,7 +247,7 @@ namespace Peninsular.UserControls
 		private void BtDeliveryAdd_Click(object sender, RoutedEventArgs e)
 		{
 			MainOpacity(0.5d);
-			Deliveries.ShowWindow();
+			Deliveries.ShowWindow((Picking)LvPickings.SelectedItem);
 			MainOpacity(1d);
 		}
 		private void BtDeliveryDelete_Click(object sender, RoutedEventArgs e)

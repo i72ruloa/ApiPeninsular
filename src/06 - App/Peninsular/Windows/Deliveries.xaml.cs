@@ -1,8 +1,9 @@
 ﻿using Agsw.Peninsular.Models.Zebra.Deliveries;
+using Agsw.Peninsular.Models.Zebra.Pickings;
 using Peninsular.Api.Client.Api;
 using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +20,8 @@ namespace Peninsular.Windows
 	/// </summary>
 	public partial class Deliveries : Window
 	{
+		private Picking _picking;
+
 		public Deliveries()
 		{
 			InitializeComponent();
@@ -33,22 +36,21 @@ namespace Peninsular.Windows
 			var deliveryGetByConoRS = deliveryGetByConoApi.Post(deliveryGetByConoRQ);
 			if (deliveryGetByConoRS.Status == "Ok" && deliveryGetByConoRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
 			{
+				var key = string.Empty;
 				var deliveryList = new List<DeliveryList>();
-				foreach (var division in deliveryGetByConoRS.Response.Divisions)
+				var deliveries = deliveryGetByConoRS.Response.Deliveries;
+				foreach (var delivery in deliveries)
 				{
-					foreach (var customer in division.Customers)
+					if (key != $"{delivery.Cono}|{delivery.Divi}|{delivery.Cuno}|{delivery.Orno}|{delivery.Dlix}")
 					{
-						foreach (var delivery in customer.Deliveries)
+						deliveryList.Add(new DeliveryList
 						{
-							deliveryList.Add(new DeliveryList
-							{
-								Division = division.Divi,
-								Customer = $"{customer.Cuno} - {customer.Cunm}",
-								Delivery = $"{delivery.Orno} - {delivery.Dlix.ToString("####0")}",
-								Cuno = customer.Cuno,
-								Dlix = delivery
-							});
-						}
+							Division = delivery.Divi,
+							Customer = $"{delivery.Cuno} - ",
+							Delivery = $"{delivery.Orno} - {delivery.Dlix.ToString("####0")}",
+							Tag = deliveries.Where(i => i.Cono == delivery.Cono && i.Divi == delivery.Divi && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix).ToList()
+						});
+						key = $"{delivery.Cono}|{delivery.Divi}|{delivery.Cuno}|{delivery.Orno}|{delivery.Dlix}";
 					}
 				}
 				LvDeliveries.ItemsSource = deliveryList;
@@ -68,11 +70,47 @@ namespace Peninsular.Windows
 		}
 		private void LvDeliveries_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
-
+			BtSelect_Click(BtSelect, new RoutedEventArgs());
 		}
 
 		private void BtSelect_Click(object sender, RoutedEventArgs e)
 		{
+			if (LvDeliveries.Items.Count > 0)
+			{
+				this.Cursor = Cursors.Wait;
+				var deliveryAddApi = new DeliveryAddApi();
+				var deliveryAddRQ = new DeliveryAddRQ { Id_Picking = _picking.Id, Deliveries = new List<Delivery>() };
+
+				foreach (DeliveryList item in LvDeliveries.SelectedItems)
+				{
+					foreach (var delivery in item.Tag)
+					{
+						deliveryAddRQ.Deliveries.Add(new Delivery
+						{
+							Cono = delivery.Cono,
+							Divi = delivery.Divi,
+							Cuno = delivery.Cuno,
+							Orno = delivery.Orno,
+							Dlix = delivery.Dlix,
+							Ponr = delivery.Ponr,
+							Itno = delivery.Itno,
+							Whlo = delivery.Whlo,
+							Whsl = delivery.Whsl,
+							Bano = delivery.Bano,
+							Bref = delivery.Bref,
+							Trqt = delivery.Trqt * -1M
+						});
+					}
+				}
+
+				var deliveryAddRS = deliveryAddApi.Post(deliveryAddRQ);
+				if (deliveryAddRS.Status == "Ok" && deliveryAddRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
+					this.Close();
+				else
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				BtSelect.IsEnabled = false;
+				this.Cursor = Cursors.Arrow;
+			}
 
 		}
 		private void BtCancel_Click(object sender, RoutedEventArgs e)
@@ -80,9 +118,10 @@ namespace Peninsular.Windows
 			this.Close();
 		}
 
-		public static void ShowWindow()
+		public static void ShowWindow(Picking picking)
 		{
 			var window = new Deliveries();
+			window._picking = picking;
 			window.ShowDialog();
 			//return window._user;
 		}
@@ -93,7 +132,7 @@ namespace Peninsular.Windows
 			public string Customer { get; set; }
 			public string Delivery { get; set; }
 			public string Cuno { get; set; }
-			public Delivery Dlix { get; set; }
+			public List<Delivery> Tag { get; set; }
 		}
 	}
 }
