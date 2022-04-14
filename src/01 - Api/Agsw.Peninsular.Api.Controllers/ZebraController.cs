@@ -101,6 +101,22 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
+		/// Post Pickings Get Available request
+		/// </summary>
+		/// <param name="pickingGetAvailableRQ">Pickings Get Available Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Get Available api response</returns>
+		[HttpPost("zebra/pickingsgetavailable")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingGetAvailableRS>), 200)]
+		public PickingGetAvailableRS PickingsGetAvailable([FromBody] PickingGetAvailableRQ pickingGetAvailableRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsGetAvailableAsync(pickingGetAvailableRQ).WaitAndResults();
+		}
+
+		/// <summary>
 		/// Post Pickings Add request
 		/// </summary>
 		/// <param name="pickingAddRQ">Pickings Add Api request model</param>
@@ -130,6 +146,22 @@ namespace Agsw.Peninsular.Api.Controllers
 		{
 			var pickings = new Pickings();
 			return pickings.PickingsUpdStatusAsync(pickingUpdStatusRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Pickings Upd Device request
+		/// </summary>
+		/// <param name="pickingUpdDeviceRQ">Pickings Upd Device Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Upd Device api response</returns>
+		[HttpPost("zebra/pickingsupddevice")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingUpdDeviceRS>), 200)]
+		public PickingUpdDeviceRS PickingsDeviceStatus([FromBody] PickingUpdDeviceRQ pickingUpdDeviceRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsUpdDeviceAsync(pickingUpdDeviceRQ).WaitAndResults();
 		}
 
 		/// <summary>

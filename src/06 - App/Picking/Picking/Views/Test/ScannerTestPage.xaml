@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Picking.Views.ScannerTestPage">
+    <ContentPage.Content>
+        <StackLayout>
+            <Label x:Name="LbText"
+                VerticalOptions="CenterAndExpand" 
+                HorizontalOptions="CenterAndExpand" />
+            <Button x:Name="BtClose" Text="Cerrar" Clicked="BtClose_Clicked"/>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

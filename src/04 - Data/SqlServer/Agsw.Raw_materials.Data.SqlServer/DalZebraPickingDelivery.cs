@@ -27,6 +27,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 		public ZebraPickingDelivery GetById(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix, int ponr, string itno, string whlo, string whsl, string bono)
 			=> Data.SelectElement("sp_zebra_pickings_deliveries_GetById", new { IdPicking = idPicking, Cono = cono, Divi = divi, Cuno =  cuno, Orno =  orno, Dlix = dlix, Ponr = ponr, Itno = itno, Whlo = whlo, Whsl =  whsl, Bono =  bono }, FillEntity);
 
+		public ZebraPickingDelivery GetByDelivery(int cono, string divi, int cuno, string orno, int dlix)
+		    => Data.SelectElement("sp_zebra_pickings_deliveries_GetByDelivery", new { Cono = cono, Divi = divi, Cuno = cuno, Orno = orno, Dlix = dlix }, FillEntity);
+
 		public int Insert(ZebraPickingDelivery entity)
 			=> Data.ExecuteNonQuery("sp_zebra_pickings_deliveries_Ins", GetParameters(entity));
 
@@ -49,6 +52,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 
 		public Task<ZebraPickingDelivery> GetByIdAsync(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix, int ponr, string itno, string whlo, string whsl, string bono)
 			=> DataAsync.SelectElementAsync("sp_zebra_pickings_deliveries_GetById", new { IdPicking = idPicking, Cono = cono, Divi = divi, Cuno = cuno, Orno = orno, Dlix = dlix, Ponr = ponr, Itno = itno, Whlo = whlo, Whsl = whsl, Bono = bono }, FillEntity);
+
+		public Task<ZebraPickingDelivery> GetByDeliveryAsync(int cono, string divi, int cuno, string orno, int dlix)
+			=> DataAsync.SelectElementAsync("sp_zebra_pickings_deliveries_GetByDelivery", new { Cono = cono, Divi = divi, Cuno = cuno, Orno = orno, Dlix = dlix }, FillEntity);
 
 		public Task<int> InsertAsync(ZebraPickingDelivery entity)
 			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_deliveries_Ins", GetParameters(entity));

@@ -18,6 +18,7 @@ namespace Agsw.RawMaterials.Data.Interfaces
 		IEnumerable<ZebraPickingDelivery> GetAll();
 		IEnumerable<ZebraPickingDelivery> GetByIdPicking(Guid idPicking);
 		ZebraPickingDelivery GetById(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix, int ponr, string itno, string whlo, string whsl, string bono);
+		ZebraPickingDelivery GetByDelivery(int cono, string divi, int cuno, string orno, int dlix);
 		int Insert(ZebraPickingDelivery entity);
 		int Update(ZebraPickingDelivery entity);
 		int Delete(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix, int ponr, string itno, string whlo, string whsl, string bono);
@@ -28,6 +29,7 @@ namespace Agsw.RawMaterials.Data.Interfaces
 		Task<IEnumerable<ZebraPickingDelivery>> GetAllAsync();
 		Task<IEnumerable<ZebraPickingDelivery>> GetByIdPickingAsync(Guid idPicking);
 		Task<ZebraPickingDelivery> GetByIdAsync(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix, int ponr, string itno, string whlo, string whsl, string bono);
+		Task<ZebraPickingDelivery> GetByDeliveryAsync(int cono, string divi, int cuno, string orno, int dlix);
 		Task<int> InsertAsync(ZebraPickingDelivery entity);
 		Task<int> UpdateAsync(ZebraPickingDelivery entity);
 		Task<int> DeleteAsync(Guid idPicking, int cono, string divi, int cuno, string orno, int dlix, int ponr, string itno, string whlo, string whsl, string bono);

@@ -62,26 +62,41 @@ namespace Agsw.Peninsular.Business.Zebra
 				try
 				{
 					#region Mapping fields
-
+					var key = string.Empty;
+					var exist = false;
 					foreach (var dl in _dalTICKET.GetByCono(deliveryGetByConoRQ.Cono))
 					{
-						deliveryGetByConoRS.Deliveries.Add(new Delivery
+						if (key != $"{dl.CONO}|{dl.DIVI}|{dl.CUNO}|{dl.ORNO}|{dl.DLIX}")
 						{
-							Cono = Convert.ToInt32(dl.CONO),
-							Divi = dl.DIVI,
-							Cuno = Convert.ToInt32(dl.CUNO),
-							Cunm = dl.CUNM,
-							Orno = dl.ORNO,
-							Dlix = Convert.ToInt32(dl.DLIX),
-							Ponr = Convert.ToInt32(dl.PONR),
-							Itno = dl.ITNO,
-							Fuds = dl.FUDS,
-							Whlo = dl.WHLO,
-							Whsl = dl.WHSL,
-							Bano = dl.BANO,
-							Bref = dl.BREF,
-							Trqt = dl.TRQT
-						});
+							var zebraPickingDelivery = await _dalZebraPickingDelivery.GetByDeliveryAsync(Convert.ToInt32(dl.CONO), dl.DIVI, Convert.ToInt32(dl.CUNO), dl.ORNO, Convert.ToInt32(dl.DLIX)).ConfigureAwait(false);
+							if (zebraPickingDelivery == null)
+								exist = false;
+							else
+								exist = true;
+
+							key = $"{dl.CONO}|{dl.DIVI}|{dl.CUNO}|{dl.ORNO}|{dl.DLIX}";
+						}
+
+						if (!exist)
+						{
+							deliveryGetByConoRS.Deliveries.Add(new Delivery
+							{
+								Cono = Convert.ToInt32(dl.CONO),
+								Divi = dl.DIVI,
+								Cuno = Convert.ToInt32(dl.CUNO),
+								Cunm = dl.CUNM,
+								Orno = dl.ORNO,
+								Dlix = Convert.ToInt32(dl.DLIX),
+								Ponr = Convert.ToInt32(dl.PONR),
+								Itno = dl.ITNO,
+								Fuds = dl.FUDS,
+								Whlo = dl.WHLO,
+								Whsl = dl.WHSL,
+								Bano = dl.BANO,
+								Bref = dl.BREF,
+								Trqt = dl.TRQT
+							});
+						}
 					}
 					#endregion
 
@@ -102,7 +117,6 @@ namespace Agsw.Peninsular.Business.Zebra
 
 			return deliveryGetByConoRS;
 		}
-
 
 		/// <inheritdoc />
 		/// <summary>

@@ -15,6 +15,7 @@ namespace Agsw.RawMaterials.Data.Entities
         public Guid Id { get; set; }
         public int Id_Entry { get; set; }
         public DateTime Timestamp { get; set; }
+        public string Device { get; set; }
         public string User { get; set; }
         public ZebraPickingStatus Status { get; set; }
 		public int Id_Company { get; set; }

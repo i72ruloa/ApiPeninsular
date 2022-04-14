@@ -25,6 +25,9 @@ namespace Agsw.Peninsular.Models.Zebra.Pickings
 		[XmlAttribute, DataMember(Name = "timestamp", EmitDefaultValue = false)]
 		public DateTime Timestamp { get; set; }
 
+		[XmlAttribute, DataMember(Name = "device", EmitDefaultValue = false)]
+		public string Device { get; set; }
+
 		[XmlAttribute, DataMember(Name = "user", EmitDefaultValue = false)]
 		public string User { get; set; }
 

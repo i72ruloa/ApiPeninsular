@@ -22,6 +22,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 		public IEnumerable<ZebraPicking> GetAll()
 			=> Data.SelectElements("sp_zebra_pickings_GetAll", FillEntity);
 
+		public IEnumerable<ZebraPicking> GetAvailable()
+			=> Data.SelectElements("sp_zebra_pickings_GetAvailable", FillEntity);
+
 		public IEnumerable<ZebraPicking> GetByDate(DateTime date)
 			=> Data.SelectElements("sp_zebra_pickings_GetByDate", new { Date = date }, FillEntity);
 
@@ -37,6 +40,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 		public int UpdateStatus(Guid id, ZebraPickingStatus status)
 			=> Data.ExecuteNonQuery("sp_zebra_pickings_UpdStatus", new { Id = id, Status = status });
 
+		public int UpdateDevice(Guid id, string device)
+			=> Data.ExecuteNonQuery("sp_zebra_pickings_UpdDevice", new { Id = id, Device = device });
+
 		public int Delete(Guid id)
 			=> Data.ExecuteNonQuery("sp_zebra_pickings_Del", new { Id = id });
 		#endregion
@@ -44,6 +50,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 		#region Async Methods
 		public Task<IEnumerable<ZebraPicking>> GetAllAsync()
 			=> DataAsync.SelectElementsAsync("sp_zebra_pickings_GetAll", FillEntity);
+
+		public Task<IEnumerable<ZebraPicking>> GetAvailableAsync()
+			=> DataAsync.SelectElementsAsync("sp_zebra_pickings_GetAvailable", FillEntity);
 
 		public Task<IEnumerable<ZebraPicking>> GetByDateAsync(DateTime date)
 			=> DataAsync.SelectElementsAsync("sp_zebra_pickings_GetByDate", new { Date = date }, FillEntity);
@@ -59,6 +68,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 
 		public Task<int> UpdateStatusAsync(Guid id, ZebraPickingStatus status)
 			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_UpdStatus", new { Id = id, Status = status });
+
+		public Task<int> UpdateDeviceAsync(Guid id, string device)
+			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_UpdDevice", new { Id = id, Device = device });
 
 		public Task<int> DeleteAsync(Guid id)
 			=> DataAsync.ExecuteNonQueryAsync("sp_zebra_pickings_Del", new { Id = id });
@@ -80,6 +92,7 @@ namespace Agsw.RawMaterials.Data.SqlServer
 				["@Id_Entry"] = entity.Id_Entry,
 				["@Timestamp"] = entity.Timestamp,
 				["@User"] = entity.User,
+				["@Device"] = entity.Device,
 				["@Status"] = entity.Status
 			};
 

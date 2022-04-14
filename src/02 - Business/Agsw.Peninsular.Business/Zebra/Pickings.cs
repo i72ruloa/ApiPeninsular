@@ -58,6 +58,7 @@ namespace Agsw.Peninsular.Business.Zebra
 							Id = picking.Id,
 							Id_Entry = picking.Id_Entry,
 							Timestamp = picking.Timestamp,
+							Device = picking.Device,
 							User = picking.User,
 							Status = picking.Status,
 							Id_Company = picking.Id_Company,
@@ -90,6 +91,67 @@ namespace Agsw.Peninsular.Business.Zebra
 			}
 
 			return pickingGetByDateRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Get Available
+		/// </summary>
+		public async Task<PickingGetAvailableRS> PickingsGetAvailableAsync(PickingGetAvailableRQ pickingGetAvailableRQ)
+		{
+			var pickingGetAvailableRS = new PickingGetAvailableRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Pickings = new List<Picking>()
+			};
+
+			using (var watch = Watch.Create("Pickings Available Date request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Mapping fields
+					foreach (var picking in await _dalZebraPicking.GetAvailableAsync().ConfigureAwait(false))
+					{
+						pickingGetAvailableRS.Pickings.Add(new Picking
+						{
+							Id = picking.Id,
+							Id_Entry = picking.Id_Entry,
+							Timestamp = picking.Timestamp,
+							Device = picking.Device,
+							User = picking.User,
+							Status = picking.Status,
+							Id_Company = picking.Id_Company,
+							Id_Transporter = picking.Id_Transporter,
+							Name_Transporter = picking.Name_Transporter,
+							Code = picking.Code,
+							Code_Number = picking.Code_Number,
+							Plate_1 = picking.Plate_1,
+							Plate_2 = picking.Plate_2,
+							Nif = picking.Nif,
+							Weight = picking.Weight,
+							Comment = picking.Comment
+						});
+					}
+					#endregion
+
+					pickingGetAvailableRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingGetAvailableRS.Status = ResponseStatus.Error;
+					pickingGetAvailableRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingGetAvailableRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingGetAvailableRS;
 		}
 
 		/// <inheritdoc />
@@ -198,6 +260,54 @@ namespace Agsw.Peninsular.Business.Zebra
 			}
 
 			return pickingUpdStatusRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Upd Device
+		/// </summary>
+		public async Task<PickingUpdDeviceRS> PickingsUpdDeviceAsync(PickingUpdDeviceRQ pickingUpdDeviceRQ)
+		{
+			var pickingUpdDeviceRS = new PickingUpdDeviceRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Pickings Upd Device request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Upd Device Picking
+					var ret = await _dalZebraPicking.UpdateDeviceAsync(pickingUpdDeviceRQ.Id_Picking, pickingUpdDeviceRQ.Device).ConfigureAwait(false);
+
+					if (ret == 0)
+					{
+						Core.Log.Verbose($"The device of picking {pickingUpdDeviceRQ.Id_Picking} has not been changed.");
+						pickingUpdDeviceRS.Status = ResponseStatus.Error;
+						pickingUpdDeviceRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"The device of picking {pickingUpdDeviceRQ.Id_Picking} has not been changed." });
+						pickingUpdDeviceRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+					else
+						pickingUpdDeviceRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+					#endregion
+
+				}
+				catch (Exception ex)
+				{
+					pickingUpdDeviceRS.Status = ResponseStatus.Error;
+					pickingUpdDeviceRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingUpdDeviceRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingUpdDeviceRS;
 		}
 
 		/// <inheritdoc />
