@@ -38,6 +38,7 @@ namespace Picking.Droid
                 zebra.Status = "Status: EMDKManager object creation failed.";
             else
                 zebra.Status = "Status: EMDKManager object creation succeeded.";
+			zebra.ExternalStorageDirectory = Android.OS.Environment.ExternalStorageDirectory.Path;
 
             Xamarin.Forms.Device.StartTimer(new TimeSpan(0, 0, 0, 0, 100), () =>
             {

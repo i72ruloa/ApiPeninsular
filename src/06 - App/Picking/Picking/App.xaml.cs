@@ -1,6 +1,7 @@
 ﻿using Picking.Services;
 using Picking.Views;
 using System;
+using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
@@ -19,7 +20,7 @@ namespace Picking
 
         protected override void OnStart()
         {
-        }
+		}
 
         protected override void OnSleep()
         {
@@ -28,5 +29,5 @@ namespace Picking
         protected override void OnResume()
         {
         }
-    }
+	}
 }

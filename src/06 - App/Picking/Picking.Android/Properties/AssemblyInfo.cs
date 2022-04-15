@@ -30,3 +30,4 @@ using Android.App;
 [assembly: UsesPermission(Android.Manifest.Permission.WriteExternalStorage)]
 [assembly: UsesLibrary(Name = "com.symbol.emdk")]
 [assembly: UsesPermission("com.symbol.emdk.permission.EMDK")]
+[assembly: Application(UsesCleartextTraffic = true)]

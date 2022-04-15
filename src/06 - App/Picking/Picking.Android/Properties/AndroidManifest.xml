@@ -9,7 +9,8 @@
 	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 	<application 
 		android:label="Picking.Android" 
-		android:theme="@style/MainTheme">
+		android:theme="@style/MainTheme"
+		android:requestLegacyExternalStorage="true">
 		<uses-library android:name="com.symbol.emdk" />
 		<provider android:name="androidx.core.content.FileProvider"
 				  android:authorities="${applicationId}.fileprovider"

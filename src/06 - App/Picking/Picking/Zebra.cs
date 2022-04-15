@@ -1,6 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿/*
+Copyright (C) Avant-Garde Software, S.L. - All Rights Reserved
+
+Unauthorized copying of this file, via any medium is strictly prohibited
+Proprietary and confidential
+*/
+
+using System;
 
 namespace Picking
 {
@@ -13,6 +18,7 @@ namespace Picking
 		public bool Enabled { get; set; }
 		public string Data { get; set; }
 		public string Status { get; set; }
+		public string ExternalStorageDirectory { get; set; }
 
 		private Zebra() { }
 
@@ -34,6 +40,7 @@ namespace Picking
 				Enabled = false,
 				Data = string.Empty,
 				Status = string.Empty,
+				ExternalStorageDirectory = string.Empty
 			};
 		}
 	}
