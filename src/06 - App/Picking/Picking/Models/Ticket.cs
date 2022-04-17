@@ -10,5 +10,6 @@ namespace Picking.Models
         public string Bano { get; set; }
         public string Bref { get; set; }
         public decimal Trqt { get; set; }
+		public string Rprt { get; set; }
 	}
 }

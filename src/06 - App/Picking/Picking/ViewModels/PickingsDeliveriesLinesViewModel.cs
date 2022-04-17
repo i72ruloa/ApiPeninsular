@@ -110,8 +110,8 @@ namespace Picking.ViewModels
 			if (item == null)
 				return;
 
-			var itemId = $"{_picking.Id}|{_delivery.Cono}|{_delivery.Divi}|{_delivery.Cuno}|{_delivery.Orno}|{_delivery.Dlix}";
-			//await Shell.Current.GoToAsync($"{nameof(PickingsDeliveriesLinesWorkPage)}?{nameof(PickingsDeliveriesLinesWorkViewModel.ItemId)}={item.Id}");
+			var itemId = $"{_picking.Id}|{_delivery.Cono}|{_delivery.Divi}|{_delivery.Cuno}|{_delivery.Orno}|{_delivery.Dlix}|{item.Ponr}|{item.Itno}";
+			await Shell.Current.GoToAsync($"{nameof(PickingsTicketsPage)}?{nameof(PickingsTicketsViewModel.ItemId)}={itemId}");
 		}
 
 		public async void LoadItemId(string itemId)
