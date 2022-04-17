@@ -1,4 +1,5 @@
 ﻿using Picking.Models;
+using Picking.Views;
 using System;
 using System.Diagnostics;
 using System.Linq;
@@ -9,6 +10,11 @@ namespace Picking.ViewModels
 	[QueryProperty(nameof(ItemId), nameof(ItemId))]
 	public class PickingsWorkViewModel : BaseViewModel
 	{
+		public Command Report { get; }
+		public Command Pictures { get; }
+		public Command Close { get; }
+		public Command Delete { get; }
+
 		private string itemId;
 		private string transporter;
 		private string plate;
@@ -21,7 +27,6 @@ namespace Picking.ViewModels
 			get => transporter;
 			set => SetProperty(ref transporter, value);
 		}
-
 		public string Plate
 		{
 			get => plate;
@@ -53,6 +58,37 @@ namespace Picking.ViewModels
 			{
 				itemId = value;
 				LoadItemId(value);
+			}
+		}
+
+		public PickingsWorkViewModel()
+		{
+			Report = new Command(OnReportClicked);
+			Pictures = new Command(OnPicturesClicked);
+			Close = new Command(OnCloseClicked);
+			Delete = new Command(OnDeleteClicked);
+		}
+
+		private async void OnReportClicked(object obj)
+		{
+			await Shell.Current.GoToAsync($"{nameof(PickingsDeliveriesPage)}?{nameof(PickingsDeliveriesViewModel.ItemId)}={ItemId}");
+		}
+		private async void OnPicturesClicked(object obj)
+		{
+		}
+		private async void OnCloseClicked(object obj)
+		{
+			var response = await Shell.Current.DisplayAlert("Aviso", "¿Desea cerrar el picking?", "Si", "No");
+		}
+		private async void OnDeleteClicked(object obj)
+		{
+			var response = await Shell.Current.DisplayAlert("Aviso", "¿Desea eliminar el picking?", "Si", "No");
+			if (response)
+			{
+				var picking = Pickings.GetPicking(Guid.Parse(itemId));
+				picking.Status = Status.Delete;
+				Pickings.SaveInstance();
+				await Shell.Current.Navigation.PopAsync();
 			}
 		}
 

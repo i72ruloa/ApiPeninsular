@@ -14,6 +14,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Views\Picking\PickingsDeliveriesPage.xaml.cs">
+      <DependentUpon>PickingsDeliveriesPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\Picking\PickingsDeliveriesLinesPage.xaml.cs">
+      <DependentUpon>PickingsDeliveriesLinesPage.xaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\Picking\PickingsWorkPage.xaml.cs">
       <DependentUpon>PickingsWorkPage.xaml</DependentUpon>
     </Compile>

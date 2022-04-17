@@ -124,7 +124,7 @@ namespace Picking.ViewModels
 							Cono = dl.Cono,
 							Divi = dl.Divi,
 							Cuno = dl.Cuno,
-							cunm = dl.Cunm,
+							Cunm = dl.Cunm,
 							Orno = dl.Orno,
 							Dlix = dl.Dlix,
 							Lines = new List<DeliveryLine>()
@@ -133,7 +133,7 @@ namespace Picking.ViewModels
 						keyDelivery = $"{dl.Cono}|{dl.Divi}|{dl.Cuno}|{dl.Orno}|{dl.Dlix}";
 					}
 
-					if (keyDeliveryLine != $"{dl.Ponr}|{dl.Itno}")
+					if (keyDeliveryLine != $"{dl.Cono}|{dl.Divi}|{dl.Cuno}|{dl.Orno}|{dl.Dlix}|{dl.Ponr}|{dl.Itno}")
 					{
 						deliveryLine = new DeliveryLine
 						{
@@ -143,7 +143,7 @@ namespace Picking.ViewModels
 							Tickets = new List<Ticket>()
 						};
 						delivery.Lines.Add(deliveryLine);
-						keyDeliveryLine = $"{dl.Ponr}|{dl.Itno}";
+						keyDeliveryLine = $"{dl.Cono}|{dl.Divi}|{dl.Cuno}|{dl.Orno}|{dl.Dlix}|{dl.Ponr}|{dl.Itno}";
 					}
 
 					deliveryLine.Tickets.Add(new Ticket
