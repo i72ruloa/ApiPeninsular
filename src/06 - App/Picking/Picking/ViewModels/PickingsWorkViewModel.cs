@@ -1,7 +1,7 @@
 ﻿using Picking.Models;
 using System;
 using System.Diagnostics;
-using System.Threading.Tasks;
+using System.Linq;
 using Xamarin.Forms;
 
 namespace Picking.ViewModels
@@ -13,6 +13,8 @@ namespace Picking.ViewModels
 		private string transporter;
 		private string plate;
 		private string nif;
+		private string quantity;
+		private string reported;
 
 		public string Transporter
 		{
@@ -29,6 +31,16 @@ namespace Picking.ViewModels
 		{
 			get => nif;
 			set => SetProperty(ref nif, value);
+		}
+		public string Quantity
+		{
+			get => quantity;
+			set => SetProperty(ref quantity, value);
+		}
+		public string Reported
+		{
+			get => reported;
+			set => SetProperty(ref reported, value);
 		}
 
 		public string ItemId
@@ -54,6 +66,12 @@ namespace Picking.ViewModels
 					Transporter = picking.Transporter;
 					Plate = picking.Plate;
 					Nif = picking.Nif;
+					var quantity = (from d in picking.Deliveries
+									from l in d.Lines
+									from t in l.Tickets
+									select t).Sum(i => i.Trqt);
+					Quantity = $"Total: {quantity.ToString("###,###,##0")} Kg";
+					Reported = $"0 Kg";
 				}
 			}
 			catch (Exception)
