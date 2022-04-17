@@ -18,6 +18,7 @@ namespace Picking
 		private static readonly object _padlock = new object();
 
 		public string Device { get; set; }
+		public string ApiEndPoint { get; set; }
 
 		private Settings() { }
 
@@ -40,6 +41,7 @@ namespace Picking
 			else
 			{
 				_instance.Device = string.Empty;
+				_instance.ApiEndPoint = string.Empty;
 			}
 		}
 

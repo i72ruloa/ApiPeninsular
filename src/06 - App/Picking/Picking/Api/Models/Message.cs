@@ -7,24 +7,28 @@ Proprietary and confidential
 
 using System;
 using System.Runtime.Serialization;
+using System.Text.Json.Serialization;
+using System.Xml.Serialization;
 
 namespace Peninsular.Api.Client.Models
 {
-    /// <summary>
-    /// Message Model
-    /// </summary>
-    public class Message
-    {
-        /// <summary>
-        /// Gets or Sets Category
-        /// </summary>
-        [DataMember(Name = "category", EmitDefaultValue = false)]
-        public string Category { get; set; }
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum MessageCategory
+	{
+		Information = 0,
+		Warning = 1,
+		Error = 2
+	}
 
-        /// <summary>
-        /// Gets or Sets Text
-        /// </summary>
-        [DataMember(Name = "text", EmitDefaultValue = false)]
+	[XmlRoot("Message", Namespace = "http://agsw.es/findandgo/models")]
+    [DataContract, Serializable]
+	public class Message
+	{
+        [XmlAttribute, DataMember(Name = "Category", EmitDefaultValue = false), JsonConverter(typeof(JsonStringEnumConverter))]
+        public MessageCategory Category { get; set; }
+
+        [XmlAttribute, DataMember(Name = "Text", EmitDefaultValue = false)]
         public string Text { get; set; }
     }
 }

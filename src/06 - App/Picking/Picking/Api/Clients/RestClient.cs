@@ -5,6 +5,7 @@ Unauthorized copying of this file, via any medium is strictly prohibited
 Proprietary and confidential
 */
 
+using Picking;
 using System;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -13,9 +14,10 @@ namespace Peninsular.Api.Client.Clients
 {
     public class RestClient
     {
-		public RestClient(String basePath = "http://10.10.1.46:50300")
+		public RestClient(String basePath = "http://localhost:50300")
 		{
-            BasePath = basePath;
+			var settings = Settings.GetInstance();
+			BasePath = settings.ApiEndPoint;
             Client = new HttpClient();
             Client.BaseAddress = new Uri(basePath);
             Client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));

@@ -13,14 +13,16 @@ using System.Text;
 using System.Text.Json;
 using Peninsular.Api.Client.Models.Api;
 using Peninsular.Api.Client.Util;
+using Picking;
 
 namespace Peninsular.Api.Client.Clients
 {
 	public class ApiClient
 	{
-		public ApiClient(string basePath = "http://10.10.1.46:50300")
+		public ApiClient(string basePath = "http://localhost:50300")
 		{
-			BasePath = basePath;
+			var settings = Settings.GetInstance();
+			BasePath = settings.ApiEndPoint;
 			RestClient = new RestClient(BasePath);
 		}
 
