@@ -13,6 +13,7 @@ namespace Picking
             InitializeComponent();
             Routing.RegisterRoute(nameof(ItemDetailPage), typeof(ItemDetailPage));
             Routing.RegisterRoute(nameof(NewItemPage), typeof(NewItemPage));
+            Routing.RegisterRoute(nameof(PickingsWorkPage), typeof(PickingsWorkPage));
             Routing.RegisterRoute(nameof(TestPage), typeof(TestPage));
         }
 

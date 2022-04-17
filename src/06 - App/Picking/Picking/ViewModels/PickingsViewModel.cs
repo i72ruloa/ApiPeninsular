@@ -6,6 +6,8 @@ using Picking.Views;
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.IO;
+using System.Runtime.Serialization.Formatters.Binary;
 using System.Threading.Tasks;
 using Xamarin.Forms;
 
@@ -37,32 +39,10 @@ namespace Picking.ViewModels
 
 			try
 			{
-				var pickingGetAvailableApi = new PickingGetAvailableApi();
-				var pickingGetAvailableRQ = new PickingGetAvailableRQ();
-				var pickingGetAvailableRS = pickingGetAvailableApi.Post(pickingGetAvailableRQ);
-				if (pickingGetAvailableRS.Status == "Ok" && pickingGetAvailableRS.Response.Status == ResponseStatus.Success)
-				{
-					var test = pickingGetAvailableRS.Response;
-					Items.Clear();
-					foreach (var picking in pickingGetAvailableRS.Response.Pickings)
-					{
-						var plate = picking.Plate_1;
-						if (!string.IsNullOrWhiteSpace(picking.Plate_2))
-							plate += $" - {picking.Plate_2}";
-
-						Items.Add(new Models.Picking
-						{
-							Id = picking.Id,
-							Transporter = $"{picking.Id_Transporter} - {picking.Name_Transporter}",
-							Plate = plate,
-							Nif = picking.Nif
-						});
-					}
-				}
-				else
-				{
-
-				}
+				Items.Clear();
+				var pickings = Pickings.GetInstance();
+				foreach (var picking in pickings.Items)
+					Items.Add(picking);
 			}
 			catch (Exception ex)
 			{
@@ -92,7 +72,7 @@ namespace Picking.ViewModels
 
 		private async void OnAddItem(object obj)
 		{
-			await Shell.Current.GoToAsync(nameof(NewItemPage));
+			await Shell.Current.GoToAsync(nameof(PickingsGetPage));
 		}
 
 		async void OnItemSelected(Models.Picking item)
@@ -100,8 +80,8 @@ namespace Picking.ViewModels
 			if (item == null)
 				return;
 
-			// This will push the ItemDetailPage onto the navigation stack
-			await Shell.Current.GoToAsync($"{nameof(ItemDetailPage)}?{nameof(ItemDetailViewModel.ItemId)}={item.Id}");
+			// This will push the PickingsWorkPage onto the navigation stack
+			await Shell.Current.GoToAsync($"{nameof(PickingsWorkPage)}?{nameof(PickingsWorkViewModel.ItemId)}={item.Id}");
 		}
 	}
 }

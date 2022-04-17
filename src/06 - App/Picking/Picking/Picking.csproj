@@ -14,7 +14,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Update="Views\PickingsPage.xaml">
+    <Compile Update="Views\Picking\PickingsWorkPage.xaml.cs">
+      <DependentUpon>PickingsWorkPage.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Views\Picking\PickingsGetPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\Picking\PickingsPage.xaml">
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </EmbeddedResource>
     <EmbeddedResource Update="Views\Test\CaneraTestPage.xaml">
@@ -26,7 +35,7 @@
     <EmbeddedResource Update="Views\Test\ScannerTestPage.xaml">
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </EmbeddedResource>
-    <EmbeddedResource Update="Views\SignaturePage.xaml">
+    <EmbeddedResource Update="Views\Exemple\SignaturePage.xaml">
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </EmbeddedResource>
     <EmbeddedResource Update="Views\Test\SignatureTestPage.xaml">
@@ -35,9 +44,5 @@
     <EmbeddedResource Update="Views\Test\TestPage.xaml">
       <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
     </EmbeddedResource>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Views\Picking\" />
   </ItemGroup>
 </Project>

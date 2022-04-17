@@ -11,14 +11,14 @@ using Picking.ViewModels;
 namespace Picking.Views
 {
 	[XamlCompilation(XamlCompilationOptions.Compile)]
-	public partial class PickingsPage : ContentPage
+	public partial class PickingsGetPage : ContentPage
 	{
-		PickingsViewModel _viewModel;
+		PickingsGetViewModel _viewModel;
 
-		public PickingsPage()
+		public PickingsGetPage ()
 		{
-			InitializeComponent();
-            BindingContext = _viewModel = new PickingsViewModel();
+			InitializeComponent ();
+            BindingContext = _viewModel = new PickingsGetViewModel();
 		}
 
 		protected override void OnAppearing()

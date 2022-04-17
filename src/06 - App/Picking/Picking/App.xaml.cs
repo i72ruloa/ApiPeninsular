@@ -20,6 +20,7 @@ namespace Picking
 
         protected override void OnStart()
         {
+			Pickings.GetInstance();
 		}
 
         protected override void OnSleep()
