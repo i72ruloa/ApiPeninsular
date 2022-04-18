@@ -47,12 +47,13 @@
                             <ListView.View>
                                 <GridView>
                                     <GridViewColumn Width="80" DisplayMemberBinding="{Binding Id_Entry}" Header="Id" />
-                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding Transporter}" Header="Transportista" />
+                                    <GridViewColumn Width="360" DisplayMemberBinding="{Binding Transporter}" Header="Transportista" />
                                     <GridViewColumn Width="120" DisplayMemberBinding="{Binding Nif}" Header="Nif" />
                                     <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate1}" Header="Matrícula 1" />
                                     <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate2}" Header="Matrícula 2" />
                                     <GridViewColumn Width="100" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
                                     <GridViewColumn Width="300" DisplayMemberBinding="{Binding StatusText}" Header="Estado" />
+                                    <GridViewColumn Width="140" DisplayMemberBinding="{Binding Device}" Header="Dispositivo" />
                                 </GridView>
                             </ListView.View>
                         </ListView>
@@ -71,12 +72,12 @@
                             <ListView.View>
                                 <GridView>
                                     <GridViewColumn Width="80" DisplayMemberBinding="{Binding Id_Entry}" Header="Id" />
-                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding Name_Transporter}" Header="Transportista" />
+                                    <GridViewColumn Width="360" DisplayMemberBinding="{Binding Name_Transporter}" Header="Transportista" />
                                     <GridViewColumn Width="120" DisplayMemberBinding="{Binding Nif}" Header="Nif" />
                                     <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate_1}" Header="Matrícula 1" />
                                     <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate_2}" Header="Matrícula 2" />
                                     <GridViewColumn Width="100" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
-                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding Comment}" Header="Comentario" />
+                                    <GridViewColumn Width="440" DisplayMemberBinding="{Binding Comment}" Header="Comentario" />
                                 </GridView>
                             </ListView.View>
                         </ListView>
