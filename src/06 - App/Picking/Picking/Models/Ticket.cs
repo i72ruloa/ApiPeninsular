@@ -11,5 +11,6 @@ namespace Picking.Models
         public string Bref { get; set; }
         public decimal Trqt { get; set; }
 		public string Rprt { get; set; }
+		public bool Scanned { get; set; }
 	}
 }

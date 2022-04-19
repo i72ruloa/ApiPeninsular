@@ -8,13 +8,12 @@ Proprietary and confidential
 using System;
 using Peninsular.Api.Client.Api;
 using Peninsular.Api.Client.Models.Token;
+using Picking;
 
 namespace Peninsular.Api.Client.Util
 {
     public class TokenManager
     {
-        private static string key = "c4b72bcf-d75a-4cac-a3af-e6d3876082fb";
-        private static string secret = "mySecret";
         private static string token = null;
 
         private readonly static TokenManager _instance = new TokenManager();
@@ -40,9 +39,10 @@ namespace Peninsular.Api.Client.Util
 
         private string RenewToken()
         {
-            var phrase = TokenUtil.GetPhrase(key, secret, DateTime.Now);
+			var settings = Settings.GetInstance();
+            var phrase = TokenUtil.GetPhrase(settings.ApiKey, settings.ApiSecret, DateTime.Now);
             var tokenApi = new TokenApi();
-            var tokenRq = new TokenRQ { Key = key, Phrase = phrase };
+            var tokenRq = new TokenRQ { Key = settings.ApiKey, Phrase = phrase };
             var tokenRs = tokenApi.Post(tokenRq);
             if (tokenRs.Status ==  "Ok")
             {

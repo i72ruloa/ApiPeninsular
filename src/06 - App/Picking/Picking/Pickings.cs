@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Threading;
 
 namespace Picking
 {
@@ -42,6 +43,9 @@ namespace Picking
 				var picking = ByteArrayToObject(File.ReadAllBytes(file));
 				_instance.Items.Add(picking);
 			}
+
+			var newThread = new Thread(new ThreadStart(Autosave));
+			newThread.Start();
 		}
 
 		public static bool ExistPicking(Guid id)
@@ -55,7 +59,6 @@ namespace Picking
 				}
 			return ret;
 		}
-
 		public static Models.Picking GetPicking(Guid id)
 		{
 			Models.Picking picking = null;
@@ -87,7 +90,6 @@ namespace Picking
 						_instance.Items.Add(picking);
 				}
 		}
-
 		public static void SaveInstance()
 		{
 			lock (_padlock)
@@ -115,6 +117,25 @@ namespace Picking
 					}
 				}
 		}
+
+		public static void Autosave()
+		{
+			var settings = Settings.GetInstance();
+
+			while (true)
+			{
+				var autosave = 0;
+				if (settings.Autosave != 0)
+					autosave = settings.Autosave * 1000;
+				else
+					autosave = 1000;
+				Thread.Sleep(settings.Autosave * 1000);
+
+				if (settings.Autosave != 0)
+					SaveInstance();
+			}
+		}
+
 
 		// Convert an object to a byte array
 		private static byte[] ObjectToByteArray(Models.Picking obj)

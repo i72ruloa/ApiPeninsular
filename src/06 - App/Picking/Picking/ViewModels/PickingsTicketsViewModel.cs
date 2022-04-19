@@ -46,7 +46,7 @@ namespace Picking.ViewModels
 
 		public PickingsTicketsViewModel()
 		{
-			Title = "Leer ticket";
+			Title = "Tickets";
 			Items = new ObservableCollection<Models.Ticket>();
 			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
 
@@ -68,7 +68,7 @@ namespace Picking.ViewModels
 						Bano = ticket.Bano,
 						Bref = ticket.Bref,
 						Trqt = ticket.Trqt,
-						Rprt = "0"
+						Rprt = ticket.Trqt.ToString("###,###,##0")
 					});
 				}
 			}

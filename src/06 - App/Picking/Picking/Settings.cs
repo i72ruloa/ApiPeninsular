@@ -19,6 +19,9 @@ namespace Picking
 
 		public string Device { get; set; }
 		public string ApiEndPoint { get; set; }
+		public string ApiKey { get; set; }
+		public string ApiSecret { get; set; }
+		public int Autosave { get; set; }
 
 		private Settings() { }
 

@@ -23,6 +23,9 @@ namespace Picking.Views
 			var settings = Settings.GetInstance();
 			EtDevice.Text = settings.Device;
 			EtApiEndPoint.Text = settings.ApiEndPoint;
+			EtApiKey.Text = settings.ApiKey;
+			EtApiSecret.Text = settings.ApiSecret;
+			EtAutosave.Text = settings.Autosave.ToString();
 			BtSave.IsEnabled = false;
 		}
 
@@ -36,25 +39,12 @@ namespace Picking.Views
 			var settings = Settings.GetInstance();
 			settings.Device = EtDevice.Text;
 			settings.ApiEndPoint = EtApiEndPoint.Text;
+			settings.ApiKey = EtApiKey.Text;
+			settings.ApiSecret = EtApiSecret.Text;
+			int.TryParse(EtAutosave.Text, out var autosave);
+			settings.Autosave = autosave;
 			Settings.SaveInstance();
-
-			//var pickingGetAvailableApi = new PickingGetAvailableApi();
-			//var pickingGetAvailableRQ = new PickingGetAvailableRQ();
-			//var pickingGetAvailableRS = pickingGetAvailableApi.Post(pickingGetAvailableRQ);
-			//if (pickingGetAvailableRS.Status == "Ok" && pickingGetAvailableRS.Response.Status == ResponseStatus.Success)
-			//{
-			//	var test = pickingGetAvailableRS.Response;
-			//}
-
-
-			//var zebraLoginApi = new ZebraLoginApi();
-			//var loginRQ = new LoginRQ { Account = "MMM", Password = "genesis" };
-			//var loginRS = zebraLoginApi.Post(loginRQ);
-			//if (loginRS.Status == "Ok" && loginRS.Response.Status == "Success")
-			//{
-			//	var test = loginRS.Response;
-			//}
-
+			BtSave.IsEnabled = false;
 		}
 	}
 }

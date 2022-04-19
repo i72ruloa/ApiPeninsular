@@ -77,10 +77,11 @@ namespace Picking.ViewModels
 		}
 		private async void OnChecktClicked(object obj)
 		{
-			//await Shell.Current.GoToAsync($"{nameof(PickingsDeliveriesPage)}?{nameof(PickingsDeliveriesViewModel.ItemId)}={ItemId}");
+			await Shell.Current.GoToAsync($"{nameof(TicketsPage)}?{nameof(TicketsViewModel.ItemId)}={ItemId}");
 		}
 		private async void OnPicturesClicked(object obj)
 		{
+			await Shell.Current.GoToAsync($"{nameof(ItemsPage)}");
 		}
 		private async void OnCloseClicked(object obj)
 		{
