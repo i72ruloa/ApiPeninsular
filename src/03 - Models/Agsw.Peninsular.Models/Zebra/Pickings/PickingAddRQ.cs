@@ -17,5 +17,8 @@ namespace Agsw.Peninsular.Models.Zebra.Pickings
 	{
 		[XmlAttribute, DataMember(Name = "id_Entry", EmitDefaultValue = false)]
 		public int Id_Entry { get; set; }
+
+		[XmlAttribute, DataMember(Name = "user", EmitDefaultValue = false)]
+		public string User { get; set; }
 	}
 }

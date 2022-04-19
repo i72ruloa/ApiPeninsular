@@ -90,6 +90,7 @@ namespace Peninsular.Windows
 							Dlix = delivery.Dlix,
 							Ponr = delivery.Ponr,
 							Itno = delivery.Itno,
+							Fuds = delivery.Fuds,
 							Whlo = delivery.Whlo,
 							Whsl = delivery.Whsl,
 							Bano = delivery.Bano,

@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Agsw.Peninsular.Models.Zebra.Login;
 using Peninsular.UserControls;
 using Peninsular.Windows;
 
@@ -25,6 +26,7 @@ namespace Peninsular
 	{
 		private readonly ActionTabViewModal Vmd;
 		private bool panelMenuStatus;
+		private User _user;
 
 		public MainWindow()
 		{
@@ -51,35 +53,20 @@ namespace Peninsular
 		private void Window_Loaded(object sender, RoutedEventArgs e)
 		{
 			this.Opacity = 0.5;
-			var user = Login.ShowWindow();
-			if (user == null)
+			_user = Login.ShowWindow();
+			if (_user == null)
 			{
 				this.Close();
 				return;
 			}
 
-			TbName.Content = user.Name;
+			TbName.Content = _user.Name;
 			Container.Visibility = Visibility.Visible;
 			this.Opacity = 1;
-
-			//var settings = Settings.GetInstance();
-			//if (settings.HoldSession)
-			//{
-			//	var userGetApi = new UserGetApi();
-			//	var userGetRQ = new UserGetRQ { UserId = settings.UserId };
-			//	var userGetRS = userGetApi.Post(userGetRQ);
-			//	if (userGetRS.Status == "Ok" && userGetRS.Response.Status == "Success")
-			//	{
-			//		_user = userGetRS.Response.User;
-			//		if (_user != null) LogIn();
-			//	}
-			//}
 		}
 		private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
 		{
 			var settings = Settings.GetInstance();
-			//settings.UserId = _user != null ? _user.UserId : string.Empty;
-			//settings.HoldSession = _user != null ? true : false;
 			if (WindowState != WindowState.Minimized)
 				settings.WindowState = WindowState;
 			else
@@ -124,7 +111,7 @@ namespace Peninsular
 			var tabItem = Vmd.ExistTab("Groups");
 			if (tabItem == null)
 			{
-				var pickings = new Pickings();
+				var pickings = new Pickings(_user);
 				pickings.EhOpacity += Window_Opacity;
 				ActionTabs.SelectedItem = Vmd.Populate(false, "Pickings", "Pickings", pickings);
 			}

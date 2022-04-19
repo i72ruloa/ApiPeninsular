@@ -11,6 +11,7 @@ namespace Picking.ViewModels
 	public class PickingsWorkViewModel : BaseViewModel
 	{
 		public Command Report { get; }
+		public Command Check { get; }
 		public Command Pictures { get; }
 		public Command Close { get; }
 		public Command Delete { get; }
@@ -64,6 +65,7 @@ namespace Picking.ViewModels
 		public PickingsWorkViewModel()
 		{
 			Report = new Command(OnReportClicked);
+			Check = new Command(OnChecktClicked);
 			Pictures = new Command(OnPicturesClicked);
 			Close = new Command(OnCloseClicked);
 			Delete = new Command(OnDeleteClicked);
@@ -72,6 +74,10 @@ namespace Picking.ViewModels
 		private async void OnReportClicked(object obj)
 		{
 			await Shell.Current.GoToAsync($"{nameof(PickingsDeliveriesPage)}?{nameof(PickingsDeliveriesViewModel.ItemId)}={ItemId}");
+		}
+		private async void OnChecktClicked(object obj)
+		{
+			//await Shell.Current.GoToAsync($"{nameof(PickingsDeliveriesPage)}?{nameof(PickingsDeliveriesViewModel.ItemId)}={ItemId}");
 		}
 		private async void OnPicturesClicked(object obj)
 		{

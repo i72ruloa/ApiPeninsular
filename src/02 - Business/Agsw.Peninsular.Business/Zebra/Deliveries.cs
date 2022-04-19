@@ -31,6 +31,7 @@ namespace Agsw.Peninsular.Business.Zebra
 		private IDalTICKET _dalTICKET;
 
 		#region Field
+		private readonly IDalZebraItem _dalZebraItem = Core.Injector.New<IDalZebraItem>();
 		private readonly IDalZebraPickingDelivery _dalZebraPickingDelivery = Core.Injector.New<IDalZebraPickingDelivery>();
 		#endregion
 
@@ -195,8 +196,29 @@ namespace Agsw.Peninsular.Business.Zebra
 			{
 				try
 				{
+					var items = new HashSet<string>();
 					foreach (var delivery in deliveryGetByConoRQ.Deliveries)
 					{
+						if (!items.Contains(delivery.Itno))
+						{
+							var item = await _dalZebraItem.GetByItnoAsync(delivery.Itno).ConfigureAwait(false);
+							if (item != null)
+							{
+								item.Fuds = delivery.Fuds;
+								await _dalZebraItem.UpdateAsync(item).ConfigureAwait(false);
+							}
+							else
+							{
+								item = new RawMaterials.Data.Entities.ZebraItem
+								{
+									Itno = delivery.Itno,
+									Fuds = delivery.Fuds
+								};
+								await _dalZebraItem.InsertAsync(item).ConfigureAwait(false);
+							}
+							items.Add(delivery.Itno);
+						}
+
 						await _dalZebraPickingDelivery.InsertAsync(new RawMaterials.Data.Entities.ZebraPickingDelivery
 						{
 							Picking = new RawMaterials.Data.Entities.ZebraPicking { Id = deliveryGetByConoRQ.Id_Picking },

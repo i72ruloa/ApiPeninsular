@@ -17,6 +17,7 @@ using Agsw.Peninsular.Models.Zebra.Entries;
 using Agsw.Peninsular.Models.Zebra.Deliveries;
 using Agsw.Peninsular.Models.Zebra.Pickings;
 using Agsw.Peninsular.Models.Enums;
+using Agsw.Peninsular.Models.Zebra.Login;
 
 namespace Peninsular.UserControls
 {
@@ -27,10 +28,12 @@ namespace Peninsular.UserControls
 	{
 		public delegate void EventHandler(Object sender, object e);
 		public event EventHandler EhOpacity;
+		private User _user;
 
-		public Pickings()
+		public Pickings(User user )
 		{
 			InitializeComponent();
+			_user = user;
 		}
 
 		protected virtual void MainOpacity(object e)
@@ -247,7 +250,7 @@ namespace Peninsular.UserControls
 				var entry = (Entry)LvEntries.SelectedItem;
 
 				var pickingAddApi = new PickingAddApi();
-				var pickingAddRQ = new PickingAddRQ { Id_Entry = entry.Id_Entry };
+				var pickingAddRQ = new PickingAddRQ { Id_Entry = entry.Id_Entry, User = _user.Account };
 				var pickingAddRS = pickingAddApi.Post(pickingAddRQ);
 				if (pickingAddRS.Status == "Ok" && pickingAddRS.Response.Status == ResponseStatus.Success)
 				{

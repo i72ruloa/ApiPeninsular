@@ -174,7 +174,7 @@
                                 <ListView.View>
                                     <GridView>
                                         <GridViewColumn Width="200" DisplayMemberBinding="{Binding Ticket}" Header="Ticket" />
-                                        <GridViewColumn Width="200" DisplayMemberBinding="{Binding Reference}" Header="Referencia" />
+                                        <GridViewColumn Width="200" DisplayMemberBinding="{Binding Reference}" Header="Colada" />
                                         <GridViewColumn Width="140" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
                                     </GridView>
                                 </ListView.View>
