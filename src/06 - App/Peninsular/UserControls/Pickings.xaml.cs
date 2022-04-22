@@ -30,7 +30,7 @@ namespace Peninsular.UserControls
 		public event EventHandler EhOpacity;
 		private User _user;
 
-		public Pickings(User user )
+		public Pickings(User user)
 		{
 			InitializeComponent();
 			_user = user;
@@ -77,7 +77,7 @@ namespace Peninsular.UserControls
 						Plate1 = picking.Plate_1,
 						Plate2 = picking.Plate_2,
 						Weight = picking.Weight.ToString("###,###,##0"),
-						StatusText = picking.Status == ZebraPickingStatus.Preparation ? "En preparación" : picking.Status == ZebraPickingStatus.Ready ? "Listo" : picking.Status == ZebraPickingStatus.Assigned ? "Asignado a un dispositivo" : "Completado",
+						StatusText = picking.Status == ZebraPickingStatus.Preparation ? "En preparación" : picking.Status == ZebraPickingStatus.Ready ? "Listo" : picking.Status == ZebraPickingStatus.Assigned ? "" : "Completado",
 						Device = picking.Device,
 						Status = picking.Status
 					});
@@ -111,16 +111,29 @@ namespace Peninsular.UserControls
 			{
 				var picking = (PickingList)LvPickings.SelectedItem;
 
-				BtPickingDelivery.IsEnabled = true;
+				MnPickingStatus.IsEnabled = true;
 				if (picking.Status == ZebraPickingStatus.Preparation)
+				{
+					BtPickingDelivery.IsEnabled = true;
+					MnPickingDelivery.IsEnabled = true;
 					BtPickingDelete.IsEnabled = true;
+					MnPickingDelete.IsEnabled = true;
+				}
 				else
+				{
+					BtPickingDelivery.IsEnabled = false;
+					MnPickingDelivery.IsEnabled = false;
 					BtPickingDelete.IsEnabled = false;
+					MnPickingDelete.IsEnabled = false;
+				}
 			}
 			else
 			{
 				BtPickingDelivery.IsEnabled = false;
 				BtPickingDelete.IsEnabled = false;
+				MnPickingDelivery.IsEnabled = false;
+				MnPickingDelete.IsEnabled = false;
+				MnPickingStatus.IsEnabled = false;
 			}
 		}
 		private void LvPickings_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -132,8 +145,12 @@ namespace Peninsular.UserControls
 		{
 			if (LvPickings.SelectedItems.Count > 0)
 			{
-				PickingDisplayPanel(2);
-				LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
+				var picking = (PickingList)LvPickings.SelectedItem;
+				if (picking.Status == ZebraPickingStatus.Preparation)
+				{
+					PickingDisplayPanel(2);
+					LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
+				}
 			}
 		}
 		private void BtPickingDelete_Click(object sender, RoutedEventArgs e)
@@ -174,6 +191,52 @@ namespace Peninsular.UserControls
 				LvEntriesRefersh(((Entry)LvEntries.SelectedItem).Id_Entry);
 			else
 				LvEntriesRefersh();
+		}
+		private void MnPickingDelivery_Click(object sender, RoutedEventArgs e)
+		{
+			BtPickingDelivery_Click(BtPickingDelivery, new RoutedEventArgs());
+		}
+		private void MnPickingDelete_Click(object sender, RoutedEventArgs e)
+		{
+			BtPickingDelete_Click(BtPickingDelete, new RoutedEventArgs());
+		}
+		private void MnPickingRefresh_Click(object sender, RoutedEventArgs e)
+		{
+			BtPickingRefresh_Click(BtPickingRefresh, new RoutedEventArgs());
+		}
+		private void MnPickingStatusPreparation_Click(object sender, RoutedEventArgs e)
+		{
+			PickingStatusChange(ZebraPickingStatus.Preparation);
+		}
+		private void MnPickingStatusReady_Click(object sender, RoutedEventArgs e)
+		{
+			PickingStatusChange(ZebraPickingStatus.Ready);
+		}
+		private void MnPickingStatusAssigned_Click(object sender, RoutedEventArgs e)
+		{
+			PickingStatusChange(ZebraPickingStatus.Assigned);
+		}
+		private void MnPickingStatusCompleted_Click(object sender, RoutedEventArgs e)
+		{
+			PickingStatusChange(ZebraPickingStatus.Completed);
+		}
+		private void PickingStatusChange(ZebraPickingStatus status)
+		{
+			if (LvPickings.SelectedItems.Count > 0)
+			{
+				var picking = (PickingList)LvPickings.SelectedItem;
+				var pickingUpdStatusApi = new PickingUpdStatusApi();
+				var pickingUpdStatusRQ = new PickingUpdStatusRQ { Id_Picking = picking.Id, Status = status };
+				var pickingUpdStatusRS = pickingUpdStatusApi.Post(pickingUpdStatusRQ);
+				if (pickingUpdStatusRS.Status == "Ok" && pickingUpdStatusRS.Response.Status == ResponseStatus.Success)
+					LvPickingsRefersh();
+				else
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+					MainOpacity(1d);
+				}
+			}
 		}
 
 		private void PickingDisplayPanel(int panel)

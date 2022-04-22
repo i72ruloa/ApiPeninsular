@@ -37,6 +37,19 @@
                           ScrollViewer.VerticalScrollBarVisibility="Visible" 
                           SelectionChanged="LvPickings_SelectionChanged" 
                           MouseDoubleClick="LvPickings_MouseDoubleClick">
+                            <ListView.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem x:Name="MnPickingDelivery" Header="Entregas" Click="MnPickingDelivery_Click"/>
+                                    <MenuItem x:Name="MnPickingDelete" Header="Eliminar" Click="MnPickingDelete_Click"/>
+                                    <MenuItem x:Name="MnPickingRefresh" Header="Actualizar" Click="MnPickingRefresh_Click"/>
+                                    <MenuItem x:Name="MnPickingStatus" Header="Estados">
+                                        <MenuItem x:Name="MnPickingStatusPreparation" Header="En preparación" Click="MnPickingStatusPreparation_Click"/>
+                                        <MenuItem x:Name="MnPickingStatusReady" Header="Listo" Click="MnPickingStatusReady_Click"/>
+                                        <MenuItem x:Name="MnPickingStatusAssigned" Header="Asignado a un dispositivo" Click="MnPickingStatusAssigned_Click"/>
+                                        <MenuItem x:Name="MnPickingStatusCompleted" Header="Completado" Click="MnPickingStatusCompleted_Click"/>
+                                    </MenuItem>
+                                </ContextMenu>
+                            </ListView.ContextMenu>
                             <ListView.Resources>
                                 <Style TargetType="{x:Type GridViewColumnHeader}">
                                     <Setter Property="Height" Value="36"/>
