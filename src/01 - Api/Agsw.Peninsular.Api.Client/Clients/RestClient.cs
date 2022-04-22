@@ -13,22 +13,13 @@ namespace Peninsular.Api.Client.Clients
 {
     public class RestClient
     {
-		//public RestClient(String basePath = "http://yomapai.com:50300")
-		public RestClient(String basePath = "http://localhost:50300")
-		//public RestClient(String basePath = "http://localhost:60962")
+		public RestClient()
 		{
-            BasePath = basePath;
+			var config = Config.GetInstance();
             Client = new HttpClient();
-            Client.BaseAddress = new Uri(basePath);
+            Client.BaseAddress = new Uri(config.ApiEndPoint);
             Client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
         }
-
-        /// <summary>
-        /// Gets or sets the base path.
-        /// </summary>
-        /// <value>The base path</value>
-        public string BasePath { get; set; }
 
         private HttpClient Client { get; set; }
 

@@ -111,18 +111,16 @@ namespace Peninsular.UserControls
 			{
 				var picking = (PickingList)LvPickings.SelectedItem;
 
+				BtPickingDelivery.IsEnabled = true;
+				MnPickingDelivery.IsEnabled = true;
 				MnPickingStatus.IsEnabled = true;
 				if (picking.Status == ZebraPickingStatus.Preparation)
 				{
-					BtPickingDelivery.IsEnabled = true;
-					MnPickingDelivery.IsEnabled = true;
 					BtPickingDelete.IsEnabled = true;
 					MnPickingDelete.IsEnabled = true;
 				}
 				else
 				{
-					BtPickingDelivery.IsEnabled = false;
-					MnPickingDelivery.IsEnabled = false;
 					BtPickingDelete.IsEnabled = false;
 					MnPickingDelete.IsEnabled = false;
 				}
@@ -145,12 +143,8 @@ namespace Peninsular.UserControls
 		{
 			if (LvPickings.SelectedItems.Count > 0)
 			{
-				var picking = (PickingList)LvPickings.SelectedItem;
-				if (picking.Status == ZebraPickingStatus.Preparation)
-				{
-					PickingDisplayPanel(2);
-					LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
-				}
+				PickingDisplayPanel(2);
+				LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
 			}
 		}
 		private void BtPickingDelete_Click(object sender, RoutedEventArgs e)
@@ -386,33 +380,42 @@ namespace Peninsular.UserControls
 		}
 		private void LvDeliveries_SelectionChanged(object sender, SelectionChangedEventArgs e)
 		{
-			if (LvDeliveries.SelectedItems.Count == 0)
+			var picking = (PickingList)LvPickings.SelectedItem;
+			if (picking.Status == ZebraPickingStatus.Preparation)
 			{
-				BtDeliveryDelete.IsEnabled = false;
-				LvOrderLines.ItemsSource = null;
+				if (LvDeliveries.SelectedItems.Count == 0)
+				{
+					BtDeliveryDelete.IsEnabled = false;
+					LvOrderLines.ItemsSource = null;
+				}
+				else
+				{
+					BtDeliveryDelete.IsEnabled = true;
+					var delivery = (DeliveryList)LvDeliveries.SelectedItem;
+					var lines = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix).OrderBy(i => i.Ponr).ToList();
+					var lineList = new List<LineList>();
+					var key = string.Empty;
+					foreach (var line in lines)
+					{
+						if (key != $"{line.Ponr}|{line.Itno}")
+						{
+							lineList.Add(new LineList
+							{
+								Line = line.Ponr,
+								Code = line.Itno,
+								Item = line.Fuds,
+								Weight = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix && i.Ponr == line.Ponr && i.Itno == line.Itno).Sum(i => i.Trqt).ToString("###,###,##0")
+							});
+							key = $"{line.Ponr}|{line.Itno}";
+						}
+					}
+					LvOrderLines.ItemsSource = lineList;
+				}
 			}
 			else
 			{
-				BtDeliveryDelete.IsEnabled = true;
-				var delivery = (DeliveryList)LvDeliveries.SelectedItem;
-				var lines = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix).OrderBy(i => i.Ponr).ToList();
-				var lineList = new List<LineList>();
-				var key = string.Empty;
-				foreach (var line in lines)
-				{
-					if (key != $"{line.Ponr}|{line.Itno}")
-					{
-						lineList.Add(new LineList
-						{
-							Line = line.Ponr,
-							Code = line.Itno,
-							Item = line.Fuds,
-							Weight = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix && i.Ponr == line.Ponr && i.Itno == line.Itno).Sum(i => i.Trqt).ToString("###,###,##0")
-						});
-						key = $"{line.Ponr}|{line.Itno}";
-					}
-				}
-				LvOrderLines.ItemsSource = lineList;
+				BtDeliveryAdd.IsEnabled = false;
+				BtDeliveryDelete.IsEnabled = false;
 			}
 		}
 		private void LvDeliveries_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -492,6 +495,8 @@ namespace Peninsular.UserControls
 		private void BtBack_Click(object sender, RoutedEventArgs e)
 		{
 			PickingDisplayPanel(1);
+			var picking = (PickingList)LvPickings.SelectedItem;
+			LvPickingsRefersh(picking.Id);
 		}
 
 		public class DeliveryList

@@ -13,15 +13,18 @@ namespace Peninsular.Api.Client.Util
 {
     public class TokenManager
     {
-        private static string key = "c4b72bcf-d75a-4cac-a3af-e6d3876082fb";
-        private static string secret = "mySecret";
+        private static string key = null;
+        private static string secret = null;
         private static string token = null;
 
         private readonly static TokenManager _instance = new TokenManager();
 
         private TokenManager()
         {
-        }
+			var config = Config.GetInstance();
+			key = config.ApiKey;
+			secret = config.ApiSecret;
+		}
 
         public static TokenManager Instance
         {
