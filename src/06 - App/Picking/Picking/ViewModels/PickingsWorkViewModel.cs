@@ -1,4 +1,7 @@
-﻿using Picking.Models;
+﻿using Peninsular.Api.Client.Api;
+using Peninsular.Api.Client.Models;
+using Peninsular.Api.Client.Models.Zebra;
+using Picking.Models;
 using Picking.Views;
 using System;
 using System.Diagnostics;
@@ -85,7 +88,41 @@ namespace Picking.ViewModels
 		}
 		private async void OnCloseClicked(object obj)
 		{
-			var response = await Shell.Current.DisplayAlert("Aviso", "¿Desea cerrar el picking?", "Si", "No");
+			var checkReported = true;
+			var picking = Pickings.GetPicking(Guid.Parse(itemId));
+			var tickets = (from d in picking.Deliveries
+						   from l in d.Lines
+						   from t in l.Tickets
+						   select t).ToList();
+			foreach (var ticket in tickets)
+			{
+				if (!ticket.Scanned)
+				{
+					checkReported = false;
+					break;
+				}
+			}
+			if (!checkReported)
+			{
+				await Shell.Current.DisplayAlert("Aviso", "El picking no se puede cerrar. No están reportados todos los tickecs", "Ok");
+			}
+			else
+			{
+				var response = await Shell.Current.DisplayAlert("Aviso", "¿Desea cerrar el picking?", "Si", "No");
+				if (response)
+				{
+					var pickingUpdStatusApi = new PickingUpdStatusApi();
+					var pickingUpdStatusRQ = new PickingUpdStatusRQ { Id_Picking = picking.Id, Status = ZebraPickingStatus.Completed };
+					var pickingUpdStatusRS = pickingUpdStatusApi.Post(pickingUpdStatusRQ);
+					if (pickingUpdStatusRS.Status == "Ok" && pickingUpdStatusRS.Response.Status == ResponseStatus.Success)
+					{
+						picking.Status = Status.Delete;
+						Pickings.SaveInstance();
+						await Shell.Current.Navigation.PopAsync();
+					}
+				}
+			}
+
 		}
 		private async void OnDeleteClicked(object obj)
 		{
