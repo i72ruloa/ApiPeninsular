@@ -89,6 +89,7 @@ namespace Picking.ViewModels
 		private async void OnCloseClicked(object obj)
 		{
 			var checkReported = true;
+			var checkWeight = true;
 			var picking = Pickings.GetPicking(Guid.Parse(itemId));
 			var tickets = (from d in picking.Deliveries
 						   from l in d.Lines
@@ -101,25 +102,34 @@ namespace Picking.ViewModels
 					checkReported = false;
 					break;
 				}
+				if (ticket.Trqt != ticket.Reported)
+				{
+					checkWeight = false;
+					break;
+				}
 			}
 			if (!checkReported)
 			{
 				await Shell.Current.DisplayAlert("Aviso", "El picking no puede cerrarse. No están reportados todos los tickets.", "Ok");
+				return;
 			}
-			else
+			if (!checkWeight)
 			{
-				var response = await Shell.Current.DisplayAlert("Aviso", "¿Desea cerrar el picking?", "Si", "No");
-				if (response)
+				await Shell.Current.DisplayAlert("Aviso", "El picking no puede cerrarse. Los pesos reportados no coinciden con los de los tickets.", "Ok");
+				return;
+			}
+
+			var response = await Shell.Current.DisplayAlert("Aviso", "¿Desea cerrar el picking?", "Si", "No");
+			if (response)
+			{
+				var pickingUpdStatusApi = new PickingUpdStatusApi();
+				var pickingUpdStatusRQ = new PickingUpdStatusRQ { Id_Picking = picking.Id, Status = ZebraPickingStatus.Completed };
+				var pickingUpdStatusRS = pickingUpdStatusApi.Post(pickingUpdStatusRQ);
+				if (pickingUpdStatusRS.Status == "Ok" && pickingUpdStatusRS.Response.Status == ResponseStatus.Success)
 				{
-					var pickingUpdStatusApi = new PickingUpdStatusApi();
-					var pickingUpdStatusRQ = new PickingUpdStatusRQ { Id_Picking = picking.Id, Status = ZebraPickingStatus.Completed };
-					var pickingUpdStatusRS = pickingUpdStatusApi.Post(pickingUpdStatusRQ);
-					if (pickingUpdStatusRS.Status == "Ok" && pickingUpdStatusRS.Response.Status == ResponseStatus.Success)
-					{
-						picking.Status = Status.Delete;
-						Pickings.SaveInstance();
-						await Shell.Current.Navigation.PopAsync();
-					}
+					picking.Status = Status.Delete;
+					Pickings.SaveInstance();
+					await Shell.Current.Navigation.PopAsync();
 				}
 			}
 

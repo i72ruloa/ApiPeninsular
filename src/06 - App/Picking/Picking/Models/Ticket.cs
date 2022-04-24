@@ -12,5 +12,6 @@ namespace Picking.Models
         public decimal Trqt { get; set; }
 		public string Rprt { get; set; }
 		public bool Scanned { get; set; }
+        public decimal Reported { get; set; }
 	}
 }

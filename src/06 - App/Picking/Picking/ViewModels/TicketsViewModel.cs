@@ -104,6 +104,7 @@ namespace Picking.ViewModels
 				if (item.Bano.Trim() == ticket.Trim())
 				{
 					item.Scanned = true;
+					item.Reported = weight;
 					ret = true;
 					_picking.Status = Status.Changed;
 					break;
@@ -133,7 +134,7 @@ namespace Picking.ViewModels
 						Bano = ticket.Bano,
 						Bref = ticket.Bref,
 						Trqt = ticket.Trqt,
-						Rprt = ticket.Trqt.ToString("###,###,##0"),
+						Rprt = ticket.Reported.ToString("###,###,##0"),
 						Scanned = ticket.Scanned
 					});
 				}
