@@ -104,7 +104,7 @@ namespace Picking.ViewModels
 			}
 			if (!checkReported)
 			{
-				await Shell.Current.DisplayAlert("Aviso", "El picking no se puede cerrar. No están reportados todos los tickecs", "Ok");
+				await Shell.Current.DisplayAlert("Aviso", "El picking no puede cerrarse. No están reportados todos los tickets.", "Ok");
 			}
 			else
 			{
@@ -146,12 +146,12 @@ namespace Picking.ViewModels
 					Transporter = picking.Transporter;
 					Plate = picking.Plate;
 					Nif = picking.Nif;
-					var quantity = (from d in picking.Deliveries
-									from l in d.Lines
-									from t in l.Tickets
-									select t).Sum(i => i.Trqt);
-					Quantity = $"Total: {quantity.ToString("###,###,##0")} Kg";
-					Reported = $"0 Kg";
+					var t1ckets = (from d in picking.Deliveries
+								   from l in d.Lines
+								   from t in l.Tickets
+								   select t).ToList();
+					Quantity = $"Total: {t1ckets.Sum(i => i.Trqt).ToString("###,###,##0")} Kg";
+					Reported = $"Reportado: {t1ckets.Where(i => i.Scanned == true).Sum(i => i.Trqt).ToString("###,###,##0")} Kg";
 				}
 			}
 			catch (Exception)

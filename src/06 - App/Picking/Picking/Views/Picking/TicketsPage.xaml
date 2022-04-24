@@ -53,7 +53,8 @@
                                     </Grid.ColumnDefinitions>
                                     <Label Grid.Column="0" Text="{Binding Bano}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="14" />
                                     <Label Grid.Column="1" Text="{Binding Bref}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="14" />
-                                    <Label Grid.Column="2" Text="{Binding Rprt}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="14" TextColor="{Binding Scanned, StringFormat=Green}"/>
+                                    <!--<Label Grid.Column="2" Text="{Binding Rprt}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="14" TextColor="{Binding Scanned, StringFormat=Green}"/>-->
+                                    <Label Grid.Column="2" Text="{Binding Rprt}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="14" />
                                     <Label Grid.Column="3" Text="{Binding Scanned}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="14" />
                                 </Grid>
                                 <StackLayout.GestureRecognizers>

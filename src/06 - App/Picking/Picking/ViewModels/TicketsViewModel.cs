@@ -61,8 +61,9 @@ namespace Picking.ViewModels
 					{
 						if (!string.IsNullOrEmpty(zebra.Data))
 						{
-							//var result = RetrieveScan(zebra.Data.Split((char)0x1d).ToList());
-							var result = RetrieveScan(zebra.Data.Split('|').ToList());
+							var result = RetrieveScan(zebra.Data.Split((char)0x1d).ToList());
+							if (string.IsNullOrEmpty(result.Item1))
+								result = RetrieveScan(zebra.Data.Split('|').ToList());
 
 							if (CheckTicket(result.Item1, result.Item2))
 								await ExecuteLoadItemsCommand();
