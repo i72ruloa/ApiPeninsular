@@ -67,6 +67,13 @@ namespace Picking.ViewModels
 
 							if (CheckTicket(result.Item1, result.Item2))
 								await ExecuteLoadItemsCommand();
+							else
+							{
+								zebra.Enabled = false;
+								await Shell.Current.DisplayAlert("Aviso", $"El ticket {result.Item1} no pertenece a este picking.", "Ok");
+								zebra.Enabled = true;
+							}
+
 							zebra.Data = string.Empty;
 						}
 					}

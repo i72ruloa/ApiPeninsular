@@ -77,7 +77,7 @@ namespace Peninsular.UserControls
 						Plate1 = picking.Plate_1,
 						Plate2 = picking.Plate_2,
 						Weight = picking.Weight.ToString("###,###,##0"),
-						StatusText = picking.Status == ZebraPickingStatus.Preparation ? "En preparación" : picking.Status == ZebraPickingStatus.Ready ? "Listo" : picking.Status == ZebraPickingStatus.Assigned ? "" : "Completado",
+						StatusText = picking.Status == ZebraPickingStatus.Preparation ? "En preparación" : picking.Status == ZebraPickingStatus.Ready ? "Listo" : picking.Status == ZebraPickingStatus.Assigned ? "Asignado a un dispositivo" : "Completado",
 						Device = picking.Device,
 						Status = picking.Status
 					});
