@@ -11,7 +11,7 @@ using TWCore;
 using Agsw.Peninsular.Api.Common.Server.Controllers;
 using Agsw.Peninsular.Api.Common.Server;
 using Agsw.Peninsular.Models.BatchOrders;
-using Agsw.Peninsular.Business;
+using Agsw.Peninsular.Business.BatchOrders;
 
 namespace Agsw.Peninsular.Api.Controllers
 {

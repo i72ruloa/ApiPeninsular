@@ -1,0 +1,529 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using Peninsular.Api.Client.Api;
+using Peninsular.Windows;
+using Agsw.Peninsular.Models.Zebra;
+using Agsw.Peninsular.Models.Zebra.Entries;
+using Agsw.Peninsular.Models.Zebra.Deliveries;
+using Agsw.Peninsular.Models.Zebra.Pickings;
+using Agsw.Peninsular.Models.Enums;
+using Agsw.Peninsular.Models.Zebra.Login;
+
+namespace Peninsular.UserControls
+{
+	/// <summary>
+	/// Lógica de interacción para Pickings.xaml
+	/// </summary>
+	public partial class Pickings : UserControl
+	{
+		public delegate void EventHandler(Object sender, object e);
+		public event EventHandler EhOpacity;
+		private User _user;
+
+		public Pickings(User user)
+		{
+			InitializeComponent();
+			_user = user;
+		}
+
+		protected virtual void MainOpacity(object e)
+		{
+			if (e != null)
+			{
+				if (e is double environment)
+					EhOpacity(this, e);
+			}
+		}
+		private void UserControl_Loaded(object sender, RoutedEventArgs e)
+		{
+			PickingDisplayPanel(1);
+			DpDate.SelectedDate = DateTime.Today;
+			LvPickingsRefersh();
+			LvEntriesRefersh();
+		}
+
+		#region Pickings
+		private void LvPickingsRefersh()
+		{
+			LvPickingsRefersh(Guid.Empty);
+		}
+		private void LvPickingsRefersh(Guid id_picking)
+		{
+			this.Cursor = Cursors.Wait;
+			var pickingGetByDateApi = new PickingGetByDateApi();
+			var pickingGetByDateRQ = new PickingGetByDateRQ { Date = DpDate.SelectedDate.Value };
+			var pickingGetByDateRS = pickingGetByDateApi.Post(pickingGetByDateRQ);
+			if (pickingGetByDateRS.Status == "Ok" && pickingGetByDateRS.Response.Status == ResponseStatus.Success)
+			{
+				var pickingList = new List<PickingList>();
+				foreach (var picking in pickingGetByDateRS.Response.Pickings)
+				{
+					pickingList.Add(new PickingList
+					{
+						Id = picking.Id,
+						Id_Entry = picking.Id_Entry,
+						Transporter = $"{picking.Id_Transporter} - {picking.Name_Transporter}",
+						Nif = picking.Nif,
+						Plate1 = picking.Plate_1,
+						Plate2 = picking.Plate_2,
+						Weight = picking.Weight.ToString("###,###,##0"),
+						StatusText = picking.Status == ZebraPickingStatus.Preparation ? "En preparación" : picking.Status == ZebraPickingStatus.Ready ? "Listo" : picking.Status == ZebraPickingStatus.Assigned ? "" : "Completado",
+						Device = picking.Device,
+						Status = picking.Status
+					});
+				}
+				LvPickings.ItemsSource = pickingList;
+			}
+			else
+			{
+				MainOpacity(0.5d);
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				MainOpacity(1d);
+			}
+
+			if (id_picking != Guid.Empty)
+			{
+				foreach (var item in LvPickings.Items)
+				{
+					if (((PickingList)item).Id == id_picking)
+					{
+						LvPickings.SelectedItem = item;
+						break;
+					}
+				}
+			}
+			LvPickings_SelectionChanged(LvEntries, null);
+			this.Cursor = Cursors.Arrow;
+		}
+		private void LvPickings_SelectionChanged(object sender, SelectionChangedEventArgs e)
+		{
+			if (LvPickings.SelectedItems.Count > 0)
+			{
+				var picking = (PickingList)LvPickings.SelectedItem;
+
+				BtPickingDelivery.IsEnabled = true;
+				MnPickingDelivery.IsEnabled = true;
+				MnPickingStatus.IsEnabled = true;
+				if (picking.Status == ZebraPickingStatus.Preparation)
+				{
+					BtPickingDelete.IsEnabled = true;
+					MnPickingDelete.IsEnabled = true;
+				}
+				else
+				{
+					BtPickingDelete.IsEnabled = false;
+					MnPickingDelete.IsEnabled = false;
+				}
+			}
+			else
+			{
+				BtPickingDelivery.IsEnabled = false;
+				BtPickingDelete.IsEnabled = false;
+				MnPickingDelivery.IsEnabled = false;
+				MnPickingDelete.IsEnabled = false;
+				MnPickingStatus.IsEnabled = false;
+			}
+		}
+		private void LvPickings_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+			BtPickingDelivery_Click(BtPickingDelivery, new RoutedEventArgs());
+		}
+
+		private void BtPickingDelivery_Click(object sender, RoutedEventArgs e)
+		{
+			if (LvPickings.SelectedItems.Count > 0)
+			{
+				PickingDisplayPanel(2);
+				LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
+			}
+		}
+		private void BtPickingDelete_Click(object sender, RoutedEventArgs e)
+		{
+
+			if (LvPickings.SelectedItems.Count > 0)
+			{
+				MainOpacity(0.5d);
+				var picking = (PickingList)LvPickings.SelectedItem;
+				if (Message.ShowWindow($"¿Desea eliminar el picking {picking.Id_Entry}?", Message.MessageType.YesNo) == Message.MessageReturn.Yes)
+				{
+					var pickingDelApi = new PickingDelApi();
+					var pickingDelRQ = new PickingDelRQ { Id_Picking = picking.Id };
+					var pickingDelRS = pickingDelApi.Post(pickingDelRQ);
+					if (pickingDelRS.Status == "Ok" && pickingDelRS.Response.Status == ResponseStatus.Success)
+					{
+						LvPickingsRefersh();
+						LvEntriesRefersh();
+					}
+					else
+					{
+						MainOpacity(0.5d);
+						Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+						MainOpacity(1d);
+					}
+				}
+				MainOpacity(1d);
+			}
+		}
+		private void BtPickingRefresh_Click(object sender, RoutedEventArgs e)
+		{
+			if (LvPickings.SelectedItems.Count > 0)
+				LvPickingsRefersh(((PickingList)LvPickings.SelectedItem).Id);
+			else
+				LvPickingsRefersh();
+
+			if (LvEntries.SelectedItems.Count > 0)
+				LvEntriesRefersh(((Entry)LvEntries.SelectedItem).Id_Entry);
+			else
+				LvEntriesRefersh();
+		}
+		private void MnPickingDelivery_Click(object sender, RoutedEventArgs e)
+		{
+			BtPickingDelivery_Click(BtPickingDelivery, new RoutedEventArgs());
+		}
+		private void MnPickingDelete_Click(object sender, RoutedEventArgs e)
+		{
+			BtPickingDelete_Click(BtPickingDelete, new RoutedEventArgs());
+		}
+		private void MnPickingRefresh_Click(object sender, RoutedEventArgs e)
+		{
+			BtPickingRefresh_Click(BtPickingRefresh, new RoutedEventArgs());
+		}
+		private void MnPickingStatusPreparation_Click(object sender, RoutedEventArgs e)
+		{
+			PickingStatusChange(ZebraPickingStatus.Preparation);
+		}
+		private void MnPickingStatusReady_Click(object sender, RoutedEventArgs e)
+		{
+			PickingStatusChange(ZebraPickingStatus.Ready);
+		}
+		private void MnPickingStatusAssigned_Click(object sender, RoutedEventArgs e)
+		{
+			PickingStatusChange(ZebraPickingStatus.Assigned);
+		}
+		private void MnPickingStatusCompleted_Click(object sender, RoutedEventArgs e)
+		{
+			PickingStatusChange(ZebraPickingStatus.Completed);
+		}
+		private void PickingStatusChange(ZebraPickingStatus status)
+		{
+			if (LvPickings.SelectedItems.Count > 0)
+			{
+				var picking = (PickingList)LvPickings.SelectedItem;
+				var pickingUpdStatusApi = new PickingUpdStatusApi();
+				var pickingUpdStatusRQ = new PickingUpdStatusRQ { Id_Picking = picking.Id, Status = status };
+				var pickingUpdStatusRS = pickingUpdStatusApi.Post(pickingUpdStatusRQ);
+				if (pickingUpdStatusRS.Status == "Ok" && pickingUpdStatusRS.Response.Status == ResponseStatus.Success)
+					LvPickingsRefersh();
+				else
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+					MainOpacity(1d);
+				}
+			}
+		}
+
+		private void PickingDisplayPanel(int panel)
+		{
+			switch (panel)
+			{
+				case 1:
+					PickingPanel1.Visibility = Visibility.Visible;
+					PickingPanel2.Visibility = Visibility.Collapsed;
+					break;
+				case 2:
+					PickingPanel1.Visibility = Visibility.Collapsed;
+					PickingPanel2.Visibility = Visibility.Visible;
+					break;
+			}
+		}
+		private void DpDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+		{
+			LvPickingsRefersh();
+		}
+
+		public class PickingList
+		{
+			public Guid Id { get; set; }
+			public int Id_Entry { get; set; }
+			public string Transporter { get; set; }
+			public string Nif { get; set; }
+			public string Plate1 { get; set; }
+			public string Plate2 { get; set; }
+			public string Weight { get; set; }
+			public string StatusText { get; set; }
+			public string Device { get; set; }
+			public ZebraPickingStatus Status { get; set; }
+		}
+		#endregion
+
+		#region Entries
+		private void LvEntriesRefersh()
+		{
+			LvEntriesRefersh(0);
+		}
+		private void LvEntriesRefersh(int id_entry)
+		{
+			this.Cursor = Cursors.Wait;
+			var entryGetAllApi = new EntryGetAllApi();
+			var entryGetAllRQ = new EntryGetAllRQ();
+			var entryGetAllRS = entryGetAllApi.Post(entryGetAllRQ);
+			if (entryGetAllRS.Status == "Ok" && entryGetAllRS.Response.Status == ResponseStatus.Success)
+				LvEntries.ItemsSource = entryGetAllRS.Response.Entries;
+			else
+			{
+				MainOpacity(0.5d);
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				MainOpacity(1d);
+			}
+
+			if (id_entry != 0)
+			{
+				foreach (var item in LvEntries.Items)
+				{
+					if (((Entry)item).Id_Entry == id_entry)
+					{
+						LvEntries.SelectedItem = item;
+						break;
+					}
+				}
+			}
+			this.Cursor = Cursors.Arrow;
+		}
+		private void LvEntries_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+			if (LvEntries.SelectedItems.Count > 0)
+			{
+				var entry = (Entry)LvEntries.SelectedItem;
+
+				var pickingAddApi = new PickingAddApi();
+				var pickingAddRQ = new PickingAddRQ { Id_Entry = entry.Id_Entry, User = _user.Account };
+				var pickingAddRS = pickingAddApi.Post(pickingAddRQ);
+				if (pickingAddRS.Status == "Ok" && pickingAddRS.Response.Status == ResponseStatus.Success)
+				{
+					LvPickingsRefersh(pickingAddRS.Response.Id_Picking);
+					LvEntriesRefersh();
+				}
+				else
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+					MainOpacity(1d);
+				}
+			}
+		}
+		#endregion
+
+		#region Deliveries
+		private void LvDeliveryRefersh(PickingList picking)
+		{
+			LvDeliveryRefersh(picking, string.Empty);
+		}
+		private void LvDeliveryRefersh(PickingList picking, string delivery)
+		{
+			this.Cursor = Cursors.Wait;
+			LbDeliveryIdEntry.Content = picking.Id_Entry.ToString();
+			LbDeliveryTransporter.Content = picking.Transporter;
+			LbDeliveryNif.Content = picking.Nif;
+			LbDeliveryPlate.Content = picking.Plate1;
+			if (!string.IsNullOrEmpty(picking.Plate2))
+				LbDeliveryPlate.Content += $" - {picking.Plate2}";
+			LbDeliveryWeight.Content = picking.Weight;
+
+			var eeliveryGetByPickingApi = new DeliveryGetByPickingApi();
+			var deliveryGetByPickingRQ = new DeliveryGetByPickingRQ { Id_Picking = picking.Id };
+			var deliveryGetByPickingRS = eeliveryGetByPickingApi.Post(deliveryGetByPickingRQ);
+			if (deliveryGetByPickingRS.Status == "Ok" && deliveryGetByPickingRS.Response.Status == ResponseStatus.Success)
+			{
+				var key = string.Empty;
+				var deliveryList = new List<DeliveryList>();
+				var deliveries = deliveryGetByPickingRS.Response.Deliveries;
+				foreach (var dl in deliveries)
+				{
+					if (key != $"{dl.Cono}|{dl.Divi}|{dl.Cuno}|{dl.Orno}|{dl.Dlix}")
+					{
+						deliveryList.Add(new DeliveryList
+						{
+							Company = dl.Cono,
+							Division = dl.Divi,
+							Customer = $"{dl.Cuno} - {dl.Cunm}",
+							Delivery = $"{dl.Orno} - {dl.Dlix.ToString("####0")}",
+							Weight = deliveries.Where(i => i.Cono == dl.Cono && i.Divi == dl.Divi && i.Cuno == dl.Cuno && i.Orno == dl.Orno && i.Dlix == dl.Dlix).Sum(i => i.Trqt).ToString("###,###,##0"),
+							Cuno = dl.Cuno,
+							Orno = dl.Orno,
+							Dlix = dl.Dlix,
+							Tag = deliveries.Where(i => i.Cono == dl.Cono && i.Divi == dl.Divi && i.Cuno == dl.Cuno && i.Orno == dl.Orno && i.Dlix == dl.Dlix).ToList()
+						});
+						key = $"{dl.Cono}|{dl.Divi}|{dl.Cuno}|{dl.Orno}|{dl.Dlix}";
+					}
+				}
+				LvDeliveries.ItemsSource = deliveryList;
+			}
+			else
+			{
+				MainOpacity(0.5d);
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				MainOpacity(1d);
+			}
+			LvDeliveries_SelectionChanged(LvDeliveries, null);
+			this.Cursor = Cursors.Arrow;
+		}
+		private void LvDeliveries_SelectionChanged(object sender, SelectionChangedEventArgs e)
+		{
+			var picking = (PickingList)LvPickings.SelectedItem;
+			if (picking.Status == ZebraPickingStatus.Preparation)
+			{
+				if (LvDeliveries.SelectedItems.Count == 0)
+				{
+					BtDeliveryDelete.IsEnabled = false;
+					LvOrderLines.ItemsSource = null;
+				}
+				else
+				{
+					BtDeliveryDelete.IsEnabled = true;
+					var delivery = (DeliveryList)LvDeliveries.SelectedItem;
+					var lines = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix).OrderBy(i => i.Ponr).ToList();
+					var lineList = new List<LineList>();
+					var key = string.Empty;
+					foreach (var line in lines)
+					{
+						if (key != $"{line.Ponr}|{line.Itno}")
+						{
+							lineList.Add(new LineList
+							{
+								Line = line.Ponr,
+								Code = line.Itno,
+								Item = line.Fuds,
+								Weight = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix && i.Ponr == line.Ponr && i.Itno == line.Itno).Sum(i => i.Trqt).ToString("###,###,##0")
+							});
+							key = $"{line.Ponr}|{line.Itno}";
+						}
+					}
+					LvOrderLines.ItemsSource = lineList;
+				}
+			}
+			else
+			{
+				BtDeliveryAdd.IsEnabled = false;
+				BtDeliveryDelete.IsEnabled = false;
+			}
+		}
+		private void LvDeliveries_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+
+		}
+		private void LvOrderLines_SelectionChanged(object sender, SelectionChangedEventArgs e)
+		{
+			if (LvOrderLines.SelectedItems.Count == 0)
+				LvTickets.ItemsSource = null;
+			else
+			{
+				var delivery = (DeliveryList)LvDeliveries.SelectedItem;
+				var line = (LineList)LvOrderLines.SelectedItem;
+				var tickets = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix && i.Ponr == line.Line && i.Itno == line.Code).OrderBy(i => i.Bano).ToList();
+				var ticketList = new List<TicketList>();
+				foreach (var ticket in tickets)
+				{
+					ticketList.Add(new TicketList
+					{
+						Ticket = ticket.Bano,
+						Reference = ticket.Bref,
+						Weight = ticket.Trqt.ToString("###,###,##0")
+					});
+				}
+				LvTickets.ItemsSource = ticketList;
+			}
+		}
+
+		private void BtDeliveryAdd_Click(object sender, RoutedEventArgs e)
+		{
+			MainOpacity(0.5d);
+			if (Deliveries.ShowWindow(((PickingList)LvPickings.SelectedItem).Id))
+				LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
+			MainOpacity(1d);
+		}
+		private void BtDeliveryDelete_Click(object sender, RoutedEventArgs e)
+		{
+			if (LvPickings.SelectedItems.Count > 0)
+			{
+				MainOpacity(0.5d);
+				var delivery = (DeliveryList)LvDeliveries.SelectedItem;
+				if (Message.ShowWindow($"¿Desea quitar la entrega {delivery.Delivery}?", Message.MessageType.YesNo) == Message.MessageReturn.Yes)
+				{
+					this.Cursor = Cursors.Wait;
+					var deliveryDelByPickingApi = new DeliveryDelByPickingDeliveryApi();
+					var deliveryDelByPickingRQ = new DeliveryDelByPickingDeliveryRQ
+					{
+						Id_Picking = ((PickingList)LvPickings.SelectedItem).Id,
+						Cono = delivery.Company,
+						Divi = delivery.Division,
+						Cuno = delivery.Cuno,
+						Orno = delivery.Orno,
+						Dlix = delivery.Dlix
+					};
+					var deliveryDelByPickingRS = deliveryDelByPickingApi.Post(deliveryDelByPickingRQ);
+					if (deliveryDelByPickingRS.Status == "Ok" && deliveryDelByPickingRS.Response.Status == ResponseStatus.Success)
+					{
+						LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
+					}
+					else
+					{
+						MainOpacity(0.5d);
+						Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+						MainOpacity(1d);
+					}
+					this.Cursor = Cursors.Arrow;
+				}
+				MainOpacity(1d);
+			}
+		}
+		private void BtDeliveryRefresh_Click(object sender, RoutedEventArgs e)
+		{
+			LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
+		}
+
+		private void BtBack_Click(object sender, RoutedEventArgs e)
+		{
+			PickingDisplayPanel(1);
+			var picking = (PickingList)LvPickings.SelectedItem;
+			LvPickingsRefersh(picking.Id);
+		}
+
+		public class DeliveryList
+		{
+			public int Company { get; set; }
+			public string Division { get; set; }
+			public string Customer { get; set; }
+			public string Delivery { get; set; }
+			public string Weight { get; set; }
+			public int Cuno { get; set; }
+			public string Orno { get; set; }
+			public int Dlix { get; set; }
+			public List<Delivery> Tag { get; set; }
+		}
+		public class LineList
+		{
+			public int Line { get; set; }
+			public string Code { get; set; }
+			public string Item { get; set; }
+			public string Weight { get; set; }
+		}
+		public class TicketList
+		{
+			public string Ticket { get; set; }
+			public string Reference { get; set; }
+			public string Weight { get; set; }
+		}
+		#endregion
+	}
+}

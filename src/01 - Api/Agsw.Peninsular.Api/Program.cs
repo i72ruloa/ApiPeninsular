@@ -40,8 +40,13 @@ namespace Agsw.Peninsular.Api
 			SerializerManager.Register(new NBinarySerializer());
 			SerializerManager.Register(new PWBinarySerializer());
 			SerializerManager.SupressFileExtensionWarning = true;
+
+
 			var backendRegister = Core.Injector.New<IDalRegister>("Backend");
 			backendRegister.Register();
+
+			var RawMaterialsRegister = Core.Injector.New<IDalRegister>("RawMaterials");
+			RawMaterialsRegister.Register();
 
 			//var storage = Core.Injector.New<IStorage>();
 			//Core.Log.Storages.Add(new NotepadLogStorage());

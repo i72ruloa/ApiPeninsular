@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Picking.Views.CaneraTestPage">
+    <ContentPage.Content>
+        <StackLayout>
+            <Image x:Name="Image"/>
+            <Button x:Name="BtnPhoto" Text="Hacer una foto" Clicked="BtnPhoto_Clicked"/>
+            <Button x:Name="BtnGalery" Text="Seleccionar una imagen" Clicked="BtnGalery_Clicked"/>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

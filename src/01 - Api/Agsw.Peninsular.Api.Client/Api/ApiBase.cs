@@ -33,7 +33,7 @@ namespace Peninsular.Api.Client.Api
         /// <returns></returns>
         public ApiBase(string basePath)
         {
-            this.ApiClient = new ApiClient(basePath);
+            this.ApiClient = new ApiClient();
         }
 
         /// <summary>

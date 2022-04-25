@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ApiEndPoint>http://yomapai.com:50300</ApiEndPoint>
+  <ApiKey>c4b72bcf-d75a-4cac-a3af-e6d3876082fb</ApiKey>
+  <ApiSecret>mySecret</ApiSecret>
+</Config>

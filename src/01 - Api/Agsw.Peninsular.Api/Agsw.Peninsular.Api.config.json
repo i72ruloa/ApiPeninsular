@@ -5,7 +5,7 @@
   "Core": {
     "environmentName": "DEV",
     "applicationName": "Agsw.Peninsular.Api",
-    "applicationDisplayName": "Avant-Garde Software - QueryAnalyzer Api",
+    "applicationDisplayName": "Avant-Garde Software - Peninsular Api",
     "settingsFile": "<</settings/settings.api.xml",
     "injectorFile": "<</settings/injector.xml"
   }

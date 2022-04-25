@@ -1,0 +1,27 @@
+﻿<Window x:Class="Peninsular.Windows.Login"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Peninsular.Windows"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Inicio de sesión" Height="274" Width="500" WindowStartupLocation="CenterOwner" WindowStyle="None" ShowInTaskbar="False" ResizeMode="NoResize"
+        BorderBrush="{DynamicResource PrimaryBlueColor}" BorderThickness="2">
+    <Border Background="{DynamicResource SecundaryBackgroundColor}" Height="274" Width="500" VerticalAlignment="Stretch">
+        <Grid>
+            <StackPanel HorizontalAlignment="Right">
+                <Button x:Name="BtClose" Width="26" Height="26" Margin="0 1.5 5 0" materialDesign:ShadowAssist.ShadowDepth="Depth1" Padding="0" Click="BtClose_Click">
+                    <materialDesign:PackIcon Kind="WindowClose"/>
+                </Button>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top"  Height="274" Width="400">
+                <TextBlock Text="Inicio de sesión" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 10 0 0" Foreground="Gray" FontSize="20" FontWeight="DemiBold"/>
+                <TextBox x:Name="TbAccount" materialDesign:HintAssist.Hint="Cuenta de usuario" TabIndex="1" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0 10 0 0" Foreground="Gray" FontSize="16" KeyDown="Fields_KeyDown" />
+                <PasswordBox x:Name="TbPassword" materialDesign:HintAssist.Hint="Contraseña" TabIndex="2" Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" Margin="0 10 0 0" Foreground="Gray" FontSize="16" KeyDown="Fields_KeyDown" />
+                <CheckBox x:Name="CbRemember" Content="Recordar contraseña" TabIndex="3" Style="{StaticResource MaterialDesignCheckBox}" Margin="20 18 0 0" Foreground="Gray" FontSize="16" KeyDown="Fields_KeyDown"/>
+                <Button x:Name="BtLogin" TabIndex="4" Content="Iniciar" Margin="0 26 0 0" Height="36" Width="100" FontSize="14" Click="BtLogin_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

@@ -128,4 +128,23 @@ namespace Agsw.Peninsular.Models.Enums
 		Database = 0,
 		Cache = 1
 	}
+
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum ZebraUserStatus
+	{
+		Disabled = 0,
+		Enabled = 1,
+		Locked = 2
+	}
+
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum ZebraPickingStatus
+	{
+		Preparation = 0,
+		Ready = 1,
+		Assigned = 2,
+		Completed = 3
+	}
 }

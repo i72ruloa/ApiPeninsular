@@ -1,0 +1,34 @@
+﻿<Window x:Class="Peninsular.Windows.Message"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Peninsular.Windows"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Inicio de sesión" Height="200" Width="500" WindowStartupLocation="CenterOwner" WindowStyle="None" ShowInTaskbar="False" ResizeMode="NoResize"
+        BorderBrush="{DynamicResource PrimaryBlueColor}" BorderThickness="2" Loaded="Window_Loaded">
+    <Border Background="{DynamicResource SecundaryBackgroundColor}" VerticalAlignment="Stretch">
+        <Grid>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="60"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" HorizontalAlignment="Right">
+                    <Button x:Name="BtClose" Width="26" Height="26" Margin="0 1.5 1.5 0" materialDesign:ShadowAssist.ShadowDepth="Depth1" Padding="0" Click="BtCancel_Click">
+                        <materialDesign:PackIcon Kind="WindowClose"/>
+                    </Button>
+                </StackPanel>
+                <TextBlock x:Name="TbMessage" Grid.Row="1" TextWrapping="WrapWithOverflow"  HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray" FontSize="20" FontWeight="DemiBold"/>
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center"> 
+                    <Button x:Name="BtOk" TabIndex="2" Content="Aceptar" Height="36" Width="100" FontSize="14" Click="BtOk_Click" KeyDown="BtOk_KeyDown"/>
+                    <Button x:Name="BtCancel" TabIndex="3" Content="Cancelar" Margin="10 0 0 0" Height="36" Width="100" FontSize="14" Click="BtCancel_Click"/>
+                    <Button x:Name="BtYes" TabIndex="3" Content="Si" Margin="10 0 0 0" Height="36" Width="100" FontSize="14" Click="BtYes_Click"/>
+                    <Button x:Name="BtNo" TabIndex="3" Content="No" Margin="10 0 0 0" Height="36" Width="100" FontSize="14" Click="BtNo_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

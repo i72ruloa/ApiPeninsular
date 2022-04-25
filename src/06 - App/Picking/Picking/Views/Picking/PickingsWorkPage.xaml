@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Picking.Views.PickingsWorkPage"
+             Title="{Binding Transporter}">
+
+    <StackLayout Spacing="20" Padding="15">
+        <StackLayout Orientation="Horizontal">
+            <Label Text="Matrícula: " FontSize="17" FontAttributes="Bold"/>
+            <Label Text="{Binding Plate}" FontSize="17" FontAttributes="Bold"/>
+        </StackLayout>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+            <Label Grid.Row="0" Grid.Column="0" Text="{Binding Quantity}" FontSize="17" FontAttributes="Bold"/>
+            <Label Grid.Row="0" Grid.Column="1" Text="{Binding Reported}" FontSize="17" HorizontalTextAlignment="End" Margin="0,0,10,0" FontAttributes="Bold"/>
+        </Grid>
+        <Button Text="Reportar" Margin="0,10,0,0" Command="{Binding Report}" />
+        <Button Text="Comprobar camión" Command="{Binding Check}" />
+        <Button Text="Fotos" Command="{Binding Pictures}" />
+        <Button Text="Cerrar" Command="{Binding Close}" />
+        <Button Text="Eliminar" Command="{Binding Delete}" />
+    </StackLayout>
+
+</ContentPage>

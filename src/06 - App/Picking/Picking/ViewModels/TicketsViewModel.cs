@@ -1,0 +1,207 @@
+﻿using Peninsular.Api.Client.Api;
+using Peninsular.Api.Client.Models;
+using Peninsular.Api.Client.Models.Zebra;
+using Picking.Models;
+using Picking.Views;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading.Tasks;
+using Xamarin.Forms;
+
+namespace Picking.ViewModels
+{
+	[QueryProperty(nameof(ItemId), nameof(ItemId))]
+	public class TicketsViewModel : BaseViewModel
+	{
+		private string itemId;
+		private Models.Ticket _selectedItem;
+		private Models.Picking _picking;
+		private List<Models.Ticket> _tickets;
+		private string _showStatus;
+		private bool _isLive = false;
+
+		public ObservableCollection<Models.Ticket> Items { get; }
+		public Command LoadItemsCommand { get; }
+		public Command<Models.Ticket> ItemTapped { get; }
+
+		public string ItemId
+		{
+			get
+			{
+				return itemId;
+			}
+			set
+			{
+				itemId = value;
+				LoadItemId(value);
+			}
+		}
+
+		public TicketsViewModel()
+		{
+			Title = "Comprobación";
+			Items = new ObservableCollection<Models.Ticket>();
+			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
+
+			ItemTapped = new Command<Models.Ticket>(OnItemSelected);
+
+			_isLive = true;
+			var zebra = Zebra.GetInstance();
+			zebra.Data = string.Empty;
+
+			Device.StartTimer(new TimeSpan(0, 0, 0, 0, 100), () =>
+			{
+				Device.BeginInvokeOnMainThread(async () =>
+				{
+					zebra = Zebra.GetInstance();
+					if (zebra.Enabled)
+					{
+						if (!string.IsNullOrEmpty(zebra.Data))
+						{
+							var result = RetrieveScan(zebra.Data.Split((char)0x1d).ToList());
+							if (string.IsNullOrEmpty(result.Item1))
+								result = RetrieveScan(zebra.Data.Split('|').ToList());
+
+							if (CheckTicket(result.Item1, result.Item2))
+								await ExecuteLoadItemsCommand();
+							zebra.Data = string.Empty;
+						}
+					}
+				});
+				return _isLive;
+			});
+		}
+
+		private Tuple<string, int> RetrieveScan(List<string> scanTexts)
+		{
+			var ticket = string.Empty;
+			var quantity = 0;
+
+			foreach (var scanText in scanTexts)
+			{
+				if (!string.IsNullOrEmpty(scanText))
+				{
+					if (scanText.Substring(0, 1) == "S")
+						ticket = scanText.Substring(1);
+					if (scanText.Substring(0, 1) == "Q")
+						Int32.TryParse(scanText.Substring(1), out quantity);
+
+					if (!string.IsNullOrEmpty(ticket) && quantity != 0)
+						break;
+				}
+			}
+
+			return Tuple.Create(ticket, quantity);
+		}
+		private bool CheckTicket(string ticket, int weight)
+		{
+			var ret = false;
+			foreach (var item in _tickets)
+			{
+				if (item.Bano.Trim() == ticket.Trim())
+				{
+					item.Scanned = true;
+					item.Reported = weight;
+					ret = true;
+					_picking.Status = Status.Changed;
+					break;
+				}
+			}
+
+			var settings = Settings.GetInstance();
+			if (settings.Autosave == 0)
+				Settings.SaveInstance();
+
+			return ret;
+		}
+		async Task ExecuteLoadItemsCommand()
+		{
+			IsBusy = true;
+
+			try
+			{
+				Items.Clear();
+
+				foreach (var ticket in _tickets)
+				{
+					if (_showStatus != "Pendientes" && ticket.Scanned) continue;
+
+					Items.Add(new Models.Ticket
+					{
+						Bano = ticket.Bano,
+						Bref = ticket.Bref,
+						Trqt = ticket.Trqt,
+						Rprt = ticket.Reported.ToString("###,###,##0"),
+						Scanned = ticket.Scanned
+					});
+				}
+			}
+			catch (Exception ex)
+			{
+				Debug.WriteLine(ex);
+			}
+			finally
+			{
+				IsBusy = false;
+			}
+		}
+
+		public void OnAppearing()
+		{
+			IsBusy = true;
+			SelectedItem = null;
+			var zebra = Zebra.GetInstance();
+			zebra.Enabled = true;
+		}
+		public void OnDisappearing()
+		{
+			var zebra = Zebra.GetInstance();
+			zebra.Enabled = false;
+			_isLive = false;
+		}
+
+		public Models.Ticket SelectedItem
+		{
+			get => _selectedItem;
+			set
+			{
+				SetProperty(ref _selectedItem, value);
+				OnItemSelected(value);
+			}
+		}
+
+
+		public async void OnShow(string status)
+		{
+			_showStatus = status;
+			await ExecuteLoadItemsCommand();
+		}
+
+		async void OnItemSelected(Models.Ticket item)
+		{
+			if (item == null)
+				return;
+		}
+
+		public async void LoadItemId(string itemId)
+		{
+			try
+			{
+				_picking = Pickings.GetPicking(Guid.Parse(itemId));
+				_tickets = (from d in _picking.Deliveries
+							from l in d.Lines
+							from t in l.Tickets
+							select t).ToList();
+
+			}
+			catch (Exception)
+			{
+				Debug.WriteLine("Failed to Load Item");
+			}
+		}
+
+	}
+}
