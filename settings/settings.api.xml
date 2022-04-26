@@ -36,6 +36,8 @@
 			<Item Key="Movex.ConnectionString" Value="DSN=PENINSULAR;Uid=MCALR;Pwd=JOSELUIS" />
 			<Item Key="Orders.BachOrdersWait" Value="true" />
 			<Item Key="Orders.Users" Value="ALVARO;MANUEL;MCALR" />
+			<Item Key="Zebra.PicturesPath" Value="C:\Avant-Garde Software\Publicaciones\Peninsular\PeninsularApi2\data\Pictures" />
+			<Item Key="Zebra.LogsPath" Value="C:\Avant-Garde Software\Publicaciones\Peninsular\PeninsularApi2\data\Logs" />
 		</Items>
 	</Global>
 

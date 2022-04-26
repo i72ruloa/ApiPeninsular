@@ -181,6 +181,22 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
+		/// Post Pickings Close request
+		/// </summary>
+		/// <param name="pickingCloseRQ">Pickings Close Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Close api response</returns>
+		[HttpPost("zebra/pickingsclose")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingCloseRS>), 200)]
+		public PickingCloseRS PickingsClose([FromBody] PickingCloseRQ pickingCloseRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsCloseAsync(pickingCloseRQ).WaitAndResults();
+		}
+
+		/// <summary>
 		/// Post Deliveries Get By Cono request
 		/// </summary>
 		/// <param name="deliveryGetByConoRQ">DeliveriesGet By Cono Api request model</param>

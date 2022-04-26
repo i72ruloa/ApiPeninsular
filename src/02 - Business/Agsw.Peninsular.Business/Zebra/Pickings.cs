@@ -16,6 +16,7 @@ using Agsw.Peninsular.Models;
 using Agsw.Peninsular.Models.Zebra;
 using Agsw.RawMaterials.Data.Interfaces;
 using Agsw.Peninsular.Models.Zebra.Pickings;
+using System.IO;
 // ReSharper disable UnusedMember.Global
 
 namespace Agsw.Peninsular.Business.Zebra
@@ -27,6 +28,8 @@ namespace Agsw.Peninsular.Business.Zebra
 	public class Pickings
 	{
 		#region Field
+		private readonly ZebraSettings Settings = Core.GetSettings<ZebraSettings>();
+
 		private readonly IDalZebraPicking _dalZebraPicking = Core.Injector.New<IDalZebraPicking>();
 		#endregion
 
@@ -356,6 +359,77 @@ namespace Agsw.Peninsular.Business.Zebra
 			}
 
 			return pickingDelRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Close
+		/// </summary>
+		public async Task<PickingCloseRS> PickingsCloseAsync(PickingCloseRQ pickingCloseRQ)
+		{
+			var pickingCloseRS = new PickingCloseRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Pickings close request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Upd Status Picking
+					var picking = await _dalZebraPicking.GetByIdAsync(pickingCloseRQ.Id_Picking).ConfigureAwait(false);
+					if (picking == null)
+					{
+						Core.Log.Verbose($"picking {pickingCloseRQ.Id_Picking} does not exist.");
+						pickingCloseRS.Status = ResponseStatus.Error;
+						pickingCloseRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"The status of picking {pickingCloseRQ.Id_Picking} has not been changed." });
+						pickingCloseRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+
+					var ret = await _dalZebraPicking.UpdateStatusAsync(pickingCloseRQ.Id_Picking, ZebraPickingStatus.Completed).ConfigureAwait(false);
+					if (ret == 0)
+					{
+						Core.Log.Verbose($"The status of picking {pickingCloseRQ.Id_Picking} has not been changed.");
+						pickingCloseRS.Status = ResponseStatus.Error;
+						pickingCloseRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"The status of picking {pickingCloseRQ.Id_Picking} has not been changed." });
+						pickingCloseRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+					else
+						pickingCloseRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+					#endregion
+
+					#region Save Pictures
+					var path = Path.Combine(Settings.PicturesPath, picking.Code.ToString());
+					if (!Directory.Exists(path))
+						Directory.CreateDirectory(path);
+
+					var idx = 0;
+					foreach (var picture in pickingCloseRQ.Pictures)
+					{
+						File.WriteAllBytes(Path.Combine(path, $"Picture_{idx.ToString().PadLeft(3, '0')}"), picture);
+					}
+					#endregion
+
+					#region Save Log
+
+					#endregion
+				}
+				catch (Exception ex)
+				{
+					pickingCloseRS.Status = ResponseStatus.Error;
+					pickingCloseRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingCloseRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingCloseRS;
 		}
 		#endregion
 	}
