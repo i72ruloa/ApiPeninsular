@@ -52,14 +52,24 @@ namespace Picking.ViewModels
 						if (!string.IsNullOrWhiteSpace(picking.Plate_2))
 							plate += $" - {picking.Plate_2}";
 
-						Items.Add(new Models.Picking
+						var pk = new Models.Picking
 						{
 							Id = picking.Id,
 							Transporter = $"{picking.Id_Transporter} - {picking.Name_Transporter}",
 							Plate = plate,
 							Nif = picking.Nif,
-							Device = picking.Device
+							Device = picking.Device,
+							Pictures = new List<byte[]>(),
+							Logs = new List<PickingLog>()
+						};
+						pk.Logs.Add(new PickingLog
+						{
+							Timestamp = DateTime.Now,
+							Category = Peninsular.Api.Client.Models.Zebra.MessageCategory.Information,
+							Text = "Picking iniciado."
 						});
+
+						Items.Add(pk);
 					}
 				}
 				else

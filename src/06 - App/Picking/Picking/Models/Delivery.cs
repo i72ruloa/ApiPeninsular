@@ -15,6 +15,6 @@ namespace Picking.Models
         public string Trqt { get; set; }
         public string Rprt { get; set; }
 
-		public List<DeliveryLine> Lines { get; set; }
+        public List<DeliveryLine> Lines { get; set; }
 	}
 }

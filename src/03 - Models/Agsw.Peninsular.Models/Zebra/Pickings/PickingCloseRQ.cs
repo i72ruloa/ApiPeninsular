@@ -23,6 +23,9 @@ namespace Agsw.Peninsular.Models.Zebra.Pickings
 		public List<byte[]> Pictures { get; set; }
 
 		[XmlArray("Logs"), XmlArrayItem("Log"), DataMember(Name = "logs", EmitDefaultValue = false)]
-		public List<string> Logs { get; set; }
+		public List<PickingLog> Logs { get; set; }
+
+		[XmlArray("Reports"), XmlArrayItem("Report"), DataMember(Name = "reports", EmitDefaultValue = false)]
+		public List<Report> Reports { get; set; }
 	}
 }

@@ -13,5 +13,6 @@ namespace Picking.Models
 		public string Rprt { get; set; }
 		public bool Scanned { get; set; }
         public decimal Reported { get; set; }
+        public DateTime Timestamp { get; set; }
 	}
 }

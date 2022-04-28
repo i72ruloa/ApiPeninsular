@@ -10,7 +10,7 @@
              d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
     <Border Background="{DynamicResource SecundaryBackgroundColor}">
         <Grid>
-            <Grid x:Name="PickingPanel1" Visibility="Visible">
+            <Grid x:Name="PickingPanel1" Visibility="Collapsed">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="50"/>
                     <RowDefinition Height="*"/>
@@ -18,6 +18,9 @@
                 <ToolBar Grid.Row="0" Style="{StaticResource MaterialDesignToolBar}" Height="40" Margin="0 0 1 0">
                     <Button x:Name="BtPickingDelivery" ToolTip="Entregas" Click="BtPickingDelivery_Click" Content="{materialDesign:PackIcon Kind=Truck}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                     <Button x:Name="BtPickingDelete" ToolTip="Eliminar" Click="BtPickingDelete_Click" Content="{materialDesign:PackIcon Kind=Delete}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                    <Separator/>
+                    <Button x:Name="BtPickingPicture" ToolTip="Fotos" Click="BtPickingPicture_Click" Content="{materialDesign:PackIcon Kind=Photography}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                    <Button x:Name="BtPickingLog" ToolTip="Log" Click="BtPickingLog_Click" Content="{materialDesign:PackIcon Kind=Blog}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                     <Separator/>
                     <Button x:Name="BtPickingRefresh" ToolTip="Actualizar" Click="BtPickingRefresh_Click" Content="{materialDesign:PackIcon Kind=Refresh}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                     <Separator/>
@@ -41,6 +44,8 @@
                                 <ContextMenu>
                                     <MenuItem x:Name="MnPickingDelivery" Header="Entregas" Click="MnPickingDelivery_Click"/>
                                     <MenuItem x:Name="MnPickingDelete" Header="Eliminar" Click="MnPickingDelete_Click"/>
+                                    <MenuItem x:Name="MnPickingPicture" Header="Fotos" Click="MnPickingPicture_Click"/>
+                                    <MenuItem x:Name="MnPickingLog" Header="Log" Click="MnPickingLog_Click"/>
                                     <MenuItem x:Name="MnPickingRefresh" Header="Actualizar" Click="MnPickingRefresh_Click"/>
                                     <MenuItem x:Name="MnPickingStatus" Header="Estados">
                                         <MenuItem x:Name="MnPickingStatusPreparation" Header="En preparación" Click="MnPickingStatusPreparation_Click"/>
@@ -59,13 +64,14 @@
                             </ListView.Resources>
                             <ListView.View>
                                 <GridView>
+                                    <GridViewColumn Width="100" DisplayMemberBinding="{Binding Date}" Header="Fecha" />
                                     <GridViewColumn Width="80" DisplayMemberBinding="{Binding Id_Entry}" Header="Id" />
                                     <GridViewColumn Width="360" DisplayMemberBinding="{Binding Transporter}" Header="Transportista" />
                                     <GridViewColumn Width="120" DisplayMemberBinding="{Binding Nif}" Header="Nif" />
                                     <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate1}" Header="Matrícula 1" />
                                     <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate2}" Header="Matrícula 2" />
                                     <GridViewColumn Width="100" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
-                                    <GridViewColumn Width="300" DisplayMemberBinding="{Binding StatusText}" Header="Estado" />
+                                    <GridViewColumn Width="220" DisplayMemberBinding="{Binding StatusText}" Header="Estado" />
                                     <GridViewColumn Width="140" DisplayMemberBinding="{Binding Device}" Header="Dispositivo" />
                                 </GridView>
                             </ListView.View>
@@ -189,6 +195,8 @@
                                         <GridViewColumn Width="200" DisplayMemberBinding="{Binding Ticket}" Header="Ticket" />
                                         <GridViewColumn Width="200" DisplayMemberBinding="{Binding Reference}" Header="Colada" />
                                         <GridViewColumn Width="140" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
+                                        <GridViewColumn Width="200" DisplayMemberBinding="{Binding ReportTimestamp}" Header="Fecha hora reporte" />
+                                        <GridViewColumn Width="200" DisplayMemberBinding="{Binding ReportWeight}" Header="Peso reportado" />
                                     </GridView>
                                 </ListView.View>
                             </ListView>
@@ -196,8 +204,74 @@
                     </TabItem>
                 </TabControl>
                 <StackPanel Grid.Row="1" FlowDirection="RightToLeft" Orientation="Horizontal" >
-                    <!--<vsc:ButtonBar x:Name="Buttons" Margin="10 6 0 12"/>-->
-                    <Button x:Name="BtBack" Content="Volver" Height="36" Width="100" Margin="10 6 0 12" Click="BtBack_Click"/>
+                    <Button Content="Volver" Height="36" Width="100" Margin="10 6 0 12" Click="BtBack_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid x:Name="PickingPanel3" Visibility="Visible">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="55"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="55"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal">
+                    <Label Content="Id:"  Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                    <Label x:Name="LbPictureIdEntry" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                    <Label Content="Transportista:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                    <Label x:Name="LbPictureTransporter" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                    <Label Content="Nif:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                    <Label x:Name="LbPictureNif" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                    <Label Content="Matrícula:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                    <Label x:Name="LbPicturePlate" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                    <Label Content="Peso:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                    <Label x:Name="LbPictureWeight" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                </StackPanel>
+
+                
+                <StackPanel Grid.Row="2" FlowDirection="RightToLeft" Orientation="Horizontal" >
+                    <Button Content="Volver" Height="36" Width="100" Margin="10 6 0 12" Click="BtBack_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid x:Name="PickingPanel4" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="55"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="55"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal">
+                    <Label Content="Id:"  Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                    <Label x:Name="LbLogIdEntry" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                    <Label Content="Transportista:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                    <Label x:Name="LbLogTransporter" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                    <Label Content="Nif:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                    <Label x:Name="LbLogNif" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                    <Label Content="Matrícula:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                    <Label x:Name="LbLogPlate" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                    <Label Content="Peso:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                    <Label x:Name="LbLogWeight" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                </StackPanel>
+                <ListView x:Name="LvLogs" Grid.Row="1" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                                      ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <ListView.Resources>
+                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                            <Setter Property="Height" Value="36"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Left" />
+                            <Setter Property="Padding" Value="14 0 0 0"/>
+                        </Style>
+                    </ListView.Resources>
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Width="160" DisplayMemberBinding="{Binding Timestamp}" Header="Fecha hora" />
+                            <GridViewColumn Width="100" DisplayMemberBinding="{Binding Category}" Header="Caregoría" />
+                            <GridViewColumn Width="700" DisplayMemberBinding="{Binding Message}" Header="Mensaje" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <StackPanel Grid.Row="2" FlowDirection="RightToLeft" Orientation="Horizontal" >
+                    <Button Content="Volver" Height="36" Width="100" Margin="10 6 0 12" Click="BtBack_Click"/>
                 </StackPanel>
             </Grid>
         </Grid>

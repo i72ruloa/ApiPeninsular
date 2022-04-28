@@ -112,6 +112,8 @@ namespace Picking.ViewModels
 				{
 					item.Scanned = true;
 					item.Reported = weight;
+					item.Timestamp = DateTime.Now;
+					
 					ret = true;
 					_picking.Status = Status.Changed;
 					break;

@@ -3,8 +3,11 @@ using Peninsular.Api.Client.Models;
 using Peninsular.Api.Client.Models.Zebra;
 using Picking.Models;
 using Picking.Views;
+using Plugin.Media;
+using Plugin.Media.Abstractions;
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using Xamarin.Forms;
 
@@ -25,6 +28,8 @@ namespace Picking.ViewModels
 		private string nif;
 		private string quantity;
 		private string reported;
+
+		private Models.Picking _picking;
 
 		public string Transporter
 		{
@@ -76,15 +81,58 @@ namespace Picking.ViewModels
 
 		private async void OnReportClicked(object obj)
 		{
+			_picking.Logs.Add(new PickingLog
+			{
+				Timestamp = DateTime.Now,
+				Category = Peninsular.Api.Client.Models.Zebra.MessageCategory.Information,
+				Text = "Abriendo reporte de picking."
+			});
 			await Shell.Current.GoToAsync($"{nameof(PickingsDeliveriesPage)}?{nameof(PickingsDeliveriesViewModel.ItemId)}={ItemId}");
 		}
 		private async void OnChecktClicked(object obj)
 		{
+			_picking.Logs.Add(new PickingLog
+			{
+				Timestamp = DateTime.Now,
+				Category = Peninsular.Api.Client.Models.Zebra.MessageCategory.Information,
+				Text = "Abriendo comprobación de camión."
+			});
+
 			await Shell.Current.GoToAsync($"{nameof(TicketsPage)}?{nameof(TicketsViewModel.ItemId)}={ItemId}");
 		}
 		private async void OnPicturesClicked(object obj)
 		{
-			await Shell.Current.GoToAsync($"{nameof(ItemsPage)}");
+			try
+			{
+				_picking.Logs.Add(new PickingLog
+				{
+					Timestamp = DateTime.Now,
+					Category = Peninsular.Api.Client.Models.Zebra.MessageCategory.Information,
+					Text = "Abriendo cámara de fotos."
+				});
+
+				var opciones_almacenamiento = new StoreCameraMediaOptions
+				{
+					SaveToAlbum = false,
+					Name = "MyPicture.jpg"
+				};
+
+				var foto = await CrossMedia.Current.TakePhotoAsync(opciones_almacenamiento);
+				if (foto != null)
+				{ 
+					var stream = foto.GetStream();
+					var ms = new MemoryStream();
+					stream.CopyTo(ms);
+					var bytes = ms.ToArray();
+					if (_picking.Pictures == null)
+						_picking.Pictures = new System.Collections.Generic.List<byte[]>();
+					_picking.Pictures.Add(bytes);
+					_picking.Status = Status.Changed;
+				}
+			}
+			catch (Exception ex)
+			{
+			}
 		}
 		private async void OnCloseClicked(object obj)
 		{
@@ -122,10 +170,46 @@ namespace Picking.ViewModels
 			var response = await Shell.Current.DisplayAlert("Aviso", "¿Desea cerrar el picking?", "Si", "No");
 			if (response)
 			{
-				var pickingUpdStatusApi = new PickingUpdStatusApi();
-				var pickingUpdStatusRQ = new PickingUpdStatusRQ { Id_Picking = picking.Id, Status = ZebraPickingStatus.Completed };
-				var pickingUpdStatusRS = pickingUpdStatusApi.Post(pickingUpdStatusRQ);
-				if (pickingUpdStatusRS.Status == "Ok" && pickingUpdStatusRS.Response.Status == ResponseStatus.Success)
+				_picking.Logs.Add(new PickingLog
+				{
+					Timestamp = DateTime.Now,
+					Category = Peninsular.Api.Client.Models.Zebra.MessageCategory.Information,
+					Text = "Picking cerrado."
+				});
+
+				var pickingCloseApi = new PickingCloseApi();
+				var pickingCloseRQ = new PickingCloseRQ
+				{
+					Id_Picking = picking.Id,
+					Reports = new System.Collections.Generic.List<Report>(),
+					Pictures = new System.Collections.Generic.List<byte[]>(),
+					Logs = new System.Collections.Generic.List<PickingLog>()
+				};
+
+				foreach (var ticket in tickets)
+				{
+					pickingCloseRQ.Reports.Add(new Report
+					{
+						Ticket = ticket.Bano,
+						ReportTimestamp = ticket.Timestamp,
+						ReportWeight = ticket.Reported
+					});
+				}
+
+				if (_picking.Pictures != null)
+				{ 
+					foreach (var picture in _picking.Pictures)
+						pickingCloseRQ.Pictures.Add(picture);
+				}
+
+				if (_picking.Logs != null)
+				{
+					foreach (var log in _picking.Logs)
+						pickingCloseRQ.Logs.Add(log);
+				}
+
+				var pickingCloseRs = pickingCloseApi.Post(pickingCloseRQ);
+				if (pickingCloseRs.Status == "Ok" && pickingCloseRs.Response.Status == ResponseStatus.Success)
 				{
 					picking.Status = Status.Delete;
 					Pickings.SaveInstance();
@@ -150,13 +234,13 @@ namespace Picking.ViewModels
 		{
 			try
 			{
-				var picking = Pickings.GetPicking(Guid.Parse(itemId));
-				if (picking != null)
+				_picking = Pickings.GetPicking(Guid.Parse(itemId));
+				if (_picking != null)
 				{
-					Transporter = picking.Transporter;
-					Plate = picking.Plate;
-					Nif = picking.Nif;
-					var t1ckets = (from d in picking.Deliveries
+					Transporter = _picking.Transporter;
+					Plate = _picking.Plate;
+					Nif = _picking.Nif;
+					var t1ckets = (from d in _picking.Deliveries
 								   from l in d.Lines
 								   from t in l.Tickets
 								   select t).ToList();

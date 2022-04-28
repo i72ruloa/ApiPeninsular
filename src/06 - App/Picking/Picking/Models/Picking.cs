@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Peninsular.Api.Client.Models.Zebra;
 
 namespace Picking.Models
 {
@@ -20,6 +21,8 @@ namespace Picking.Models
 		public string Device { get; set; }
 
 		public List<Delivery> Deliveries { get; set; }
+		public List<byte[]> Pictures { get; set; }
+		public List<PickingLog> Logs { get; set; }
 
 		public Status Status { get; set; }
 	}

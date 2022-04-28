@@ -17,6 +17,7 @@ using Agsw.Peninsular.Models.Zebra;
 using Agsw.RawMaterials.Data.Interfaces;
 using Agsw.Peninsular.Models.Zebra.Pickings;
 using System.IO;
+using System.Linq;
 // ReSharper disable UnusedMember.Global
 
 namespace Agsw.Peninsular.Business.Zebra
@@ -31,6 +32,7 @@ namespace Agsw.Peninsular.Business.Zebra
 		private readonly ZebraSettings Settings = Core.GetSettings<ZebraSettings>();
 
 		private readonly IDalZebraPicking _dalZebraPicking = Core.Injector.New<IDalZebraPicking>();
+		private readonly IDalZebraPickingDelivery _dalZebraPickingDelivery = Core.Injector.New<IDalZebraPickingDelivery>();
 		#endregion
 
 		#region Pickings
@@ -155,6 +157,133 @@ namespace Agsw.Peninsular.Business.Zebra
 			}
 
 			return pickingGetAvailableRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Get Pictures
+		/// </summary>
+		public async Task<PickingGetPicturesRS> PickingsGetPicturesAsync(PickingGetPicturesRQ pickingGetPicturesRQ)
+		{
+			var pickingGetPicturesRS = new PickingGetPicturesRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Pictures = new List<byte[]>()
+			};
+
+			using (var watch = Watch.Create("Pickings Get Pictures request process", LogLevel.Stats))
+			{
+				try
+				{
+					var picking = await _dalZebraPicking.GetByIdAsync(pickingGetPicturesRQ.Id_Picking).ConfigureAwait(false);
+					if (picking == null)
+					{
+						pickingGetPicturesRS.Status = ResponseStatus.Error;
+						pickingGetPicturesRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"The picking {pickingGetPicturesRQ.Id_Picking} does not exist." });
+						Core.Log.Warning($"The picking {pickingGetPicturesRQ.Id_Picking} does not exist.");
+						return pickingGetPicturesRS;
+					}
+					var pictures = Directory.GetFiles(Path.Combine(Settings.PicturesPath, picking.Code));
+
+					foreach (var picture in pictures)
+						pickingGetPicturesRS.Pictures.Add(File.ReadAllBytes(picture));
+
+					pickingGetPicturesRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingGetPicturesRS.Status = ResponseStatus.Error;
+					pickingGetPicturesRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingGetPicturesRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingGetPicturesRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Get Logs
+		/// </summary>
+		public async Task<PickingGetLogsRS> PickingsGetLogsAsync(PickingGetLogsRQ pickingGetLogsRQ)
+		{
+			var pickingGetLogsRS = new PickingGetLogsRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Logs = new List<PickingLog>()
+			};
+
+			using (var watch = Watch.Create("Pickings Get Logs request process", LogLevel.Stats))
+			{
+				try
+				{
+					var picking = await _dalZebraPicking.GetByIdAsync(pickingGetLogsRQ.Id_Picking).ConfigureAwait(false);
+					if (picking == null)
+					{
+						pickingGetLogsRS.Status = ResponseStatus.Error;
+						pickingGetLogsRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"The picking {pickingGetLogsRQ.Id_Picking} does not exist." });
+						Core.Log.Warning($"The picking {pickingGetLogsRQ.Id_Picking} does not exist.");
+						return pickingGetLogsRS;
+					}
+
+					var logFile = Path.Combine(Settings.LogsPath, $"{picking.Code}.txt");
+					if (File.Exists(logFile))
+					{
+						var sr = new StreamReader(logFile);
+						while (!sr.EndOfStream)
+						{
+							var line = sr.ReadLine();
+							var timestamp = DateTime.Parse(line.Substring(0, 19));
+							var ctg = line.Substring(21, 12).Trim();
+							var category = MessageCategory.Information;
+							switch (ctg)
+							{
+								case "Information:":
+									category = MessageCategory.Information;
+									break;
+								case "Warning:":
+									category = MessageCategory.Warning;
+									break;
+								case "Error:":
+									category = MessageCategory.Error;
+									break;
+							}
+							var text = line.Substring(34);
+
+							pickingGetLogsRS.Logs.Add(new PickingLog
+							{
+								Timestamp = timestamp,
+								Category = category,
+								Text = text
+							});
+						}
+					}
+
+					pickingGetLogsRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingGetLogsRS.Status = ResponseStatus.Error;
+					pickingGetLogsRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingGetLogsRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingGetLogsRS;
 		}
 
 		/// <inheritdoc />
@@ -400,20 +529,55 @@ namespace Agsw.Peninsular.Business.Zebra
 						pickingCloseRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
 					#endregion
 
+					#region Save Report
+					var tickets = await _dalZebraPickingDelivery.GetByIdPickingAsync(picking.Id).ConfigureAwait(false);
+					foreach (var report in pickingCloseRQ.Reports)
+					{
+						var ticket = tickets.FirstOrDefault(i => i.Bano == report.Ticket);
+						if (ticket != null)
+						{
+							ticket.ReportTimestamp = report.ReportTimestamp;
+							ticket.ReportWeight = report.ReportWeight;
+							await _dalZebraPickingDelivery.UpdateAsync(ticket).ConfigureAwait(false);
+						}
+					}
+					#endregion
+
 					#region Save Pictures
 					var path = Path.Combine(Settings.PicturesPath, picking.Code.ToString());
 					if (!Directory.Exists(path))
 						Directory.CreateDirectory(path);
 
-					var idx = 0;
+					var idx = 1;
 					foreach (var picture in pickingCloseRQ.Pictures)
 					{
-						File.WriteAllBytes(Path.Combine(path, $"Picture_{idx.ToString().PadLeft(3, '0')}"), picture);
+						File.WriteAllBytes(Path.Combine(path, $"Picture_{idx.ToString().PadLeft(3, '0')}.jpg"), picture);
+						idx++;
 					}
 					#endregion
 
 					#region Save Log
-
+					var sw = new StreamWriter(Path.Combine(Settings.LogsPath, $"{picking.Code}.txt"));
+					foreach (var log in pickingCloseRQ.Logs)
+					{
+						var type = string.Empty;
+						switch (log.Category)
+						{
+							case MessageCategory.Information:
+								type = "Information: ";
+								break;
+							case MessageCategory.Warning:
+								type = "Warning:     ";
+								break;
+							case MessageCategory.Error:
+								type = "Error:       ";
+								break;
+						}
+						sw.WriteLine($"{log.Timestamp}  {type}{log.Text}");
+					}
+					sw.Close();
+					sw.Dispose();
+					sw = null;
 					#endregion
 				}
 				catch (Exception ex)

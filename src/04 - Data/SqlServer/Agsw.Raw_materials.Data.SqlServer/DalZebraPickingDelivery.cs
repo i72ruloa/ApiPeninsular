@@ -95,7 +95,8 @@ namespace Agsw.RawMaterials.Data.SqlServer
 				["@Bano"] = entity.Bano,
 				["@Bref"] = entity.Bref,
 				["@Trqt"] = entity.Trqt,
-				["@Ticket"] = entity.Ticket
+				["@ReportTimestamp"] = entity.ReportTimestamp,
+				["@ReportWeight"] = entity.ReportWeight
 			};
 
 			return param;

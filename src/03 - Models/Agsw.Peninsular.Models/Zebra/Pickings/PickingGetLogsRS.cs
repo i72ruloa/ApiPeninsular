@@ -1,0 +1,22 @@
+﻿/*
+Copyright (C) Avant-Garde Software, S.L. - All Rights Reserved
+
+Unauthorized copying of this file, via any medium is strictly prohibited
+Proprietary and confidential
+*/
+
+using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+using System.Xml.Serialization;
+
+namespace Agsw.Peninsular.Models.Zebra.Pickings
+{
+    [XmlRoot("PickingGetLogsRS", Namespace = "http://agsw.es/peninsular/models/zebra/pickings")]
+    [DataContract, Serializable]
+	public class PickingGetLogsRS : Response
+	{
+		[XmlArray("Logs"), XmlArrayItem("Log"), DataMember(Name = "logs", EmitDefaultValue = false)]
+		public List<PickingLog> Logs { get; set; }
+	}
+}

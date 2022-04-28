@@ -56,5 +56,11 @@ namespace Agsw.Peninsular.Models.Zebra.Deliveries
 
 		[XmlAttribute, DataMember(Name = "trqt", EmitDefaultValue = false)]
 		public decimal Trqt { get; set; }
+
+		[XmlAttribute, DataMember(Name = "reportTimestamp", EmitDefaultValue = false)]
+		public DateTime ReportTimestamp { get; set; }
+
+		[XmlAttribute, DataMember(Name = "reportWeight", EmitDefaultValue = false)]
+		public decimal ReportWeight { get; set; }
 	}
 }

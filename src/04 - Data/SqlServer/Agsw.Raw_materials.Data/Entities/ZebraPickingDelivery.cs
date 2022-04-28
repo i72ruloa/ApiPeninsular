@@ -26,6 +26,7 @@ namespace Agsw.RawMaterials.Data.Entities
         public string Bano { get; set; }
         public string Bref { get; set; }
 		public decimal Trqt { get; set; }
-        public string Ticket { get; set; }
-    }
+        public DateTime ReportTimestamp { get; set; }
+        public decimal ReportWeight { get; set; }
+	}
 }

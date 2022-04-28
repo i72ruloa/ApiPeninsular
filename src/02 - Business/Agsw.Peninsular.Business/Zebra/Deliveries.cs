@@ -156,7 +156,9 @@ namespace Agsw.Peninsular.Business.Zebra
 							Whsl = dl.Whsl,
 							Bano = dl.Bano,
 							Bref = dl.Bref,
-							Trqt = dl.Trqt
+							Trqt = dl.Trqt,
+							ReportTimestamp = dl.ReportTimestamp,
+							ReportWeight = dl.ReportWeight
 						});
 					}
 					#endregion
@@ -233,8 +235,7 @@ namespace Agsw.Peninsular.Business.Zebra
 							Whsl = delivery.Whsl,
 							Bano = delivery.Bano,
 							Bref = delivery.Bref,
-							Trqt = delivery.Trqt,
-							Ticket = null
+							Trqt = delivery.Trqt
 						}).ConfigureAwait(false);
 					}
 

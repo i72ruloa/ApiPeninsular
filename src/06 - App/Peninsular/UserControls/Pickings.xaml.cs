@@ -18,6 +18,7 @@ using Agsw.Peninsular.Models.Zebra.Deliveries;
 using Agsw.Peninsular.Models.Zebra.Pickings;
 using Agsw.Peninsular.Models.Enums;
 using Agsw.Peninsular.Models.Zebra.Login;
+using System.IO;
 
 namespace Peninsular.UserControls
 {
@@ -70,12 +71,14 @@ namespace Peninsular.UserControls
 				{
 					pickingList.Add(new PickingList
 					{
+						Date = picking.Timestamp.ToString("dd/MM/yyyy"),
 						Id = picking.Id,
 						Id_Entry = picking.Id_Entry,
 						Transporter = $"{picking.Id_Transporter} - {picking.Name_Transporter}",
 						Nif = picking.Nif,
 						Plate1 = picking.Plate_1,
 						Plate2 = picking.Plate_2,
+						Code = picking.Code,
 						Weight = picking.Weight.ToString("###,###,##0"),
 						StatusText = picking.Status == ZebraPickingStatus.Preparation ? "En preparación" : picking.Status == ZebraPickingStatus.Ready ? "Listo" : picking.Status == ZebraPickingStatus.Assigned ? "Asignado a un dispositivo" : "Completado",
 						Device = picking.Device,
@@ -113,6 +116,10 @@ namespace Peninsular.UserControls
 
 				BtPickingDelivery.IsEnabled = true;
 				MnPickingDelivery.IsEnabled = true;
+				BtPickingPicture.IsEnabled = true;
+				MnPickingPicture.IsEnabled = true;
+				BtPickingLog.IsEnabled = true;
+				MnPickingLog.IsEnabled = true;
 				MnPickingStatus.IsEnabled = true;
 				if (picking.Status == ZebraPickingStatus.Preparation)
 				{
@@ -128,8 +135,12 @@ namespace Peninsular.UserControls
 			else
 			{
 				BtPickingDelivery.IsEnabled = false;
-				BtPickingDelete.IsEnabled = false;
 				MnPickingDelivery.IsEnabled = false;
+				BtPickingPicture.IsEnabled = false;
+				MnPickingPicture.IsEnabled = false;
+				BtPickingLog.IsEnabled = false;
+				MnPickingLog.IsEnabled = false;
+				BtPickingDelete.IsEnabled = false;
 				MnPickingDelete.IsEnabled = false;
 				MnPickingStatus.IsEnabled = false;
 			}
@@ -174,6 +185,69 @@ namespace Peninsular.UserControls
 				MainOpacity(1d);
 			}
 		}
+		private void BtPickingPicture_Click(object sender, RoutedEventArgs e)
+		{
+			PickingDisplayPanel(3);
+
+			var picking = (PickingList)LvPickings.SelectedItem;
+			LbPictureIdEntry.Content = picking.Id_Entry.ToString();
+			LbPictureTransporter.Content = picking.Transporter;
+			LbPictureNif.Content = picking.Nif;
+			LbPicturePlate.Content = picking.Plate1;
+			if (!string.IsNullOrEmpty(picking.Plate2))
+				LbPicturePlate.Content += $" - {picking.Plate2}";
+			LbPictureWeight.Content = picking.Weight;
+
+			var pickingGetPicturesApi = new PickingGetPicturesApi();
+			var pickingGetPicturesRQ = new PickingGetPicturesRQ { Id_Picking = picking.Id };
+			var pickingGetPicturesRS = pickingGetPicturesApi.Post(pickingGetPicturesRQ);
+			if (pickingGetPicturesRS.Status == "Ok" && pickingGetPicturesRS.Response.Status == ResponseStatus.Success)
+			{
+			}
+			else
+			{
+				MainOpacity(0.5d);
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				MainOpacity(1d);
+			}
+		}
+		private void BtPickingLog_Click(object sender, RoutedEventArgs e)
+		{
+			PickingDisplayPanel(4);
+
+			var picking = (PickingList)LvPickings.SelectedItem;
+			LbLogIdEntry.Content = picking.Id_Entry.ToString();
+			LbLogTransporter.Content = picking.Transporter;
+			LbLogNif.Content = picking.Nif;
+			LbLogPlate.Content = picking.Plate1;
+			if (!string.IsNullOrEmpty(picking.Plate2))
+				LbLogPlate.Content += $" - {picking.Plate2}";
+			LbLogWeight.Content = picking.Weight;
+
+			var pickingGetLogsApi = new PickingGetLogsApi();
+			var pickingGetLogsRQ = new PickingGetLogsRQ { Id_Picking = picking.Id };
+			var pickingGetLogsRS = pickingGetLogsApi.Post(pickingGetLogsRQ);
+			if (pickingGetLogsRS.Status == "Ok" && pickingGetLogsRS.Response.Status == ResponseStatus.Success)
+			{
+				var logList = new List<LogList>();
+				foreach (var log in pickingGetLogsRS.Response.Logs)
+				{
+					logList.Add(new LogList
+					{
+						Timestamp = log.Timestamp.ToString("dd/MM/yyyy HH:mm:ss"),
+						Category = log.Category.ToString(),
+						Message = log.Text
+					});
+				}
+				LvLogs.ItemsSource = logList;
+			}
+			else
+			{
+				MainOpacity(0.5d);
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				MainOpacity(1d);
+			}
+		}
 		private void BtPickingRefresh_Click(object sender, RoutedEventArgs e)
 		{
 			if (LvPickings.SelectedItems.Count > 0)
@@ -194,6 +268,14 @@ namespace Peninsular.UserControls
 		{
 			BtPickingDelete_Click(BtPickingDelete, new RoutedEventArgs());
 		}
+		private void MnPickingPicture_Click(object sender, RoutedEventArgs e)
+		{
+			BtPickingPicture_Click(BtPickingPicture, new RoutedEventArgs());
+		}
+		private void MnPickingLog_Click(object sender, RoutedEventArgs e)
+		{
+			BtPickingLog_Click(BtPickingLog, new RoutedEventArgs());
+		}
 		private void MnPickingRefresh_Click(object sender, RoutedEventArgs e)
 		{
 			BtPickingRefresh_Click(BtPickingRefresh, new RoutedEventArgs());
@@ -213,6 +295,33 @@ namespace Peninsular.UserControls
 		private void MnPickingStatusCompleted_Click(object sender, RoutedEventArgs e)
 		{
 			PickingStatusChange(ZebraPickingStatus.Completed);
+
+			//if (LvPickings.SelectedItems.Count > 0)
+			//{
+			//	var picking = (PickingList)LvPickings.SelectedItem;
+			//	var pickingCloseApi = new PickingCloseApi();
+			//	var pickingCloseRQ = new PickingCloseRQ { Id_Picking = picking.Id, Pictures = new List<byte[]>(), Logs = new List<string>() };
+
+			//	pickingCloseRQ.Logs.Add("Test 1");
+			//	pickingCloseRQ.Logs.Add("Test 2");
+			//	pickingCloseRQ.Logs.Add("Test 3");
+
+			//	var picture1 = File.ReadAllBytes(@"C:\Temp\Logo1.png");
+			//	pickingCloseRQ.Pictures.Add(picture1); 
+			//	pickingCloseRQ.Pictures.Add(picture1); 
+			//	pickingCloseRQ.Pictures.Add(picture1);
+
+			//	var pickingCloseRS = pickingCloseApi.Post(pickingCloseRQ);
+			//	if (pickingCloseRS.Status == "Ok" && pickingCloseRS.Response.Status == ResponseStatus.Success)
+			//		LvPickingsRefersh();
+			//	else
+			//	{
+			//		MainOpacity(0.5d);
+			//		Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+			//		MainOpacity(1d);
+			//	}
+			//}
+
 		}
 		private void PickingStatusChange(ZebraPickingStatus status)
 		{
@@ -240,10 +349,26 @@ namespace Peninsular.UserControls
 				case 1:
 					PickingPanel1.Visibility = Visibility.Visible;
 					PickingPanel2.Visibility = Visibility.Collapsed;
+					PickingPanel3.Visibility = Visibility.Collapsed;
+					PickingPanel4.Visibility = Visibility.Collapsed;
 					break;
 				case 2:
 					PickingPanel1.Visibility = Visibility.Collapsed;
 					PickingPanel2.Visibility = Visibility.Visible;
+					PickingPanel3.Visibility = Visibility.Collapsed;
+					PickingPanel4.Visibility = Visibility.Collapsed;
+					break;
+				case 3:
+					PickingPanel1.Visibility = Visibility.Collapsed;
+					PickingPanel2.Visibility = Visibility.Collapsed;
+					PickingPanel3.Visibility = Visibility.Visible;
+					PickingPanel4.Visibility = Visibility.Collapsed;
+					break;
+				case 4:
+					PickingPanel1.Visibility = Visibility.Collapsed;
+					PickingPanel2.Visibility = Visibility.Collapsed;
+					PickingPanel3.Visibility = Visibility.Collapsed;
+					PickingPanel4.Visibility = Visibility.Visible;
 					break;
 			}
 		}
@@ -254,16 +379,25 @@ namespace Peninsular.UserControls
 
 		public class PickingList
 		{
+			public string Date { get; set; }
 			public Guid Id { get; set; }
 			public int Id_Entry { get; set; }
 			public string Transporter { get; set; }
 			public string Nif { get; set; }
 			public string Plate1 { get; set; }
 			public string Plate2 { get; set; }
+			public string Code { get; set; }
 			public string Weight { get; set; }
 			public string StatusText { get; set; }
 			public string Device { get; set; }
 			public ZebraPickingStatus Status { get; set; }
+		}
+
+		public class LogList
+		{
+			public string Timestamp { get; set; }
+			public string Category { get; set; }
+			public string Message { get; set; }
 		}
 		#endregion
 
@@ -380,38 +514,38 @@ namespace Peninsular.UserControls
 		}
 		private void LvDeliveries_SelectionChanged(object sender, SelectionChangedEventArgs e)
 		{
+			if (LvDeliveries.SelectedItems.Count == 0)
+			{
+				BtDeliveryDelete.IsEnabled = false;
+				LvOrderLines.ItemsSource = null;
+			}
+			else
+			{
+				BtDeliveryDelete.IsEnabled = true;
+				var delivery = (DeliveryList)LvDeliveries.SelectedItem;
+				var lines = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix).OrderBy(i => i.Ponr).ToList();
+				var lineList = new List<LineList>();
+				var key = string.Empty;
+				foreach (var line in lines)
+				{
+					if (key != $"{line.Ponr}|{line.Itno}")
+					{
+						lineList.Add(new LineList
+						{
+							Line = line.Ponr,
+							Code = line.Itno,
+							Item = line.Fuds,
+							Weight = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix && i.Ponr == line.Ponr && i.Itno == line.Itno).Sum(i => i.Trqt).ToString("###,###,##0")
+						});
+						key = $"{line.Ponr}|{line.Itno}";
+					}
+				}
+				LvOrderLines.ItemsSource = lineList;
+			}
+
 			var picking = (PickingList)LvPickings.SelectedItem;
 			if (picking.Status == ZebraPickingStatus.Preparation)
-			{
-				if (LvDeliveries.SelectedItems.Count == 0)
-				{
-					BtDeliveryDelete.IsEnabled = false;
-					LvOrderLines.ItemsSource = null;
-				}
-				else
-				{
-					BtDeliveryDelete.IsEnabled = true;
-					var delivery = (DeliveryList)LvDeliveries.SelectedItem;
-					var lines = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix).OrderBy(i => i.Ponr).ToList();
-					var lineList = new List<LineList>();
-					var key = string.Empty;
-					foreach (var line in lines)
-					{
-						if (key != $"{line.Ponr}|{line.Itno}")
-						{
-							lineList.Add(new LineList
-							{
-								Line = line.Ponr,
-								Code = line.Itno,
-								Item = line.Fuds,
-								Weight = delivery.Tag.Where(i => i.Cono == delivery.Company && i.Divi == delivery.Division && i.Cuno == delivery.Cuno && i.Orno == delivery.Orno && i.Dlix == delivery.Dlix && i.Ponr == line.Ponr && i.Itno == line.Itno).Sum(i => i.Trqt).ToString("###,###,##0")
-							});
-							key = $"{line.Ponr}|{line.Itno}";
-						}
-					}
-					LvOrderLines.ItemsSource = lineList;
-				}
-			}
+				BtDeliveryAdd.IsEnabled = true;
 			else
 			{
 				BtDeliveryAdd.IsEnabled = false;
@@ -438,7 +572,9 @@ namespace Peninsular.UserControls
 					{
 						Ticket = ticket.Bano,
 						Reference = ticket.Bref,
-						Weight = ticket.Trqt.ToString("###,###,##0")
+						Weight = ticket.Trqt.ToString("###,###,##0"),
+						ReportTimestamp = ticket.ReportTimestamp.ToString("dd/MM/yyyy HH:mm:ss"),
+						ReportWeight = ticket.ReportWeight.ToString("###,###,##0")
 					});
 				}
 				LvTickets.ItemsSource = ticketList;
@@ -523,6 +659,8 @@ namespace Peninsular.UserControls
 			public string Ticket { get; set; }
 			public string Reference { get; set; }
 			public string Weight { get; set; }
+			public string ReportTimestamp { get; set; }
+			public string ReportWeight { get; set; }
 		}
 		#endregion
 	}

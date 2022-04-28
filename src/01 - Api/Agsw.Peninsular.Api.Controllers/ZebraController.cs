@@ -117,6 +117,38 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
+		/// Post Pickings Get Pictures request
+		/// </summary>
+		/// <param name="pickingGetPicturesRQ">Pickings Get Pictures Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Get Pictures api response</returns>
+		[HttpPost("zebra/pickingsgetpictures")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingGetPicturesRS>), 200)]
+		public PickingGetPicturesRS PickingsGetPictures([FromBody] PickingGetPicturesRQ pickingGetPicturesRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsGetPicturesAsync(pickingGetPicturesRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Pickings Get Logs request
+		/// </summary>
+		/// <param name="pickingGetLogsRQ">Pickings Get Logs Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Get Logs api response</returns>
+		[HttpPost("zebra/pickingsgetlogs")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingGetLogsRS>), 200)]
+		public PickingGetLogsRS PickingsGetLogs([FromBody] PickingGetLogsRQ pickingGetLogsRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsGetLogsAsync(pickingGetLogsRQ).WaitAndResults();
+		}
+
+		/// <summary>
 		/// Post Pickings Add request
 		/// </summary>
 		/// <param name="pickingAddRQ">Pickings Add Api request model</param>
