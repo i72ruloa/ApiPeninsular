@@ -49,16 +49,16 @@ namespace Peninsular.UserControls
 		{
 			PickingDisplayPanel(1);
 			DpDate.SelectedDate = DateTime.Today;
-			LvPickingsRefersh();
-			LvEntriesRefersh();
+			LvPickingsRefresh();
+			LvEntriesRefresh();
 		}
 
 		#region Pickings
-		private void LvPickingsRefersh()
+		private void LvPickingsRefresh()
 		{
-			LvPickingsRefersh(Guid.Empty);
+			LvPickingsRefresh(Guid.Empty);
 		}
-		private void LvPickingsRefersh(Guid id_picking)
+		private void LvPickingsRefresh(Guid id_picking)
 		{
 			this.Cursor = Cursors.Wait;
 			var pickingGetByDateApi = new PickingGetByDateApi();
@@ -155,7 +155,7 @@ namespace Peninsular.UserControls
 			if (LvPickings.SelectedItems.Count > 0)
 			{
 				PickingDisplayPanel(2);
-				LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
+				LvDeliveryRefresh((PickingList)LvPickings.SelectedItem);
 			}
 		}
 		private void BtPickingDelete_Click(object sender, RoutedEventArgs e)
@@ -172,8 +172,8 @@ namespace Peninsular.UserControls
 					var pickingDelRS = pickingDelApi.Post(pickingDelRQ);
 					if (pickingDelRS.Status == "Ok" && pickingDelRS.Response.Status == ResponseStatus.Success)
 					{
-						LvPickingsRefersh();
-						LvEntriesRefersh();
+						LvPickingsRefresh();
+						LvEntriesRefresh();
 					}
 					else
 					{
@@ -251,14 +251,14 @@ namespace Peninsular.UserControls
 		private void BtPickingRefresh_Click(object sender, RoutedEventArgs e)
 		{
 			if (LvPickings.SelectedItems.Count > 0)
-				LvPickingsRefersh(((PickingList)LvPickings.SelectedItem).Id);
+				LvPickingsRefresh(((PickingList)LvPickings.SelectedItem).Id);
 			else
-				LvPickingsRefersh();
+				LvPickingsRefresh();
 
 			if (LvEntries.SelectedItems.Count > 0)
-				LvEntriesRefersh(((Entry)LvEntries.SelectedItem).Id_Entry);
+				LvEntriesRefresh(((Entry)LvEntries.SelectedItem).Id_Entry);
 			else
-				LvEntriesRefersh();
+				LvEntriesRefresh();
 		}
 		private void MnPickingDelivery_Click(object sender, RoutedEventArgs e)
 		{
@@ -332,7 +332,7 @@ namespace Peninsular.UserControls
 				var pickingUpdStatusRQ = new PickingUpdStatusRQ { Id_Picking = picking.Id, Status = status };
 				var pickingUpdStatusRS = pickingUpdStatusApi.Post(pickingUpdStatusRQ);
 				if (pickingUpdStatusRS.Status == "Ok" && pickingUpdStatusRS.Response.Status == ResponseStatus.Success)
-					LvPickingsRefersh();
+					LvPickingsRefresh();
 				else
 				{
 					MainOpacity(0.5d);
@@ -374,7 +374,7 @@ namespace Peninsular.UserControls
 		}
 		private void DpDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
 		{
-			LvPickingsRefersh();
+			LvPickingsRefresh();
 		}
 
 		public class PickingList
@@ -402,11 +402,11 @@ namespace Peninsular.UserControls
 		#endregion
 
 		#region Entries
-		private void LvEntriesRefersh()
+		private void LvEntriesRefresh()
 		{
-			LvEntriesRefersh(0);
+			LvEntriesRefresh(0);
 		}
-		private void LvEntriesRefersh(int id_entry)
+		private void LvEntriesRefresh(int id_entry)
 		{
 			this.Cursor = Cursors.Wait;
 			var entryGetAllApi = new EntryGetAllApi();
@@ -445,8 +445,8 @@ namespace Peninsular.UserControls
 				var pickingAddRS = pickingAddApi.Post(pickingAddRQ);
 				if (pickingAddRS.Status == "Ok" && pickingAddRS.Response.Status == ResponseStatus.Success)
 				{
-					LvPickingsRefersh(pickingAddRS.Response.Id_Picking);
-					LvEntriesRefersh();
+					LvPickingsRefresh(pickingAddRS.Response.Id_Picking);
+					LvEntriesRefresh();
 				}
 				else
 				{
@@ -459,11 +459,11 @@ namespace Peninsular.UserControls
 		#endregion
 
 		#region Deliveries
-		private void LvDeliveryRefersh(PickingList picking)
+		private void LvDeliveryRefresh(PickingList picking)
 		{
-			LvDeliveryRefersh(picking, string.Empty);
+			LvDeliveryRefresh(picking, string.Empty);
 		}
-		private void LvDeliveryRefersh(PickingList picking, string delivery)
+		private void LvDeliveryRefresh(PickingList picking, string delivery)
 		{
 			this.Cursor = Cursors.Wait;
 			LbDeliveryIdEntry.Content = picking.Id_Entry.ToString();
@@ -472,7 +472,6 @@ namespace Peninsular.UserControls
 			LbDeliveryPlate.Content = picking.Plate1;
 			if (!string.IsNullOrEmpty(picking.Plate2))
 				LbDeliveryPlate.Content += $" - {picking.Plate2}";
-			LbDeliveryWeight.Content = picking.Weight;
 
 			var eeliveryGetByPickingApi = new DeliveryGetByPickingApi();
 			var deliveryGetByPickingRQ = new DeliveryGetByPickingRQ { Id_Picking = picking.Id };
@@ -482,17 +481,22 @@ namespace Peninsular.UserControls
 				var key = string.Empty;
 				var deliveryList = new List<DeliveryList>();
 				var deliveries = deliveryGetByPickingRS.Response.Deliveries;
+				var totalWeight = decimal.Zero;
+
 				foreach (var dl in deliveries)
 				{
 					if (key != $"{dl.Cono}|{dl.Divi}|{dl.Cuno}|{dl.Orno}|{dl.Dlix}")
 					{
+						var weight = deliveries.Where(i => i.Cono == dl.Cono && i.Divi == dl.Divi && i.Cuno == dl.Cuno && i.Orno == dl.Orno && i.Dlix == dl.Dlix).Sum(i => i.Trqt);
+						totalWeight += weight;
+
 						deliveryList.Add(new DeliveryList
 						{
 							Company = dl.Cono,
 							Division = dl.Divi,
 							Customer = $"{dl.Cuno} - {dl.Cunm}",
 							Delivery = $"{dl.Orno} - {dl.Dlix.ToString("####0")}",
-							Weight = deliveries.Where(i => i.Cono == dl.Cono && i.Divi == dl.Divi && i.Cuno == dl.Cuno && i.Orno == dl.Orno && i.Dlix == dl.Dlix).Sum(i => i.Trqt).ToString("###,###,##0"),
+							Weight = weight.ToString("###,###,##0"),
 							Cuno = dl.Cuno,
 							Orno = dl.Orno,
 							Dlix = dl.Dlix,
@@ -502,6 +506,7 @@ namespace Peninsular.UserControls
 					}
 				}
 				LvDeliveries.ItemsSource = deliveryList;
+				LbDeliveryWeight.Content = totalWeight.ToString("###,###,##0");
 			}
 			else
 			{
@@ -585,7 +590,7 @@ namespace Peninsular.UserControls
 		{
 			MainOpacity(0.5d);
 			if (Deliveries.ShowWindow(((PickingList)LvPickings.SelectedItem).Id))
-				LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
+				LvDeliveryRefresh((PickingList)LvPickings.SelectedItem);
 			MainOpacity(1d);
 		}
 		private void BtDeliveryDelete_Click(object sender, RoutedEventArgs e)
@@ -610,7 +615,7 @@ namespace Peninsular.UserControls
 					var deliveryDelByPickingRS = deliveryDelByPickingApi.Post(deliveryDelByPickingRQ);
 					if (deliveryDelByPickingRS.Status == "Ok" && deliveryDelByPickingRS.Response.Status == ResponseStatus.Success)
 					{
-						LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
+						LvDeliveryRefresh((PickingList)LvPickings.SelectedItem);
 					}
 					else
 					{
@@ -625,14 +630,14 @@ namespace Peninsular.UserControls
 		}
 		private void BtDeliveryRefresh_Click(object sender, RoutedEventArgs e)
 		{
-			LvDeliveryRefersh((PickingList)LvPickings.SelectedItem);
+			LvDeliveryRefresh((PickingList)LvPickings.SelectedItem);
 		}
 
 		private void BtBack_Click(object sender, RoutedEventArgs e)
 		{
 			PickingDisplayPanel(1);
 			var picking = (PickingList)LvPickings.SelectedItem;
-			LvPickingsRefersh(picking.Id);
+			LvPickingsRefresh(picking.Id);
 		}
 
 		public class DeliveryList

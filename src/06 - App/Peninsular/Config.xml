@@ -5,6 +5,4 @@
 	<ApiEndPoint>http://192.168.200.85:89</ApiEndPoint>
 	<ApiKey>c4b72bcf-d75a-4cac-a3af-e6d3876082fb</ApiKey>
 	<ApiSecret>mySecret</ApiSecret>
-	<PicturesPath>C:\Avant-Garde Software\Publicaciones\Peninsular\PeninsularApi2\data\Pictures</PicturesPath>
-	<LogsPath>C:\Avant-Garde Software\Publicaciones\Peninsular\PeninsularApi2\data\Logs</LogsPath>
 </Config>

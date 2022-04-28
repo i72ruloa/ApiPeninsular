@@ -18,8 +18,6 @@ namespace Peninsular
 		public string ApiEndPoint { get; set; }
 		public string ApiKey { get; set; }
 		public string ApiSecret { get; set; }
-		public string PicturesPath { get; set; }
-		public string LogsPath { get; set; }
 
 		private Config() { }
 

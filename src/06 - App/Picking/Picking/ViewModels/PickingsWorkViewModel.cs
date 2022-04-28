@@ -158,12 +158,12 @@ namespace Picking.ViewModels
 			}
 			if (!checkReported)
 			{
-				await Shell.Current.DisplayAlert("Aviso", "El picking no puede cerrarse. No están reportados todos los tickets.", "Ok");
+				await Shell.Current.DisplayAlert("Aviso", "El picking no puede cerrarse. No están reportados todos los tickets.", "Aceptar");
 				return;
 			}
 			if (!checkWeight)
 			{
-				await Shell.Current.DisplayAlert("Aviso", "El picking no puede cerrarse. Los pesos reportados no coinciden con los de los tickets.", "Ok");
+				await Shell.Current.DisplayAlert("Aviso", "El picking no puede cerrarse. Los pesos reportados no coinciden con los de los tickets.", "Aceptar");
 				return;
 			}
 
@@ -219,8 +219,9 @@ namespace Picking.ViewModels
 							var pickingSetPictureApi = new PickingSetPictureApi();
 							var pickingSetPictureRQ = new PickingSetPictureRQ { Id_Picking = picking.Id, Picture = picture };
 							var pickingSetPictureRs = pickingSetPictureApi.Post(pickingSetPictureRQ);
-							if (pickingSetPictureRs.Status == "Ok" && pickingSetPictureRs.Response.Status == ResponseStatus.Success)
+							if (pickingSetPictureRs.Status != "Ok" || pickingSetPictureRs.Response.Status != ResponseStatus.Success)
 							{
+								await Shell.Current.DisplayAlert("Error", "Error en la transacción al subir la foto.", "Aceptar");
 							}
 						}
 					}
@@ -228,6 +229,10 @@ namespace Picking.ViewModels
 					picking.Status = Status.Delete;
 					Pickings.SaveInstance();
 					await Shell.Current.Navigation.PopAsync();
+				}
+				else
+				{
+					await Shell.Current.DisplayAlert("Error", "Error en la transacción al cerrar el picking.", "Aceptar");
 				}
 			}
 

@@ -185,7 +185,9 @@ namespace Agsw.Peninsular.Business.Zebra
 						Core.Log.Warning($"The picking {pickingGetPicturesRQ.Id_Picking} does not exist.");
 						return pickingGetPicturesRS;
 					}
-					var pictures = Directory.GetFiles(Path.Combine(Settings.PicturesPath, picking.Code));
+
+					var path = Path.Combine(Settings.PicturesPath, PathConstructor(picking.Code));
+					var pictures = Directory.GetFiles(path, "*.jpg");
 
 					foreach (var picture in pictures)
 						pickingGetPicturesRS.Pictures.Add(File.ReadAllBytes(picture));
@@ -544,14 +546,14 @@ namespace Agsw.Peninsular.Business.Zebra
 					#endregion
 
 					#region Save Pictures
-					var path = Path.Combine(Settings.PicturesPath, picking.Code.ToString());
+					var path = Path.Combine(Settings.PicturesPath, PathConstructor(picking.Code));
 					if (!Directory.Exists(path))
 						Directory.CreateDirectory(path);
 
 					var idx = 1;
 					foreach (var picture in pickingCloseRQ.Pictures)
 					{
-						File.WriteAllBytes(Path.Combine(path, $"Picture_{idx.ToString().PadLeft(3, '0')}.jpg"), picture);
+						File.WriteAllBytes(Path.Combine(path, $"Picture_{DateTime.Now.ToString("yyyy-MM-dd HHmmss")}-{idx}.jpg"), picture);
 						idx++;
 					}
 					#endregion
@@ -628,7 +630,7 @@ namespace Agsw.Peninsular.Business.Zebra
 					#endregion
 
 					#region Save Picture
-					var path = Path.Combine(Settings.PicturesPath, picking.Code.ToString());
+					var path = Path.Combine(Settings.PicturesPath, PathConstructor(picking.Code));
 					if (!Directory.Exists(path))
 						Directory.CreateDirectory(path);
 
@@ -651,5 +653,53 @@ namespace Agsw.Peninsular.Business.Zebra
 			return pickingSetPictureRS;
 		}
 		#endregion
+
+		private string PathConstructor(string code)
+		{
+			var year = "20" + code.Substring(0, 2);
+			var month = string.Empty;
+
+			switch (code.Substring(2, 2))
+			{
+				case "01":
+					month = "1 - Enero";
+					break;
+				case "02":
+					month = "2 - Febrero";
+					break;
+				case "03":
+					month = "3 - Marzo";
+					break;
+				case "04":
+					month = "4 - Abril";
+					break;
+				case "05":
+					month = "5 - Mayo";
+					break;
+				case "06":
+					month = "6 - Junio";
+					break;
+				case "07":
+					month = "7 - Julio";
+					break;
+				case "08":
+					month = "8 - Agosto";
+					break;
+				case "09":
+					month = "9 - Septiembre";
+					break;
+				case "10":
+					month = "10 - Octubre";
+					break;
+				case "11":
+					month = "11 - Noviembre";
+					break;
+				case "12":
+					month = "12 - Diciembre";
+					break;
+			}
+
+			return $"{year}\\{month}\\{code}";
+		}
 	}
 }

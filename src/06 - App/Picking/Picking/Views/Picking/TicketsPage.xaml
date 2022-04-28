@@ -6,13 +6,14 @@
              xmlns:local="clr-namespace:Picking.ViewModels"  
              xmlns:model="clr-namespace:Picking.Models"  
              x:Name="BrowsePickingsTicketsPage">
-
+    
     <ContentPage.ToolbarItems>
         <ToolbarItem x:Name="BtnShow" Text="Ver todos" Clicked="BtnShow_Clicked"/>
     </ContentPage.ToolbarItems>
 
     <ContentPage.Content>
         <StackLayout>
+             <Label Grid.Row="0" Grid.Column="1" x:DataType="local:TicketsViewModel" Text="{Binding Packages}" Margin="9,10,10,0" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="20" FontAttributes="Bold"/>
             <Grid Margin="10,10,10,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="20"/>

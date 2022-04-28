@@ -23,6 +23,8 @@ namespace Picking.ViewModels
 		private string _showStatus;
 		private bool _isLive = false;
 
+		private string packages;
+
 		public ObservableCollection<Models.Ticket> Items { get; }
 		public Command LoadItemsCommand { get; }
 		public Command<Models.Ticket> ItemTapped { get; }
@@ -38,6 +40,20 @@ namespace Picking.ViewModels
 				itemId = value;
 				LoadItemId(value);
 			}
+		}
+		public Models.Ticket SelectedItem
+		{
+			get => _selectedItem;
+			set
+			{
+				SetProperty(ref _selectedItem, value);
+				OnItemSelected(value);
+			}
+		}
+		public string Packages
+		{
+			get => packages;
+			set => SetProperty(ref packages, value);
 		}
 
 		public TicketsViewModel()
@@ -126,6 +142,7 @@ namespace Picking.ViewModels
 
 			return ret;
 		}
+
 		async Task ExecuteLoadItemsCommand()
 		{
 			IsBusy = true;
@@ -134,8 +151,13 @@ namespace Picking.ViewModels
 			{
 				Items.Clear();
 
+				var readed = 0;
+				var total = 0;
 				foreach (var ticket in _tickets)
 				{
+					if (ticket.Scanned) readed++;
+					total++;
+
 					if (_showStatus != "Pendientes" && ticket.Scanned) continue;
 
 					Items.Add(new Models.Ticket
@@ -147,6 +169,8 @@ namespace Picking.ViewModels
 						Scanned = ticket.Scanned
 					});
 				}
+
+				Packages = $"Bultos leidos {readed} de {total}";
 			}
 			catch (Exception ex)
 			{
@@ -172,17 +196,6 @@ namespace Picking.ViewModels
 			_isLive = false;
 		}
 
-		public Models.Ticket SelectedItem
-		{
-			get => _selectedItem;
-			set
-			{
-				SetProperty(ref _selectedItem, value);
-				OnItemSelected(value);
-			}
-		}
-
-
 		public async void OnShow(string status)
 		{
 			_showStatus = status;
@@ -204,7 +217,6 @@ namespace Picking.ViewModels
 							from l in d.Lines
 							from t in l.Tickets
 							select t).ToList();
-
 			}
 			catch (Exception)
 			{
