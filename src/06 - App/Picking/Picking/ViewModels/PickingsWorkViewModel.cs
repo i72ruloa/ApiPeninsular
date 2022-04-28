@@ -119,7 +119,7 @@ namespace Picking.ViewModels
 
 				var foto = await CrossMedia.Current.TakePhotoAsync(opciones_almacenamiento);
 				if (foto != null)
-				{ 
+				{
 					var stream = foto.GetStream();
 					var ms = new MemoryStream();
 					stream.CopyTo(ms);
@@ -196,11 +196,11 @@ namespace Picking.ViewModels
 					});
 				}
 
-				if (_picking.Pictures != null)
-				{ 
-					foreach (var picture in _picking.Pictures)
-						pickingCloseRQ.Pictures.Add(picture);
-				}
+				//if (_picking.Pictures != null)
+				//{ 
+				//	foreach (var picture in _picking.Pictures)
+				//		pickingCloseRQ.Pictures.Add(picture);
+				//}
 
 				if (_picking.Logs != null)
 				{
@@ -211,6 +211,20 @@ namespace Picking.ViewModels
 				var pickingCloseRs = pickingCloseApi.Post(pickingCloseRQ);
 				if (pickingCloseRs.Status == "Ok" && pickingCloseRs.Response.Status == ResponseStatus.Success)
 				{
+
+					if (_picking.Pictures != null)
+					{
+						foreach (var picture in _picking.Pictures)
+						{
+							var pickingSetPictureApi = new PickingSetPictureApi();
+							var pickingSetPictureRQ = new PickingSetPictureRQ { Id_Picking = picking.Id, Picture = picture };
+							var pickingSetPictureRs = pickingSetPictureApi.Post(pickingSetPictureRQ);
+							if (pickingSetPictureRs.Status == "Ok" && pickingSetPictureRs.Response.Status == ResponseStatus.Success)
+							{
+							}
+						}
+					}
+
 					picking.Status = Status.Delete;
 					Pickings.SaveInstance();
 					await Shell.Current.Navigation.PopAsync();

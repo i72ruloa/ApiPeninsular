@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
+             xmlns:controls="using:Microsoft.Toolkit.Uwp.UI.Controls"
              xmlns:local="clr-namespace:Peninsular.UserControls"
              xmlns:vsc="clr-namespace:Peninsular.Controls"
              mc:Ignorable="d" 
@@ -227,7 +228,27 @@
                     <Label x:Name="LbPictureWeight" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
                 </StackPanel>
 
-                
+                <StackPanel Grid.Row="1" >
+
+                    
+                    <!--<controls:Carousel InvertPositive="True" ItemDepth="300"
+                   ItemMargin="0" ItemRotationX="0"
+                   ItemRotationY="45" ItemRotationZ="0"
+                   Orientation="Horizontal">
+                        <controls:Carousel.EasingFunction>
+                            <CubicEase EasingMode="EaseOut" />
+                        </controls:Carousel.EasingFunction>
+
+                        <controls:Carousel.ItemTemplate>
+                            <DataTemplate>
+                                --><!-- Carousel content --><!--
+                            </DataTemplate>
+                        </controls:Carousel.ItemTemplate>
+                    </controls:Carousel>-->
+
+                </StackPanel>
+
+
                 <StackPanel Grid.Row="2" FlowDirection="RightToLeft" Orientation="Horizontal" >
                     <Button Content="Volver" Height="36" Width="100" Margin="10 6 0 12" Click="BtBack_Click"/>
                 </StackPanel>
@@ -275,6 +296,7 @@
                 </StackPanel>
             </Grid>
         </Grid>
+        
     </Border>
 
 </UserControl>

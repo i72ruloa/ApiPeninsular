@@ -557,6 +557,9 @@ namespace Agsw.Peninsular.Business.Zebra
 					#endregion
 
 					#region Save Log
+					if (!Directory.Exists(Settings.LogsPath))
+						Directory.CreateDirectory(Settings.LogsPath);
+
 					var sw = new StreamWriter(Path.Combine(Settings.LogsPath, $"{picking.Code}.txt"));
 					foreach (var log in pickingCloseRQ.Logs)
 					{
@@ -594,6 +597,58 @@ namespace Agsw.Peninsular.Business.Zebra
 			}
 
 			return pickingCloseRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Set Picture
+		/// </summary>
+		public async Task<PickingSetPictureRS> PickingsSetPictureAsync(PickingSetPictureRQ pickingSetPictureRQ)
+		{
+			var pickingSetPictureRS = new PickingSetPictureRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Pickings set picture request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Get Picking
+					var picking = await _dalZebraPicking.GetByIdAsync(pickingSetPictureRQ.Id_Picking).ConfigureAwait(false);
+					if (picking == null)
+					{
+						Core.Log.Verbose($"picking {pickingSetPictureRQ.Id_Picking} does not exist.");
+						pickingSetPictureRS.Status = ResponseStatus.Error;
+						pickingSetPictureRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"The status of picking {pickingSetPictureRQ.Id_Picking} has not been changed." });
+						pickingSetPictureRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+					#endregion
+
+					#region Save Picture
+					var path = Path.Combine(Settings.PicturesPath, picking.Code.ToString());
+					if (!Directory.Exists(path))
+						Directory.CreateDirectory(path);
+
+					File.WriteAllBytes(Path.Combine(path, $"Picture_{DateTime.Now.ToString("yyyy-MM-dd HHmmss")}.jpg"), pickingSetPictureRQ.Picture);
+					#endregion
+				}
+				catch (Exception ex)
+				{
+					pickingSetPictureRS.Status = ResponseStatus.Error;
+					pickingSetPictureRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingSetPictureRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingSetPictureRS;
 		}
 		#endregion
 	}

@@ -229,6 +229,22 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
+		/// Post Pickings Set Picture request
+		/// </summary>
+		/// <param name="pickingSetPictureRQ">Pickings Set Picture Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Set Picture api response</returns>
+		[HttpPost("zebra/pickingssetpicture")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingSetPictureRS>), 200)]
+		public PickingSetPictureRS PickingsSetPicture([FromBody] PickingSetPictureRQ pickingSetPictureRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsSetPictureAsync(pickingSetPictureRQ).WaitAndResults();
+		}
+
+		/// <summary>
 		/// Post Deliveries Get By Cono request
 		/// </summary>
 		/// <param name="deliveryGetByConoRQ">DeliveriesGet By Cono Api request model</param>
