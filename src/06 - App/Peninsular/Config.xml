@@ -1,6 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-	<ApiEndPoint>http://10.10.1.46:50300</ApiEndPoint>
+	<!--<ApiEndPoint>http://10.10.1.46:50300</ApiEndPoint>-->
+	<!--<ApiEndPoint>http://localhost:89</ApiEndPoint>-->
+	<ApiEndPoint>http://192.168.200.85:89</ApiEndPoint>
 	<ApiKey>c4b72bcf-d75a-4cac-a3af-e6d3876082fb</ApiKey>
 	<ApiSecret>mySecret</ApiSecret>
 	<PicturesPath>C:\Avant-Garde Software\Publicaciones\Peninsular\PeninsularApi2\data\Pictures</PicturesPath>
