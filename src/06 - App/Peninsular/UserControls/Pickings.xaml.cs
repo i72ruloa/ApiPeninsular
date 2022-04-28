@@ -3,22 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Peninsular.Api.Client.Api;
 using Peninsular.Windows;
-using Agsw.Peninsular.Models.Zebra;
 using Agsw.Peninsular.Models.Zebra.Entries;
 using Agsw.Peninsular.Models.Zebra.Deliveries;
 using Agsw.Peninsular.Models.Zebra.Pickings;
 using Agsw.Peninsular.Models.Enums;
 using Agsw.Peninsular.Models.Zebra.Login;
 using System.IO;
+using System.Windows.Media.Imaging;
 
 namespace Peninsular.UserControls
 {
@@ -203,6 +198,16 @@ namespace Peninsular.UserControls
 			var pickingGetPicturesRS = pickingGetPicturesApi.Post(pickingGetPicturesRQ);
 			if (pickingGetPicturesRS.Status == "Ok" && pickingGetPicturesRS.Response.Status == ResponseStatus.Success)
 			{
+
+				var biImg = new BitmapImage();
+				var ms = new MemoryStream(pickingGetPicturesRS.Response.Pictures[0]);
+				biImg.BeginInit();
+				biImg.StreamSource = ms;
+				biImg.EndInit();
+
+				var imgSrc = biImg as ImageSource;
+				ImPicture.Source = imgSrc;
+
 			}
 			else
 			{
@@ -321,6 +326,14 @@ namespace Peninsular.UserControls
 			//		MainOpacity(1d);
 			//	}
 			//}
+
+		}
+		private void BtImagePrevius_Click(object sender, RoutedEventArgs e)
+		{
+
+		}
+		private void BtImageNext_Click(object sender, RoutedEventArgs e)
+		{
 
 		}
 		private void PickingStatusChange(ZebraPickingStatus status)
