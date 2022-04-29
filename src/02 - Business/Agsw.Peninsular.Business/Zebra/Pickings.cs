@@ -170,7 +170,7 @@ namespace Agsw.Peninsular.Business.Zebra
 				Status = ResponseStatus.Success,
 				ResponseTime = 0,
 				Messages = new List<Message>(),
-				Pictures = new List<byte[]>()
+				Pictures = new List<string>()
 			};
 
 			using (var watch = Watch.Create("Pickings Get Pictures request process", LogLevel.Stats))
@@ -187,10 +187,13 @@ namespace Agsw.Peninsular.Business.Zebra
 					}
 
 					var path = Path.Combine(Settings.PicturesPath, PathConstructor(picking.Code));
-					var pictures = Directory.GetFiles(path, "*.jpg");
+					if (Directory.Exists(path))
+					{
+						var pictures = Directory.GetFiles(path, "*.jpg");
 
-					foreach (var picture in pictures)
-						pickingGetPicturesRS.Pictures.Add(File.ReadAllBytes(picture));
+						foreach (var picture in pictures)
+							pickingGetPicturesRS.Pictures.Add(picture);
+					}
 
 					pickingGetPicturesRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
 				}
@@ -208,6 +211,107 @@ namespace Agsw.Peninsular.Business.Zebra
 			}
 
 			return pickingGetPicturesRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Get Picture
+		/// </summary>
+		public async Task<PickingGetPictureRS> PickingsGetPictureAsync(PickingGetPictureRQ pickingGetPictureRQ)
+		{
+			var pickingGetPictureRS = new PickingGetPictureRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Pickings get picture request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Get Picking
+					var picking = await _dalZebraPicking.GetByIdAsync(pickingGetPictureRQ.Id_Picking).ConfigureAwait(false);
+					if (picking == null)
+					{
+						Core.Log.Verbose($"picking {pickingGetPictureRQ.Id_Picking} does not exist.");
+						pickingGetPictureRS.Status = ResponseStatus.Error;
+						pickingGetPictureRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"The status of picking {pickingGetPictureRQ.Id_Picking} has not been changed." });
+						pickingGetPictureRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+					#endregion
+
+					#region Load Picture
+					if (File.Exists(pickingGetPictureRQ.Picture))
+						pickingGetPictureRS.Picture = File.ReadAllBytes(pickingGetPictureRQ.Picture);
+					#endregion
+				}
+				catch (Exception ex)
+				{
+					pickingGetPictureRS.Status = ResponseStatus.Error;
+					pickingGetPictureRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingGetPictureRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingGetPictureRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Set Picture
+		/// </summary>
+		public async Task<PickingSetPictureRS> PickingsSetPictureAsync(PickingSetPictureRQ pickingSetPictureRQ)
+		{
+			var pickingSetPictureRS = new PickingSetPictureRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Pickings set picture request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Get Picking
+					var picking = await _dalZebraPicking.GetByIdAsync(pickingSetPictureRQ.Id_Picking).ConfigureAwait(false);
+					if (picking == null)
+					{
+						Core.Log.Verbose($"picking {pickingSetPictureRQ.Id_Picking} does not exist.");
+						pickingSetPictureRS.Status = ResponseStatus.Error;
+						pickingSetPictureRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"The status of picking {pickingSetPictureRQ.Id_Picking} has not been changed." });
+						pickingSetPictureRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+					#endregion
+
+					#region Save Picture
+					var path = Path.Combine(Settings.PicturesPath, PathConstructor(picking.Code));
+					if (!Directory.Exists(path))
+						Directory.CreateDirectory(path);
+
+					File.WriteAllBytes(Path.Combine(path, $"Picture_{DateTime.Now.ToString("yyyy-MM-dd HHmmss")}.jpg"), pickingSetPictureRQ.Picture);
+					#endregion
+				}
+				catch (Exception ex)
+				{
+					pickingSetPictureRS.Status = ResponseStatus.Error;
+					pickingSetPictureRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingSetPictureRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingSetPictureRS;
 		}
 
 		/// <inheritdoc />
@@ -601,57 +705,6 @@ namespace Agsw.Peninsular.Business.Zebra
 			return pickingCloseRS;
 		}
 
-		/// <inheritdoc />
-		/// <summary>
-		/// Pickings Set Picture
-		/// </summary>
-		public async Task<PickingSetPictureRS> PickingsSetPictureAsync(PickingSetPictureRQ pickingSetPictureRQ)
-		{
-			var pickingSetPictureRS = new PickingSetPictureRS
-			{
-				Status = ResponseStatus.Success,
-				ResponseTime = 0,
-				Messages = new List<Message>()
-			};
-
-			using (var watch = Watch.Create("Pickings set picture request process", LogLevel.Stats))
-			{
-				try
-				{
-					#region Get Picking
-					var picking = await _dalZebraPicking.GetByIdAsync(pickingSetPictureRQ.Id_Picking).ConfigureAwait(false);
-					if (picking == null)
-					{
-						Core.Log.Verbose($"picking {pickingSetPictureRQ.Id_Picking} does not exist.");
-						pickingSetPictureRS.Status = ResponseStatus.Error;
-						pickingSetPictureRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"The status of picking {pickingSetPictureRQ.Id_Picking} has not been changed." });
-						pickingSetPictureRS.ResponseTime = watch.GlobalElapsedMilliseconds;
-					}
-					#endregion
-
-					#region Save Picture
-					var path = Path.Combine(Settings.PicturesPath, PathConstructor(picking.Code));
-					if (!Directory.Exists(path))
-						Directory.CreateDirectory(path);
-
-					File.WriteAllBytes(Path.Combine(path, $"Picture_{DateTime.Now.ToString("yyyy-MM-dd HHmmss")}.jpg"), pickingSetPictureRQ.Picture);
-					#endregion
-				}
-				catch (Exception ex)
-				{
-					pickingSetPictureRS.Status = ResponseStatus.Error;
-					pickingSetPictureRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
-					Core.Log.Write(ex);
-				}
-				finally
-				{
-					pickingSetPictureRS.ResponseTime = watch.GlobalElapsedMilliseconds;
-					watch.Tap("Response Time");
-				}
-			}
-
-			return pickingSetPictureRS;
-		}
 		#endregion
 
 		private string PathConstructor(string code)

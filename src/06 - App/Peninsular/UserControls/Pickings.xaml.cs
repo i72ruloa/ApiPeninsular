@@ -25,11 +25,31 @@ namespace Peninsular.UserControls
 		public delegate void EventHandler(Object sender, object e);
 		public event EventHandler EhOpacity;
 		private User _user;
-
+		private List<string> _picturesFile;
+		private List<byte[]> _picturesBytes;
+		private int _picturesIndex;
 		public Pickings(User user)
 		{
 			InitializeComponent();
 			_user = user;
+
+			var file = Path.Combine(Environment.CurrentDirectory + "\\Assets\\Icons", "arrow-previous.png");
+			var biImg = new BitmapImage();
+			var ms = new MemoryStream(File.ReadAllBytes(file));
+			biImg.BeginInit();
+			biImg.StreamSource = ms;
+			biImg.EndInit();
+			var imgSrc = biImg as ImageSource;
+			BtPicturePrevious.Source = imgSrc;
+
+			file = Path.Combine(Environment.CurrentDirectory + "\\Assets\\Icons", "arrow-next.png");
+			biImg = new BitmapImage();
+			ms = new MemoryStream(File.ReadAllBytes(file));
+			biImg.BeginInit();
+			biImg.StreamSource = ms;
+			biImg.EndInit();
+			imgSrc = biImg as ImageSource;
+			BtPictureNext.Source = imgSrc;
 		}
 
 		protected virtual void MainOpacity(object e)
@@ -193,21 +213,37 @@ namespace Peninsular.UserControls
 				LbPicturePlate.Content += $" - {picking.Plate2}";
 			LbPictureWeight.Content = picking.Weight;
 
+			ImPicture.Source = null;
 			var pickingGetPicturesApi = new PickingGetPicturesApi();
 			var pickingGetPicturesRQ = new PickingGetPicturesRQ { Id_Picking = picking.Id };
 			var pickingGetPicturesRS = pickingGetPicturesApi.Post(pickingGetPicturesRQ);
 			if (pickingGetPicturesRS.Status == "Ok" && pickingGetPicturesRS.Response.Status == ResponseStatus.Success)
 			{
+				_picturesFile = pickingGetPicturesRS.Response.Pictures;
+				_picturesIndex = -1;
+				if (_picturesFile.Count > 0)
+				{
+					_picturesIndex = 0;
+					var pickingGetPictureApi = new PickingGetPictureApi();
+					var pickingGetPictureRQ = new PickingGetPictureRQ { Id_Picking = picking.Id, Picture = _picturesFile[0] };
+					var pickingGetPictureRS = pickingGetPictureApi.Post(pickingGetPictureRQ);
+					if (pickingGetPictureRS.Status == "Ok" && pickingGetPictureRS.Response.Status == ResponseStatus.Success)
+					{
+						_picturesBytes = new List<byte[]>
+						{
+							pickingGetPictureRS.Response.Picture
+						};
 
-				var biImg = new BitmapImage();
-				var ms = new MemoryStream(pickingGetPicturesRS.Response.Pictures[0]);
-				biImg.BeginInit();
-				biImg.StreamSource = ms;
-				biImg.EndInit();
-
-				var imgSrc = biImg as ImageSource;
-				ImPicture.Source = imgSrc;
-
+						var biImg = new BitmapImage();
+						var ms = new MemoryStream(_picturesBytes[0]);
+						biImg.BeginInit();
+						biImg.StreamSource = ms;
+						biImg.EndInit();
+						var imgSrc = biImg as ImageSource;
+						ImPicture.Source = imgSrc;
+					}
+				}
+				PictureBottonStatus();
 			}
 			else
 			{
@@ -328,13 +364,65 @@ namespace Peninsular.UserControls
 			//}
 
 		}
-		private void BtImagePrevius_Click(object sender, RoutedEventArgs e)
+		private void BtPicturePrevious_MouseDown(object sender, MouseButtonEventArgs e)
 		{
+			if (_picturesIndex > 0)
+			{
+				_picturesIndex--;
+				var biImg = new BitmapImage();
+				var ms = new MemoryStream(_picturesBytes[_picturesIndex]);
+				biImg.BeginInit();
+				biImg.StreamSource = ms;
+				biImg.EndInit();
 
+				var imgSrc = biImg as ImageSource;
+				ImPicture.Source = imgSrc;
+			}
+
+			PictureBottonStatus();
 		}
-		private void BtImageNext_Click(object sender, RoutedEventArgs e)
+		private void BtPictureNext_MouseDown(object sender, MouseButtonEventArgs e)
 		{
+			if (_picturesIndex < _picturesFile.Count - 1)
+			{
+				_picturesIndex++;
 
+				if (_picturesBytes.Count - 1 < _picturesIndex)
+				{
+					var picking = (PickingList)LvPickings.SelectedItem;
+					var pickingGetPictureApi = new PickingGetPictureApi();
+					var pickingGetPictureRQ = new PickingGetPictureRQ { Id_Picking = picking.Id, Picture = _picturesFile[_picturesIndex] };
+					var pickingGetPictureRS = pickingGetPictureApi.Post(pickingGetPictureRQ);
+					if (pickingGetPictureRS.Status == "Ok" && pickingGetPictureRS.Response.Status == ResponseStatus.Success)
+					{
+						_picturesBytes.Add(pickingGetPictureRS.Response.Picture);
+					}
+				}
+
+				var biImg = new BitmapImage();
+				var ms = new MemoryStream(_picturesBytes[_picturesIndex]);
+				biImg.BeginInit();
+				biImg.StreamSource = ms;
+				biImg.EndInit();
+				var imgSrc = biImg as ImageSource;
+				ImPicture.Source = imgSrc;
+			}
+
+			PictureBottonStatus();
+		}
+		private void PictureBottonStatus()
+		{
+			if (_picturesIndex == -1 || _picturesIndex == 0)
+				BtPicturePrevious.Visibility= Visibility.Hidden;
+			else
+				BtPicturePrevious.Visibility = Visibility.Visible;
+
+			if (_picturesIndex == _picturesFile.Count - 1)
+				BtPictureNext.Visibility = Visibility.Hidden;
+			else
+				BtPictureNext.Visibility = Visibility.Visible;
+
+			LbPicture.Content = $"Foto {_picturesIndex + 1} de {_picturesFile.Count}";
 		}
 		private void PickingStatusChange(ZebraPickingStatus status)
 		{

@@ -133,6 +133,38 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
+		/// Post Pickings Get Picture request
+		/// </summary>
+		/// <param name="pickingGetPictureRQ">Pickings Get Picture Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Get Picture api response</returns>
+		[HttpPost("zebra/pickingsgetpicture")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingGetPictureRS>), 200)]
+		public PickingGetPictureRS PickingsGetPicture([FromBody] PickingGetPictureRQ pickingGetPictureRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsGetPictureAsync(pickingGetPictureRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Pickings Set Picture request
+		/// </summary>
+		/// <param name="pickingSetPictureRQ">Pickings Set Picture Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Set Picture api response</returns>
+		[HttpPost("zebra/pickingssetpicture")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingSetPictureRS>), 200)]
+		public PickingSetPictureRS PickingsSetPicture([FromBody] PickingSetPictureRQ pickingSetPictureRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsSetPictureAsync(pickingSetPictureRQ).WaitAndResults();
+		}
+
+		/// <summary>
 		/// Post Pickings Get Logs request
 		/// </summary>
 		/// <param name="pickingGetLogsRQ">Pickings Get Logs Api request model</param>
@@ -226,22 +258,6 @@ namespace Agsw.Peninsular.Api.Controllers
 		{
 			var pickings = new Pickings();
 			return pickings.PickingsCloseAsync(pickingCloseRQ).WaitAndResults();
-		}
-
-		/// <summary>
-		/// Post Pickings Set Picture request
-		/// </summary>
-		/// <param name="pickingSetPictureRQ">Pickings Set Picture Api request model</param>
-		/// <param name="cancellationToken">Cancellation token</param>
-		/// <returns>Pickings Set Picture api response</returns>
-		[HttpPost("zebra/pickingssetpicture")]
-		[ApiExplorerSettings(GroupName = "v1")]
-		[FormatFilter]
-		[ProducesResponseType(typeof(ApiResponse<PickingSetPictureRS>), 200)]
-		public PickingSetPictureRS PickingsSetPicture([FromBody] PickingSetPictureRQ pickingSetPictureRQ, CancellationToken cancellationToken)
-		{
-			var pickings = new Pickings();
-			return pickings.PickingsSetPictureAsync(pickingSetPictureRQ).WaitAndResults();
 		}
 
 		/// <summary>

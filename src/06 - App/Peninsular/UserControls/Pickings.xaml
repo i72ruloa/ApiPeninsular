@@ -227,22 +227,28 @@
                     <Label x:Name="LbPictureWeight" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
                 </StackPanel>
 
-                <Grid Grid.Row="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="200"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="200"/>
-                    </Grid.ColumnDefinitions>
-                    <Button Grid.Column="0" x:Name="BtImagePrevius" Content="Anterior" Height="36" Width="100" VerticalAlignment="Center" Click="BtImagePrevius_Click"/>
-                    <Image x:Name="ImPicture" Grid.Column="1" Margin="0,50,0,50"/>
-                    <Button Grid.Column="2" x:Name="BtImageNext" Content="Siguiente" Height="36" Width="100" VerticalAlignment="Center" Click="BtImageNext_Click"/>
-                </Grid>
+                <Border Grid.Row="1" Visibility="Visible" BorderThickness="1" BorderBrush="Black" Margin="10,0,10,5">
+                    <Grid >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="120"/>
+                        </Grid.ColumnDefinitions>
+                        <Label Grid.Row="0"  Grid.Column="1" x:Name="LbPicture" Content="Foto x de x" HorizontalAlignment="Center" FontSize="18" FontWeight="Bold"/>
+                        <Image Grid.Row="1" Grid.Column="0" x:Name="BtPicturePrevious" Height="100" Width="100" VerticalAlignment="Center" Cursor="Hand" MouseDown="BtPicturePrevious_MouseDown"/>
+                        <Image x:Name="ImPicture" Grid.Row="1"  Grid.Column="1" Stretch="Uniform" Margin="0,50,0,50"/>
+                        <Image Grid.Row="1"  Grid.Column="2" x:Name="BtPictureNext" Height="100" Width="100" VerticalAlignment="Center" Cursor="Hand" MouseDown="BtPictureNext_MouseDown"/>
+                    </Grid>
+                </Border>
 
                 <StackPanel Grid.Row="2" FlowDirection="RightToLeft" Orientation="Horizontal" >
                     <Button Content="Volver" Height="36" Width="100" Margin="10 6 0 12" Click="BtBack_Click"/>
                 </StackPanel>
             </Grid>
-
             <Grid x:Name="PickingPanel4" Visibility="Collapsed">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="55"/>

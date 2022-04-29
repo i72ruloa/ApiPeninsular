@@ -17,6 +17,6 @@ namespace Agsw.Peninsular.Models.Zebra.Pickings
 	public class PickingGetPicturesRS : Response
 	{
 		[XmlArray("Pictures"), XmlArrayItem("Picture"), DataMember(Name = "pictures", EmitDefaultValue = false)]
-		public List<byte[]> Pictures { get; set; }
+		public List<string> Pictures { get; set; }
 	}
 }
