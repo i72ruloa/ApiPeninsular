@@ -187,6 +187,7 @@ namespace Agsw.Peninsular.Business.Zebra
 					}
 
 					var path = Path.Combine(Settings.PicturesPath, PathConstructor(picking.Code));
+					Core.Log.InfoDetail(path);
 					if (Directory.Exists(path))
 					{
 						var pictures = Directory.GetFiles(path, "*.jpg");
