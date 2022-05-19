@@ -32,6 +32,8 @@ namespace Peninsular
 		{
 			InitializeComponent();
 
+			this.Title = "Peninsular - v1.00";
+
 			Container.Visibility = Visibility.Collapsed;
 
 			Settings.GetInstance();

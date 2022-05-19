@@ -10,7 +10,7 @@
              d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
     <Border Background="{DynamicResource SecundaryBackgroundColor}">
         <Grid>
-            <Grid x:Name="PickingPanel1" Visibility="Collapsed">
+            <Grid x:Name="PickingPanel1" Visibility="Visible">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="50"/>
                     <RowDefinition Height="*"/>
@@ -66,6 +66,7 @@
                                 <GridView>
                                     <GridViewColumn Width="100" DisplayMemberBinding="{Binding Date}" Header="Fecha" />
                                     <GridViewColumn Width="80" DisplayMemberBinding="{Binding Id_Entry}" Header="Id" />
+                                    <GridViewColumn Width="100" DisplayMemberBinding="{Binding Code}" Header="Salida" />
                                     <GridViewColumn Width="360" DisplayMemberBinding="{Binding Transporter}" Header="Transportista" />
                                     <GridViewColumn Width="120" DisplayMemberBinding="{Binding Nif}" Header="Nif" />
                                     <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate1}" Header="Matrícula 1" />
@@ -208,7 +209,7 @@
                 </StackPanel>
             </Grid>
 
-            <Grid x:Name="PickingPanel3" Visibility="Visible">
+            <Grid x:Name="PickingPanel3" Visibility="Collapsed">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="55"/>
                     <RowDefinition Height="*"/>
