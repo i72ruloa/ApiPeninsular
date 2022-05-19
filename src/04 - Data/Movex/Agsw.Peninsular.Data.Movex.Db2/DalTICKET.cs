@@ -38,11 +38,12 @@ namespace Agsw.Peninsular.Data.Movex.Db2
                                      LEFT OUTER JOIN MVXBDTA.OCUSMA ON OKCONO = MTCONO AND OKCUNO = UACUNO
                                      LEFT OUTER JOIN MVXBDTA.MITMAS ON MMCONO = MTCONO AND MMITNO = MTITNO
 								WHERE MTCONO = ?
-								--	AND MTWHLO = 'PDL'
+									AND MTWHLO = 'PDL'
 									AND MTTTYP = '31'
 									AND UAORST IN ('60','62')
-								 -- AND UAORST = '60'
-								ORDER BY UACUNO, MTRIDN, UBDLIX, UBPONR, MTRGDT, MTRGTM"
+									AND UAYEA4 = '" + DateTime.Today.Year.ToString() + "'" +
+								 "-- AND UAORST = '60'" +
+								"ORDER BY UACUNO, MTRIDN, UBDLIX, UBPONR, MTRGDT, MTRGTM"
 			};
 
 			command.Parameters.AddWithValue("@Cono", cono);
