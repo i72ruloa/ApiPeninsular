@@ -4,8 +4,8 @@
   },
   "Core": {
     "environmentName": "DEV",
-    "applicationName": "Agsw.QueryAnalyzer.Test",
-    "applicationDisplayName": "Agsw.QueryAnalyzer.Test",
+    "applicationName": "Agsw.Peninsular.Test",
+    "applicationDisplayName": "Agsw.Peninsular.Test",
     "settingsFile": "./settings/settings.xml",
     "injectorFile": "./settings/injector.xml"
   }

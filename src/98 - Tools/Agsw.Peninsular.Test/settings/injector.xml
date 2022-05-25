@@ -34,17 +34,18 @@
 		</Interfaces>
 	</Global>
 
-	<InjectorSettings EnvironmentName="DEV" ApplicationName="Agsw.QueryAnalyzer.Test">
+	<InjectorSettings EnvironmentName="DEV" ApplicationName="Agsw.Peninsular.Test">
 		<Interfaces>
 
 			<!--DAL Register-->
 			<Interface Type="TWCore.Data.IDalRegister, TWCore.Data">
 				<Class Name="Backend" Type="Agsw.Peninsular.Data.SqlServer.BackendDbDalRegister, Agsw.Peninsular.Data.SqlServer" />
 				<Class Name="RawMaterials" Type="Agsw.RawMaterials.Data.SqlServer.RawMaterialsDbDalRegister, Agsw.RawMaterials.Data.SqlServer" />
+				<Class Name="Requirements" Type="Agsw.Requirements.Data.SqlServer.RequirementsDbDalRegister, Agsw.Requirements.Data.SqlServer" />
 			</Interface>
 
-			<Interface Type="Agsw.QueryAnalyzer.Storages.IStorage, Agsw.QueryAnalyzer.Storages">
-				<Class Name="Storage" Type="Agsw.QueryAnalyzer.Storages.Storage, Agsw.QueryAnalyzer.Storages" Singleton="true" />
+			<Interface Type="Agsw.Peninsular.Storages.IStorage, Agsw.Peninsular.Storages">
+				<Class Name="Storage" Type="Agsw.Peninsular.Storages.Storage, Agsw.Peninsular.Storages" Singleton="true" />
 			</Interface>
 
 		</Interfaces>

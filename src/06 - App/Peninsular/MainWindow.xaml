@@ -66,7 +66,13 @@
                     </Grid>
 
                     <StackPanel Grid.Row="1">
-                        <RadioButton x:Name="RbPickings" IsChecked="True" Content="Pickings" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource select-group}" Margin="0 3 0 0" MouseDoubleClick="RbPickings_MouseDoubleClick"/>
+                        <Label Content="Pickings" Style="{DynamicResource MaterialDesignLabel}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryBlueColor}" Padding="20 10"/>
+                        <RadioButton x:Name="RbPicking" IsChecked="True" Content="Preparación" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource select-group}" Margin="0 3 0 0" MouseDoubleClick="RbPickings_MouseDoubleClick"/>
+                        <RadioButton x:Name="RbPickings" Content="Comprobación" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource truck-delivery-outline}" Margin="0 3 0 0" MouseDoubleClick="RbPickings_MouseDoubleClick"/>
+                        <Label Content="Requerimientos" Style="{DynamicResource MaterialDesignLabel}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryBlueColor}" Padding="20 10"/>
+                        <RadioButton x:Name="RbExtensionList" Content="Listas" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource format-list-bulleted}" Margin="0 3 0 0" MouseDoubleClick="RbExtensionList_MouseDoubleClick"/>
+                        <RadioButton x:Name="RbExtensionExt" Content="Extensiones" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource select-group}" Margin="0 3 0 0" MouseDoubleClick="RbExtensionList_MouseDoubleClick"/>
+                        <RadioButton x:Name="RbExtensionConfig" Content="Configuración" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource settings}" Margin="0 3 0 0" MouseDoubleClick="RbExtensionList_MouseDoubleClick"/>
                         <!--<RadioButton x:Name="RbQueries" Content="Consultas" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource format-columns}" Margin="0 3 0 0" MouseDoubleClick="RbQueries_MouseDoubleClick"/>
                         <RadioButton x:Name="RbLists" Content="Listas" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource format-list-bulleted}" Margin="0 3 0 0" MouseDoubleClick="RbLists_MouseDoubleClick"/>
                         <RadioButton x:Name="RbConnections" Content="Conexiones" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource power-plug-outline}" Margin="0 3 0 0" MouseDoubleClick="RbConnections_MouseDoubleClick"/>

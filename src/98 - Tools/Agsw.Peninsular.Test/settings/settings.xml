@@ -24,16 +24,17 @@
 		</Items>
 	</Global>
 
-	<AppSettings Name="Agsw.QueryAnalyzer.Test">
+	<AppSettings Name="Agsw.Peninsular.Test">
 		<Items>
-			<Item Key="Core.Log.Storage.File.Path" Value="./logs/Agsw.QueryAnalyzer.Test.txt" />
-			<Item Key="Core.Log.Storage.Html.Path" Value="./logs/Agsw.QueryAnalyzer.Test.htm" />
+			<Item Key="Core.Log.Storage.File.Path" Value="./logs/Agsw.Peninsular.Test.txt" />
+			<Item Key="Core.Log.Storage.Html.Path" Value="./logs/Agsw.Peninsular.Test.htm" />
 			<Item Key="Core.Trace.BasePath" Value="./traces" />
 			<Item Key="Core.Status.Transport.File.Path" Value="./status" />
-			<Item Key="Core.Status.Transport.File.Format" Value="Agsw.QueryAnalyzer.Test [STATUS]-{yyyy}-{MM}-{dd}_{HH}-{mm}" />
+			<Item Key="Core.Status.Transport.File.Format" Value="Agsw.Peninsular.Test [STATUS]-{yyyy}-{MM}-{dd}_{HH}-{mm}" />
 			<Item Key="Core.Status.Transport.Http.Port" Value="28903" />
 			<Item Key="BackendDbDal.ConnectionString" Value="Data Source=AGSERVER;Initial Catalog=QUERY_ANALYZER;User Id=sa;Password=genesis;Pooling=True" />
 			<Item Key="RawMaterialsDbDal.ConnectionString" Value="Data Source=.;Initial Catalog=raw_materials;User Id=sa;Password=genesis;Pooling=True" />
+			<Item Key="RequirementsDbDal.ConnectionString" Value="Data Source=.;Initial Catalog=CUSTOMER_REQUIREMENTS;User Id=sa;Password=genesis;Pooling=True" />
 			<Item Key="Movex.ConnectionString" Value="DSN=PENINSULAR;Uid=MANUEL;Pwd=GENESIS" />
 		</Items>
 	</AppSettings>

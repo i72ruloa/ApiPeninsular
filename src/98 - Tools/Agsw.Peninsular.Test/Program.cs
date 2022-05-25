@@ -21,11 +21,12 @@ using Agsw.Peninsular.Data.Movex.Entities;
 using Agsw.Peninsular.Data.Movex.Interfaces;
 using Agsw.Peninsular.Data.Movex.Db2;
 using Agsw.RawMaterials.Data.Interfaces;
+using Agsw.Requirements.Data.Interfaces;
 
 // ReSharper disable UnusedParameter.Local
 // ReSharper disable ClassNeverInstantiated.Global
 
-namespace Agsw.QueryAnalyzer.Data.Backend.Test
+namespace Agsw.Peninsular.Data.Backend.Test
 {
 	internal class Program
 	{
@@ -37,13 +38,23 @@ namespace Agsw.QueryAnalyzer.Data.Backend.Test
 			//var _dalConnection = Core.Injector.New<IDalConnection>();
 			//var connections = _dalConnection.GetAll();
 
-			var RawMaterialsRegister = Core.Injector.New<IDalRegister>("RawMaterials");
-			RawMaterialsRegister.Register();
-			var _dalZebraUser = Core.Injector.New<IDalZebraUser>();
-			var zebraUser = _dalZebraUser.GetByAccount("MMM");
+			//var RawMaterialsRegister = Core.Injector.New<IDalRegister>("RawMaterials");
+			//RawMaterialsRegister.Register();
+			//var _dalZebraUser = Core.Injector.New<IDalZebraUser>();
+			//var zebraUser = _dalZebraUser.GetByAccount("MMM");
+
+			var RequirementsRegister = Core.Injector.New<IDalRegister>("Requirements");
+			RequirementsRegister.Register();
+
+			var _dalList = Core.Injector.New<IDalList>();
+			var _dalListValue = Core.Injector.New<IDalListValue>();
+
+			var lists = _dalList.GetAll().ToList();
+			var listValues = _dalListValue.GetByListId(lists[0].ListId);
 
 			var test5 = string.Empty;
 
+			
 			//IDalOXCNTR dalOXCNTR = new DalOXCNTR();
 			//IDalOXHEAD dalOXHEAD = new DalOXHEAD();
 			//IDalOOLINE dalOXLINE = new DalOXLINE();

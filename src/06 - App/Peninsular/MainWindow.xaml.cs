@@ -110,7 +110,7 @@ namespace Peninsular
 		private void RbPickings_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
 			RbPickings.Cursor = Cursors.Wait;
-			var tabItem = Vmd.ExistTab("Groups");
+			var tabItem = Vmd.ExistTab("Pickings");
 			if (tabItem == null)
 			{
 				var pickings = new Pickings(_user);
@@ -121,6 +121,21 @@ namespace Peninsular
 				ActionTabs.SelectedItem = tabItem;
 			RbPickings.Cursor = Cursors.Hand;
 		}
+		private void RbExtensionList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+			RbExtensionList.Cursor = Cursors.Wait;
+			var tabItem = Vmd.ExistTab("ExtensionList");
+			if (tabItem == null)
+			{
+				var lists = new Peninsular.UserControls.Requirements.Lists();
+				lists.EhOpacity += Window_Opacity;
+				ActionTabs.SelectedItem = Vmd.Populate(false, "ExtensionList", "Listas", lists);
+			}
+			else
+				ActionTabs.SelectedItem = tabItem;
+			RbExtensionList.Cursor = Cursors.Hand;
+		}
+
 		private void RbQueries_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
 			//RbQueries.Cursor = Cursors.Wait;

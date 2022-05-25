@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Configurations>Debug;Release;TeamCity</Configurations>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TWCore.Data" Version="2.1.181-beta5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\03 - Models\Agsw.Peninsular.Models.Enums\Agsw.Peninsular.Models.Enums.csproj" />
+  </ItemGroup>
+
+</Project>

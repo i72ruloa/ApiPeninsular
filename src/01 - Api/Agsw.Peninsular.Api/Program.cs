@@ -45,8 +45,11 @@ namespace Agsw.Peninsular.Api
 			var backendRegister = Core.Injector.New<IDalRegister>("Backend");
 			backendRegister.Register();
 
-			var RawMaterialsRegister = Core.Injector.New<IDalRegister>("RawMaterials");
-			RawMaterialsRegister.Register();
+			var rawMaterialsRegister = Core.Injector.New<IDalRegister>("RawMaterials");
+			rawMaterialsRegister.Register();
+
+			var requirementsRegister = Core.Injector.New<IDalRegister>("Requirements");
+			requirementsRegister.Register();
 
 			//var storage = Core.Injector.New<IStorage>();
 			//Core.Log.Storages.Add(new NotepadLogStorage());

@@ -116,3 +116,5 @@ UpgradeLog*.XML
 logs/
 traces/
 /data/
+
+/src/06 - App/Peninsular/Config.xml

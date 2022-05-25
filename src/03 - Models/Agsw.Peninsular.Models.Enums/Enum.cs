@@ -147,4 +147,13 @@ namespace Agsw.Peninsular.Models.Enums
 		Assigned = 2,
 		Completed = 3
 	}
+
+
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum RequirementsExtensionType
+	{
+		Single = 0,
+		Multiple = 1
+	}
 }

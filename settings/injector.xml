@@ -51,6 +51,7 @@
 			<Interface Type="TWCore.Data.IDalRegister, TWCore.Data">
 				<Class Name="Backend" Type="Agsw.Peninsular.Data.SqlServer.BackendDbDalRegister, Agsw.Peninsular.Data.SqlServer" />
 				<Class Name="RawMaterials" Type="Agsw.RawMaterials.Data.SqlServer.RawMaterialsDbDalRegister, Agsw.RawMaterials.Data.SqlServer" />
+				<Class Name="Requirements" Type="Agsw.Requirements.Data.SqlServer.RequirementsDbDalRegister, Agsw.Requirements.Data.SqlServer" />
 			</Interface>
 
 			<Interface Type="Agsw.Peninsular.Api.Common.Server.Configuration.IApiConfigurationLoader, Agsw.Peninsular.Api.Common.Server">
@@ -82,7 +83,6 @@
 			<!--DAL Register-->
 			<Interface Type="TWCore.Data.IDalRegister, TWCore.Data">
 				<Class Name="Backend" Type="Agsw.Peninsular.Data.SqlServer.BackendDbDalRegister, Agsw.Peninsular.Data.SqlServer" />
-				<Class Name="RawMaterials" Type="Agsw.RawMaterials.Data.SqlServer.RawMaterialsDbDalRegister, Agsw.RawMaterials.Data.SqlServer" />
 			</Interface>
 
 			<Interface Type="Agsw.Peninsular.Storages.IStorage, Agsw.Peninsular.Storages">
