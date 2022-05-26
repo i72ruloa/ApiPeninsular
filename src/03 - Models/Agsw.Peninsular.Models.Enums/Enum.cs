@@ -151,9 +151,19 @@ namespace Agsw.Peninsular.Models.Enums
 
 	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
 	[JsonConverter(typeof(JsonStringEnumConverter))]
-	public enum RequirementsExtensionType
+	public enum RequirementsExtensionSelection
 	{
 		Single = 0,
 		Multiple = 1
+	}
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum RequirementsExtensionType
+	{
+		List = 0,
+		String = 1,
+		Integer = 2,
+		IntegerRange = 3,
+		Decimal = 4
 	}
 }

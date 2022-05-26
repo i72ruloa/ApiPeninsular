@@ -13,8 +13,8 @@ namespace Agsw.Requirements.Data.Entities
 	public class Extension : Audit
     {
         public Guid ExtensionId { get; set; }
-        public int Sequence { get; set; }
         public string Name { get; set; }
+        public RequirementsExtensionSelection Selection { get; set; }
         public RequirementsExtensionType Type { get; set; }
         public List List { get; set; }
         public int StringLenght { get; set; }
@@ -25,11 +25,6 @@ namespace Agsw.Requirements.Data.Entities
         public decimal DecimalMin { get; set; }
         public decimal DecimalMax { get; set; }
         public int DecimalPlaces { get; set; }
-        public string DateFromMin { get; set; }
-        public string DateFromMax { get; set; }
-        public string DateToMin { get; set; }
-        public string DateToMax { get; set; }
-        public string DateFormat { get; set; }
         public string DefaultValue1 { get; set; }
         public string DefaultValue2 { get; set; }
     }

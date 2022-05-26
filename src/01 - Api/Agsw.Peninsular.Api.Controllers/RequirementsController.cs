@@ -12,6 +12,7 @@ using Agsw.Peninsular.Api.Common.Server.Controllers;
 using Agsw.Peninsular.Api.Common.Server;
 using Agsw.Peninsular.Models.Requirements;
 using Extensions = Agsw.Peninsular.Business.Requirements.Extensions;
+using Agsw.Peninsular.Business.Requirements;
 
 namespace Agsw.Peninsular.Api.Controllers
 {
@@ -49,6 +50,23 @@ namespace Agsw.Peninsular.Api.Controllers
 
 		#region Request/Response methods
 		/// <summary>
+		/// Post Customer Get All request
+		/// </summary>
+		/// <param name="customerGetAllRQ">Customer Get All Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Customer Get All api response</returns>
+		[HttpPost("requirements/customersgetall")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<CustomerGetAllRS>), 200)]
+		public CustomerGetAllRS CustomerGetAll([FromBody] CustomerGetAllRQ customerGetAllRQ, CancellationToken cancellationToken)
+		{
+			var customers = new Customers();
+			return customers.CustomerGetAllAsync(customerGetAllRQ).WaitAndResults();
+		}
+
+
+		/// <summary>
 		/// Post List Get All request
 		/// </summary>
 		/// <param name="listGetAllRQ">List Get All Api request model</param>
@@ -60,8 +78,8 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListGetAllRS>), 200)]
 		public ListGetAllRS ListGetAll([FromBody] ListGetAllRQ listGetAllRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ListGetAllAsync(listGetAllRQ).WaitAndResults();
+			var lists = new Lists();
+			return lists.ListGetAllAsync(listGetAllRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -76,8 +94,8 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListGetByIdRS>), 200)]
 		public ListGetByIdRS ListsetById([FromBody] ListGetByIdRQ listGetByIdRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ListGetByIdAsync(listGetByIdRQ).WaitAndResults();
+			var lists = new Lists();
+			return lists.ListGetByIdAsync(listGetByIdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -92,8 +110,8 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListAddRS>), 200)]
 		public ListAddRS ListNew([FromBody] ListAddRQ listAddRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ListNewAsync(listAddRQ).WaitAndResults();
+			var lists = new Lists();
+			return lists.ListNewAsync(listAddRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -108,8 +126,8 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListUpdRS>), 200)]
 		public ListUpdRS ListUpd([FromBody] ListUpdRQ listUpdRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ListUpdAsync(listUpdRQ).WaitAndResults();
+			var lists = new Lists();
+			return lists.ListUpdAsync(listUpdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -124,8 +142,8 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListDelRS>), 200)]
 		public ListDelRS ListDel([FromBody] ListDelRQ listDelRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ListDelAsync(listDelRQ).WaitAndResults();
+			var lists = new Lists();
+			return lists.ListDelAsync(listDelRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -140,8 +158,8 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListValueGetByIdRS>), 200)]
 		public ListValueGetByIdRS ListValueGetById([FromBody] ListValueGetByIdRQ listValueGetByIdRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ListValueGetByIdAsync(listValueGetByIdRQ).WaitAndResults();
+			var lists = new Lists();
+			return lists.ListValueGetByIdAsync(listValueGetByIdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -156,8 +174,8 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListValueGetByIdRS>), 200)]
 		public ListValueUpdRS ListValueUpd([FromBody] ListValueUpdRQ listValueUpdRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ListValueUpdAsync(listValueUpdRQ).WaitAndResults();
+			var lists = new Lists();
+			return lists.ListValueUpdAsync(listValueUpdRQ).WaitAndResults();
 		}
 
 
@@ -239,6 +257,87 @@ namespace Agsw.Peninsular.Api.Controllers
 		{
 			var extensions = new Extensions();
 			return extensions.ExtensionDelAsync(extensionDelRQ).WaitAndResults();
+		}
+
+
+		/// <summary>
+		/// Post Configuration Get By Customer request
+		/// </summary>
+		/// <param name="configurationGetByCustomerRQ">Configuration Get By Customer Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Configuration Get By Customer api response</returns>
+		[HttpPost("requirements/configurationsgetbycustomer")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<ConfigurationGetByCustomerRS>), 200)]
+		public ConfigurationGetByCustomerRS ConfigurationGetByCustomer([FromBody] ConfigurationGetByCustomerRQ configurationGetByCustomerRQ, CancellationToken cancellationToken)
+		{
+			var configurations = new Configurations();
+			return configurations.ConfigurationGetByCustomerAsync(configurationGetByCustomerRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Configuration Get ById request
+		/// </summary>
+		/// <param name="configurationGetByIdRQ">Configuration Get ById Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Configuration Get ById api response</returns>
+		[HttpPost("requirements/configurationsgetbyid")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<ConfigurationGetByIdRS>), 200)]
+		public ConfigurationGetByIdRS ConfigurationGetById([FromBody] ConfigurationGetByIdRQ configurationGetByIdRQ, CancellationToken cancellationToken)
+		{
+			var configurations = new Configurations();
+			return configurations.ConfigurationGetByIdAsync(configurationGetByIdRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Configuration Add request
+		/// </summary>
+		/// <param name="configurationAddRQ">Configuration Add Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Configuration Add api response</returns>
+		[HttpPost("requirements/configurationsadd")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<ConfigurationAddRS>), 200)]
+		public ConfigurationAddRS ConfigurationNew([FromBody] ConfigurationAddRQ configurationAddRQ, CancellationToken cancellationToken)
+		{
+			var configurations = new Configurations();
+			return configurations.ConfigurationAddAsync(configurationAddRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Configuration Upd request
+		/// </summary>
+		/// <param name="configurationUpdRQ">Configuration Upd Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Configuration Upd api response</returns>
+		[HttpPost("requirements/configurationsupd")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<ConfigurationUpdRS>), 200)]
+		public ConfigurationUpdRS ConfigurationUpd([FromBody] ConfigurationUpdRQ configurationUpdRQ, CancellationToken cancellationToken)
+		{
+			var configurations = new Configurations();
+			return configurations.ConfigurationUpdAsync(configurationUpdRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Configuration Del request
+		/// </summary>
+		/// <param name="configurationDelRQ">Configuration Del Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Configuration Del api response</returns>
+		[HttpPost("requirements/configurationsdel")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<ConfigurationDelRS>), 200)]
+		public ConfigurationDelRS ConfigurationDel([FromBody] ConfigurationDelRQ configurationDelRQ, CancellationToken cancellationToken)
+		{
+			var configurations = new Configurations();
+			return configurations.ConfigurationDelAsync(configurationDelRQ).WaitAndResults();
 		}
 		#endregion
 	}

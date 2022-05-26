@@ -67,10 +67,10 @@ namespace Agsw.Requirements.Data.SqlServer
 			var param = new Dictionary<string, object>
 			{
 				["@ExtensionId"] = entity.ExtensionId,
-				["@Sequence"] = entity.Sequence,
 				["@Name"] = entity.Name,
+				["@Selection"] = entity.Selection,
 				["@Type"] = entity.Type,
-				["@ListId"] = entity.List.ListId,
+				["@ListId"] = entity.List.ListId != Guid.Empty ? entity.List.ListId : (Guid?)null,
 				["@StringLenght"] = entity.StringLenght,
 				["@IntegerFromMin"] = entity.IntegerFromMin,
 				["@IntegerFromMax"] = entity.IntegerFromMax,
@@ -79,11 +79,6 @@ namespace Agsw.Requirements.Data.SqlServer
 				["@DecimalMin"] = entity.DecimalMin,
 				["@DecimalMax"] = entity.DecimalMax,
 				["@DecimalPlaces"] = entity.DecimalPlaces,
-				["@DateFromMin"] = entity.DateFromMin,
-				["@DateFromMax"] = entity.DateFromMax,
-				["@DateToMin"] = entity.DateToMin,
-				["@DateToMax"] = entity.DateToMax,
-				["@DateFormat"] = entity.DateFormat,
 				["@DefaultValue1"] = entity.DefaultValue1,
 				["@DefaultValue2"] = entity.DefaultValue2
 			};

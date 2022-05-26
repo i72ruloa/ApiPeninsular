@@ -19,11 +19,11 @@ namespace Agsw.Peninsular.Models.Requirements
 		[XmlAttribute, DataMember(Name = "extensionId", EmitDefaultValue = false)]
 		public Guid ExtensionId { get; set; }
 
-		[XmlAttribute, DataMember(Name = "sequence", EmitDefaultValue = false)]
-		public int Sequence { get; set; }
-
 		[XmlAttribute, DataMember(Name = "name", EmitDefaultValue = false)]
 		public string Name { get; set; }
+
+		[XmlAttribute, DataMember(Name = "selection", EmitDefaultValue = false)]
+		public RequirementsExtensionSelection Selection { get; set; }
 
 		[XmlAttribute, DataMember(Name = "type", EmitDefaultValue = false)]
 		public RequirementsExtensionType Type { get; set; }
@@ -54,21 +54,6 @@ namespace Agsw.Peninsular.Models.Requirements
 
 		[XmlAttribute, DataMember(Name = "decimalPlaces", EmitDefaultValue = false)]
 		public int DecimalPlaces { get; set; }
-
-		[XmlAttribute, DataMember(Name = "dateFromMin", EmitDefaultValue = false)]
-		public string DateFromMin { get; set; }
-
-		[XmlAttribute, DataMember(Name = "dateFromMax", EmitDefaultValue = false)]
-		public string DateFromMax { get; set; }
-
-		[XmlAttribute, DataMember(Name = "dateToMin", EmitDefaultValue = false)]
-		public string DateToMin { get; set; }
-
-		[XmlAttribute, DataMember(Name = "dateToMax", EmitDefaultValue = false)]
-		public string DateToMax { get; set; }
-
-		[XmlAttribute, DataMember(Name = "dateFormat", EmitDefaultValue = false)]
-		public string DateFormat { get; set; }
 
 		[XmlAttribute, DataMember(Name = "defaultValue1", EmitDefaultValue = false)]
 		public string DefaultValue1 { get; set; }

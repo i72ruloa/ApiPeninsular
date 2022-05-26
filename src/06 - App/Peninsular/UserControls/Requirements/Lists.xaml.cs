@@ -26,7 +26,6 @@ namespace Peninsular.UserControls.Requirements
 		public delegate void EventHandler(Object sender, object e);
 		public event EventHandler EhOpacity;
 
-
 		private Agsw.Peninsular.Models.Requirements.List _list = null;
 		private ListValueItem _listValue = null;
 		private List<ListValueItem> _listValues = null;
@@ -140,6 +139,7 @@ namespace Peninsular.UserControls.Requirements
 		{
 			_isListNew = true;
 			_isListChanged = false;
+			TbValues.Visibility = Visibility.Collapsed;
 			_list = new Agsw.Peninsular.Models.Requirements.List
 			{
 				ListId = Guid.NewGuid(),
@@ -152,6 +152,7 @@ namespace Peninsular.UserControls.Requirements
 		{
 			_isListNew = false;
 			_isListChanged = false;
+			TbValues.Visibility = Visibility.Visible;
 			if (LvLists.SelectedItems.Count > 0)
 			{
 				this.Cursor = Cursors.Wait;
@@ -298,6 +299,7 @@ namespace Peninsular.UserControls.Requirements
 			}
 
 			_isListNew = false;
+			TbValues.Visibility = Visibility.Visible;
 			_isListChanged = true;
 			this.Cursor = Cursors.Arrow;
 		}

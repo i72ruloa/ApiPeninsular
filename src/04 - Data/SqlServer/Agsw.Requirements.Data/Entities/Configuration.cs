@@ -1,0 +1,20 @@
+﻿/*
+Copyright (C) Avant-Garde Software, S.L. - All Rights Reserved
+
+Unauthorized copying of this file, via any medium is strictly prohibited
+Proprietary and confidential
+*/
+
+using System;
+
+namespace Agsw.Requirements.Data.Entities
+{
+	public class Configuration : Audit
+    {
+        public Guid ConfigurationId { get; set; }
+        public int Customer { get; set; }
+        public string Item { get; set; }
+        public string Transport { get; set; }
+        public Extension Extension { get; set; }
+    }
+}

@@ -32,7 +32,7 @@ namespace Peninsular
 		{
 			InitializeComponent();
 
-			this.Title = "Peninsular - v1.00";
+			this.Title = "Peninsular - v2.00";
 
 			Container.Visibility = Visibility.Collapsed;
 
@@ -115,7 +115,7 @@ namespace Peninsular
 			{
 				var pickings = new Pickings(_user);
 				pickings.EhOpacity += Window_Opacity;
-				ActionTabs.SelectedItem = Vmd.Populate(false, "Pickings", "Pickings", pickings);
+				ActionTabs.SelectedItem = Vmd.Populate(false, "Pickings", "Comprobación", pickings);
 			}
 			else
 				ActionTabs.SelectedItem = tabItem;
@@ -127,13 +127,42 @@ namespace Peninsular
 			var tabItem = Vmd.ExistTab("ExtensionList");
 			if (tabItem == null)
 			{
-				var lists = new Peninsular.UserControls.Requirements.Lists();
+				var lists = new UserControls.Requirements.Lists();
 				lists.EhOpacity += Window_Opacity;
 				ActionTabs.SelectedItem = Vmd.Populate(false, "ExtensionList", "Listas", lists);
 			}
 			else
 				ActionTabs.SelectedItem = tabItem;
 			RbExtensionList.Cursor = Cursors.Hand;
+		}
+
+		private void RbExtensionExt_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+			RbExtensionExt.Cursor = Cursors.Wait;
+			var tabItem = Vmd.ExistTab("ExtensionExt");
+			if (tabItem == null)
+			{
+				var extensions = new UserControls.Requirements.Extensions();
+				extensions.EhOpacity += Window_Opacity;
+				ActionTabs.SelectedItem = Vmd.Populate(false, "ExtensionExt", "Extensiones", extensions);
+			}
+			else
+				ActionTabs.SelectedItem = tabItem;
+			RbExtensionExt.Cursor = Cursors.Hand;
+		}
+		private void RbExtensionConfig_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+			RbExtensionConfig.Cursor = Cursors.Wait;
+			var tabItem = Vmd.ExistTab("ExtensionConfig");
+			if (tabItem == null)
+			{
+				var configurations = new UserControls.Requirements.Configurations();
+				configurations.EhOpacity += Window_Opacity;
+				ActionTabs.SelectedItem = Vmd.Populate(false, "ExtensionConfig", "Configuración", configurations);
+			}
+			else
+				ActionTabs.SelectedItem = tabItem;
+			RbExtensionConfig.Cursor = Cursors.Hand;
 		}
 
 		private void RbQueries_MouseDoubleClick(object sender, MouseButtonEventArgs e)
