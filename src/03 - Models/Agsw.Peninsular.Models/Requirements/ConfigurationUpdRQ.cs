@@ -28,6 +28,9 @@ namespace Agsw.Peninsular.Models.Requirements
 		[XmlAttribute, DataMember(Name = "transport", EmitDefaultValue = false)]
 		public string Transport { get; set; }
 
+		[XmlAttribute, DataMember(Name = "order", EmitDefaultValue = false)]
+		public string Order { get; set; }
+
 		[XmlAttribute, DataMember(Name = "extensionId", EmitDefaultValue = false)]
 		public Guid ExtensionId { get; set; }
 	}

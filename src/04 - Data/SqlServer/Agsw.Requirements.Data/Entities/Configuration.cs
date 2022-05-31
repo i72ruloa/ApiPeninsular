@@ -13,8 +13,9 @@ namespace Agsw.Requirements.Data.Entities
     {
         public Guid ConfigurationId { get; set; }
         public int Customer { get; set; }
-        public string Item { get; set; }
+        public Item Item { get; set; }
         public string Transport { get; set; }
+        public string Order { get; set; }
         public Extension Extension { get; set; }
     }
 }

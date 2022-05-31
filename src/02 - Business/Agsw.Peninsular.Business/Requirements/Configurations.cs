@@ -48,15 +48,19 @@ namespace Agsw.Peninsular.Business.Requirements
 				try
 				{
 					#region Mapping fields
-					foreach (var configuration in await _dalConfiguration.GetAllAsync().ConfigureAwait(false))
+					foreach (var configuration in await _dalConfiguration.GetByCustomerAsync(configurationGetByCustomerRQ.Customer).ConfigureAwait(false))
 					{
 						configurationGetByCustomerRS.Configurations.Add(new Configuration
 						{
 							ConfigurationId = configuration.ConfigurationId,
 							Customer = configuration.Customer,
-							Item = configuration.Item,
+							Item = configuration.Item.Articulo,
+							ItemName = configuration.Item.Nombre,
+							ItemDescription = configuration.Item.Descripcion,
 							Transport = configuration.Transport,
-							ExtensionId = configuration.Extension.ExtensionId
+							Order = configuration.Order,
+							ExtensionId = configuration.Extension.ExtensionId,
+							ExtensionName = configuration.Extension.Name
 						});
 					}
 					#endregion
@@ -110,9 +114,13 @@ namespace Agsw.Peninsular.Business.Requirements
 					{
 						ConfigurationId = configuration.ConfigurationId,
 						Customer = configuration.Customer,
-						Item = configuration.Item,
+						Item = configuration.Item.Articulo,
+						ItemName = configuration.Item.Nombre,
+						ItemDescription = configuration.Item.Descripcion,
 						Transport = configuration.Transport,
-						ExtensionId = configuration.Extension.ExtensionId
+						Order = configuration.Order,
+						ExtensionId = configuration.Extension.ExtensionId,
+						ExtensionName = configuration.Extension.Name
 					};
 					#endregion
 
@@ -155,8 +163,9 @@ namespace Agsw.Peninsular.Business.Requirements
 					{
 						ConfigurationId = Factory.NewGuid(true),
 						Customer = configurationAddRQ.Customer,
-						Item = configurationAddRQ.Item,
+						Item = new Agsw.Requirements.Data.Entities.Item { Articulo = configurationAddRQ.Item },
 						Transport = configurationAddRQ.Transport,
+						Order = configurationAddRQ.Order,
 						Extension = new Agsw.Requirements.Data.Entities.Extension { ExtensionId = configurationAddRQ.ExtensionId }
 					};
 					var ret = await _dalConfiguration.InsertAsync(configuration, "SYSTEM").ConfigureAwait(false);
@@ -215,8 +224,9 @@ namespace Agsw.Peninsular.Business.Requirements
 					}
 
 					configuration.Customer = configurationUpdRQ.Customer;
-					configuration.Item = configurationUpdRQ.Item;
+					configuration.Item = new Agsw.Requirements.Data.Entities.Item { Articulo = configurationUpdRQ.Item };
 					configuration.Transport = configurationUpdRQ.Transport;
+					configuration.Order = configurationUpdRQ.Order;
 					configuration.Extension = new Agsw.Requirements.Data.Entities.Extension { ExtensionId = configurationUpdRQ.ExtensionId };
 
 					var ret = await _dalConfiguration.UpdateAsync(configuration, "SYSTEM").ConfigureAwait(false);

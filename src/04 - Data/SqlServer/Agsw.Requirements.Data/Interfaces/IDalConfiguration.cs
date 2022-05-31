@@ -16,6 +16,7 @@ namespace Agsw.Requirements.Data.Interfaces
 	{
 		#region Sync Methods
 		IEnumerable<Configuration> GetAll();
+		IEnumerable<Configuration> GetByCustomer(int customer);
 		Configuration GetByConfigurationId(Guid configurationId);
 		int Insert(Configuration entity, string user);
 		int Update(Configuration entity, string user);
@@ -24,6 +25,7 @@ namespace Agsw.Requirements.Data.Interfaces
 
 		#region Async Methods
 		Task<IEnumerable<Configuration>> GetAllAsync();
+		Task<IEnumerable<Configuration>> GetByCustomerAsync(int customer);
 		Task<Configuration> GetByConfigurationIdAsync(Guid configurationId);
 		Task<int> InsertAsync(Configuration entity, string user);
 		Task<int> UpdateAsync(Configuration entity, string user);

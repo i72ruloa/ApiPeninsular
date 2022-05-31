@@ -65,6 +65,22 @@ namespace Agsw.Peninsular.Api.Controllers
 			return customers.CustomerGetAllAsync(customerGetAllRQ).WaitAndResults();
 		}
 
+		/// <summary>
+		/// Post Item Get All request
+		/// </summary>
+		/// <param name="itemGetAllRQ">Item Get All Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Item Get All api response</returns>
+		[HttpPost("requirements/itemsgetall")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<ItemGetAllRS>), 200)]
+		public ItemGetAllRS ItemCustomerGetAll([FromBody] ItemGetAllRQ itemGetAllRQ, CancellationToken cancellationToken)
+		{
+			var items = new Items();
+			return items.ItemGetAllAsync(itemGetAllRQ).WaitAndResults();
+		}
+
 
 		/// <summary>
 		/// Post List Get All request

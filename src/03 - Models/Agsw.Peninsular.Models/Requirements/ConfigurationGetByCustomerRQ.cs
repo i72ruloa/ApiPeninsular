@@ -16,6 +16,6 @@ namespace Agsw.Peninsular.Models.Requirements
 	public class ConfigurationGetByCustomerRQ
 	{
 		[XmlAttribute, DataMember(Name = "customer", EmitDefaultValue = false)]
-		public string Customer { get; set; }
+		public int Customer { get; set; }
 	}
 }

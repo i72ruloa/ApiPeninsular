@@ -1,30 +1,24 @@
-﻿using Agsw.Peninsular.Models.Enums;
-using Agsw.Peninsular.Models.Requirements;
-using Peninsular.Api.Client.Api.Requirements;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using Agsw.Peninsular.Models.Enums;
+using Agsw.Peninsular.Models.Requirements;
+using Peninsular.Api.Client.Api.Requirements;
 
 namespace Peninsular.Windows
 {
 	/// <summary>
-	/// Lógica de interacción para Customer.xaml
+	/// Lógica de interacción para Customers.xaml
 	/// </summary>
-	public partial class Customer : Window
+	public partial class Customers : Window
 	{
-		private Agsw.Peninsular.Models.Requirements.Customer _customer;
-		private List<Agsw.Peninsular.Models.Requirements.Customer> _customers;
+		private Customer _customer;
+		private List<Customer> _customers;
 
-		public Customer()
+		public Customers()
 		{
 			InitializeComponent();
 			this.Owner = App.Current.MainWindow;
@@ -45,7 +39,7 @@ namespace Peninsular.Windows
 		private void LvCustomerRefresh()
 		{
 			this.Cursor = Cursors.Wait;
-			List<Agsw.Peninsular.Models.Requirements.Customer> customers = null;
+			List<Customer> customers = null;
 			if (string.IsNullOrWhiteSpace(TbSearch.Text))
 				customers = _customers;
 			else
@@ -78,10 +72,15 @@ namespace Peninsular.Windows
 				BtOk_Click(BtOk, new RoutedEventArgs());
 		}
 
+		private void BtAll_Click(object sender, RoutedEventArgs e)
+		{
+			_customer = new Customer { MovexId = 0 };
+			this.Close();
+		}
 		private void BtOk_Click(object sender, RoutedEventArgs e)
 		{
 			if (LvCustomers.SelectedItems.Count > 0)
-				_customer = (Agsw.Peninsular.Models.Requirements.Customer)LvCustomers.SelectedItem;
+				_customer = (Customer)LvCustomers.SelectedItem;
 			this.Close();
 		}
 		private void BtCancel_Click(object sender, RoutedEventArgs e)
@@ -90,11 +89,12 @@ namespace Peninsular.Windows
 			this.Close();
 		}
 
-		public static Agsw.Peninsular.Models.Requirements.Customer ShowWindow()
+		public static Customer ShowWindow()
 		{
-			var window = new Customer();
+			var window = new Customers();
 			window.ShowDialog();
 			return window._customer;
 		}
+
 	}
 }

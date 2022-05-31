@@ -21,6 +21,9 @@ namespace Agsw.Requirements.Data.SqlServer
 		public IEnumerable<Configuration> GetAll()
 			=> Data.SelectElements("sp_CONFIGURATIONS_GetAll", FillEntity);
 
+		public IEnumerable<Configuration> GetByCustomer(int customer)
+			=> Data.SelectElements("sp_CONFIGURATIONS_GetByCustomer", new { Customer = customer }, FillEntity);
+
 		public Configuration GetByConfigurationId(Guid configurationId)
 			=> Data.SelectElement("sp_CONFIGURATIONS_GetByConfigurationId", new { ConfigurationId = configurationId }, FillEntity);
 
@@ -37,6 +40,9 @@ namespace Agsw.Requirements.Data.SqlServer
 		#region Async Methods
 		public Task<IEnumerable<Configuration>> GetAllAsync()
 			=> DataAsync.SelectElementsAsync("sp_CONFIGURATIONS_GetAll", FillEntity);
+
+		public Task<IEnumerable<Configuration>> GetByCustomerAsync(int customer)
+			=> DataAsync.SelectElementsAsync("sp_CONFIGURATIONS_GetByCustomer", new { Customer = customer }, FillEntity);
 
 		public Task<Configuration> GetByConfigurationIdAsync(Guid configurationId)
 			=> DataAsync.SelectElementAsync("sp_CONFIGURATIONS_GetByConfigurationId", new { ConfigurationId = configurationId }, FillEntity);
@@ -55,6 +61,7 @@ namespace Agsw.Requirements.Data.SqlServer
 		private static Configuration FillEntity(EntityBinder binder, object[] rowValues)
 		{
 			var configuration = binder.Bind<Configuration>(rowValues);
+			configuration.Item = binder.Bind<Item>(rowValues, "ITEMS_%");
 			configuration.Extension = binder.Bind<Extension>(rowValues, "EXTENSIONS_%");
 			return configuration;
 		}
@@ -68,8 +75,9 @@ namespace Agsw.Requirements.Data.SqlServer
 			{
 				["@ConfigurationId"] = entity.ConfigurationId,
 				["@Customer"] = entity.Customer,
-				["@Item"] = entity.Item,
-				["@TTransportype"] = entity.Transport,
+				["@Item"] = entity.Item.Articulo,
+				["@Transport"] = entity.Transport,
+				["@Order"] = entity.Order,
 				["@ExtensionId"] = entity.Extension.ExtensionId
 			};
 

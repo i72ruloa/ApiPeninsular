@@ -1,0 +1,48 @@
+﻿<Window x:Class="Peninsular.Windows.Customers"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Peninsular.Windows"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" xmlns:vsc="clr-namespace:Peninsular.Controls" xmlns:vsc1="clr-namespace:Peninsular.Controls"
+        mc:Ignorable="d"
+        Title="Clientes" Height="690" Width="1020" WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+        <TextBox  Grid.Row="0" x:Name="TbSearch" materialDesign:HintAssist.Hint="Buscar cliente" TabIndex="0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="20 0 20 0" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" TextChanged="TbSearch_TextChanged"/>
+        <Border Grid.Row="1" Margin="3 0 3 3" BorderThickness="1" BorderBrush="LightGray">
+            <ListView x:Name="LvCustomers" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                          ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                          SelectionChanged="LvCustomers_SelectionChanged" 
+                          MouseDoubleClick="LvCustomers_MouseDoubleClick">
+                <ListView.Resources>
+                    <Style TargetType="{x:Type GridViewColumnHeader}">
+                        <Setter Property="Height" Value="36"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                        <Setter Property="Padding" Value="14 0 0 0"/>
+                    </Style>
+                </ListView.Resources>
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Width="100" DisplayMemberBinding="{Binding MovexId}" Header="Número" />
+                        <GridViewColumn Width="570" DisplayMemberBinding="{Binding Name}" Header="Nombre" />
+                        <GridViewColumn Width="80" DisplayMemberBinding="{Binding Country}" Header="País" />
+                        <GridViewColumn Width="120" DisplayMemberBinding="{Binding Nif}" Header="Nif" />
+                        <GridViewColumn Width="80" DisplayMemberBinding="{Binding Status}" Header="Estado" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="BtAll" TabIndex="2" Content="Todos los clientes" Height="36" Width="160" FontSize="14" Click="BtAll_Click"/>
+            <Button x:Name="BtOk" TabIndex="2" Content="Aceptar" Margin="15 0 0 0" Height="36" Width="100" FontSize="14" Click="BtOk_Click"/>
+            <Button x:Name="BtCancel" TabIndex="3" Content="Cancelar" Margin="15 0 15 0" Height="36" Width="100" FontSize="14" Click="BtCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

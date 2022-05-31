@@ -43,7 +43,7 @@
                                 <GridViewColumn Width="500" DisplayMemberBinding="{Binding Item}" Header="Artículo" />
                                 <GridViewColumn Width="300" DisplayMemberBinding="{Binding Transport}" Header="Transporte" />
                                 <GridViewColumn Width="200" DisplayMemberBinding="{Binding Order}" Header="Pedido" />
-                                <GridViewColumn Width="200" DisplayMemberBinding="{Binding Extension}" Header="Extensión" />
+                                <GridViewColumn Width="300" DisplayMemberBinding="{Binding Extension}" Header="Extensión" />
                             </GridView>
                         </ListView.View>
                     </ListView>
@@ -59,7 +59,14 @@
                     <TabItem x:Name="TbConfiguration" Header="Configuración" Width="100">
                         <StackPanel Grid.Row="0" Orientation="Vertical">
                             <Label Content="Información de configuración" Margin="37 30 0 0" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" FontWeight="DemiBold"/>
-                            <TextBox x:Name="TbConfigurationItem" materialDesign:HintAssist.Hint="Artículo" TabIndex="1" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="40 20 40 0" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" TextChanged="ConfigurationPanel2_TextChanged" KeyDown="ConfigurationPanel2_KeyDown"/>
+                            <StackPanel Grid.Row="0" Margin="40 20 40 0"  Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBox x:Name="TbConfigurationItem" materialDesign:HintAssist.Hint="Artículo" TabIndex="1" Width="140"  VerticalAlignment="Center" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" TextChanged="ConfigurationPanel2_TextChanged" KeyDown="ConfigurationPanel2_KeyDown" LostFocus="TbConfigurationItem_LostFocus"/>
+                                <Label x:Name="LbConfigurationItem" Width="600" FontSize="16" TabIndex="2" VerticalAlignment="Center" Margin="20 15 0 0" />
+                                <Button x:Name="BtConfigurationItem" Content="Seleccionar" VerticalAlignment="Center" TabIndex="3" Margin="20 15 0 0" Click="BtConfigurationItem_Click"/>
+                            </StackPanel>
+                            <ComboBox x:Name="CbConfigurationTransport" materialDesign:HintAssist.Hint="Tipo de transporte" TabIndex="4" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="40 15 40 0" Width="340" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" Cursor="Hand" HorizontalAlignment="Left" SelectionChanged="ConfigurationPanel2_SelectionChanged" KeyDown="ConfigurationPanel2_KeyDown"/>
+                            <TextBox x:Name="TbConfigurationOrder" materialDesign:HintAssist.Hint="Pedido" TabIndex="5" Width="340" Margin="40 15 40 0" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" TextChanged="ConfigurationPanel2_TextChanged" KeyDown="ConfigurationPanel2_KeyDown" LostFocus="TbConfigurationItem_LostFocus"/>
+                            <ComboBox x:Name="CbConfigurationExtension" materialDesign:HintAssist.Hint="Extension" TabIndex="6" DisplayMemberPath="Name" SelectedValuePath="ExtensionId" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="40 15 40 0" Width="340" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" Cursor="Hand" HorizontalAlignment="Left" SelectionChanged="ConfigurationPanel2_SelectionChanged" KeyDown="ConfigurationPanel2_KeyDown"/>
                         </StackPanel>
                     </TabItem>
                 </TabControl>

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -26,9 +27,10 @@ namespace Peninsular.UserControls.Requirements
 		public event EventHandler EhOpacity;
 
 		private Configuration _configuration = null;
-		private Agsw.Peninsular.Models.Requirements.Customer _customer = null;
+		private Customer _customer = null;
 		private bool _isConfigurationNew = false;
 		private bool _isConfigurationChanged = false;
+		private List<Item> _items;
 
 		private readonly RoutedEventHandler ehConfigurationOk;
 		private readonly RoutedEventHandler ehConfigurationCancel;
@@ -41,6 +43,21 @@ namespace Peninsular.UserControls.Requirements
 			ehConfigurationOk = new RoutedEventHandler(BtConfigurationOk_Click);
 			ehConfigurationCancel = new RoutedEventHandler(BtConfigurationCancel_Click);
 			ehConfigurationApply = new RoutedEventHandler(BtConfigurationApply_Click);
+
+			CbConfigurationTransport.Items.Clear();
+			CbConfigurationTransport.Items.Add("Todos los transportes");
+			CbConfigurationTransport.Items.Add("Transporte normal");
+			CbConfigurationTransport.Items.Add("Transporte basculante");
+			CbConfigurationTransport.Items.Add("Contenedor 20 piés");
+			CbConfigurationTransport.Items.Add("Contenedor open top");
+
+			var itemGetAllApi = new ItemGetAllApi();
+			var itemGetAllRQ = new ItemGetAllRQ { };
+			var itemGetAllRS = itemGetAllApi.Post(itemGetAllRQ);
+			if (itemGetAllRS.Status == "Ok" && itemGetAllRS.Response.Status == ResponseStatus.Success)
+				_items = itemGetAllRS.Response.Items;
+			else
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
 
 			ConfigurationDisplayPanel(1);
 		}
@@ -67,29 +84,32 @@ namespace Peninsular.UserControls.Requirements
 		private void LvConfigurationsRefresh(Guid configurationId)
 		{
 			this.Cursor = Cursors.Wait;
-			//var settings = Settings.GetInstance();
-			//var configurationGetAllApi = new ConfigurationGetAllApi();
-			//var configurationGetAllRQ = new ConfigurationGetAllRQ { };
-			//var configurationGetAllRS = configurationGetAllApi.Post(configurationGetAllRQ);
-			//if (configurationGetAllRS.Status == "Ok" && configurationGetAllRS.Response.Status == ResponseStatus.Success)
-			//{
-			//	var items = new List<ConfigurationItem>();
-			//	foreach (var item in configurationGetAllRS.Response.Configurations)
-			//	{
-			//		items.Add(new ConfigurationItem
-			//		{
-			//			ConfigurationId = item.ConfigurationId,
-			//			Name = item.Name
-			//		});
-			//	}
-			//	LvConfigurations.ItemsSource = items;
-			//}
-			//else
-			//{
-			//	MainOpacity(0.5d);
-			//	Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-			//	MainOpacity(1d);
-			//}
+			var settings = Settings.GetInstance();
+			var configurationGetByCustomerApi = new ConfigurationGetByCustomerApi();
+			var configurationGetByCustomerRQ = new ConfigurationGetByCustomerRQ { Customer = _customer != null ? _customer.MovexId : 0 };
+			var configurationGetByCustomerRS = configurationGetByCustomerApi.Post(configurationGetByCustomerRQ);
+			if (configurationGetByCustomerRS.Status == "Ok" && configurationGetByCustomerRS.Response.Status == ResponseStatus.Success)
+			{
+				var items = new List<ConfigurationItem>();
+				foreach (var item in configurationGetByCustomerRS.Response.Configurations)
+				{
+					items.Add(new ConfigurationItem
+					{
+						ConfigurationId = item.ConfigurationId,
+						Item = !string.IsNullOrEmpty(item.Item) ? $"{item.Item } - {item.ItemName}" : "Todos los artículos",
+						Transport = item.Transport,
+						Order = item.Order,
+						Extension = item.ExtensionName
+					});
+				}
+				LvConfigurations.ItemsSource = items;
+			}
+			else
+			{
+				MainOpacity(0.5d);
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				MainOpacity(1d);
+			}
 
 			if (configurationId != Guid.Empty)
 			{
@@ -130,7 +150,10 @@ namespace Peninsular.UserControls.Requirements
 			_configuration = new Configuration
 			{
 				ConfigurationId = Guid.NewGuid(),
-				Customer = 0,
+				Customer = _customer != null ? _customer.MovexId : 0,
+				Item = string.Empty,
+				Transport = "Todos los transportes",
+				ExtensionId = Guid.Empty
 			};
 			ConfigurationLoad();
 			ConfigurationDisplayPanel(2);
@@ -142,22 +165,22 @@ namespace Peninsular.UserControls.Requirements
 			if (LvConfigurations.SelectedItems.Count > 0)
 			{
 				this.Cursor = Cursors.Wait;
-				//var settings = Settings.GetInstance();
-				//var configurationGetByIdApi = new ConfigurationGetByIdApi();
-				//var configurationGetByIdRQ = new ConfigurationGetByIdRQ { ConfigurationId = ((ConfigurationItem)LvConfigurations.SelectedItem).ConfigurationId };
-				//var configurationGetByIdRS = configurationGetByIdApi.Post(configurationGetByIdRQ);
-				//if (configurationGetByIdRS.Status == "Ok" && configurationGetByIdRS.Response.Status == ResponseStatus.Success)
-				//{
-				//	_configuration = configurationGetByIdRS.Response.Configuration;
-				//	ConfigurationLoad();
-				//	ConfigurationDisplayPanel(2);
-				//}
-				//else
-				//{
-				//	MainOpacity(0.5d);
-				//	Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-				//	MainOpacity(1d);
-				//}
+				var settings = Settings.GetInstance();
+				var configurationGetByIdApi = new ConfigurationGetByIdApi();
+				var configurationGetByIdRQ = new ConfigurationGetByIdRQ { ConfigurationId = ((ConfigurationItem)LvConfigurations.SelectedItem).ConfigurationId };
+				var configurationGetByIdRS = configurationGetByIdApi.Post(configurationGetByIdRQ);
+				if (configurationGetByIdRS.Status == "Ok" && configurationGetByIdRS.Response.Status == ResponseStatus.Success)
+				{
+					_configuration = configurationGetByIdRS.Response.Configuration;
+					ConfigurationLoad();
+					ConfigurationDisplayPanel(2);
+				}
+				else
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+					MainOpacity(1d);
+				}
 				this.Cursor = Cursors.Arrow;
 			}
 		}
@@ -165,16 +188,16 @@ namespace Peninsular.UserControls.Requirements
 		{
 			MainOpacity(0.5d);
 			var configuration = (ConfigurationItem)LvConfigurations.SelectedItem;
-			if (Message.ShowWindow($"¿Desea eliminar la extensión {configuration.Name}?", Message.MessageType.YesNo) == Message.MessageReturn.Yes)
+			if (Message.ShowWindow($"¿Desea eliminar la configuración?", Message.MessageType.YesNo) == Message.MessageReturn.Yes)
 			{
-				//var settings = Settings.GetInstance();
-				//var configurationDelApi = new ConfigurationDelApi();
-				//var configurationDelRQ = new ConfigurationDelRQ { ConfigurationId = configuration.ConfigurationId };
-				//var configurationDelRS = configurationDelApi.Post(configurationDelRQ);
-				//if (configurationDelRS.Status == "Ok" && configurationDelRS.Response.Status == ResponseStatus.Success)
-				//	LvConfigurationsRefresh();
-				//else
-				//	Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				var settings = Settings.GetInstance();
+				var configurationDelApi = new ConfigurationDelApi();
+				var configurationDelRQ = new ConfigurationDelRQ { ConfigurationId = configuration.ConfigurationId };
+				var configurationDelRS = configurationDelApi.Post(configurationDelRQ);
+				if (configurationDelRS.Status == "Ok" && configurationDelRS.Response.Status == ResponseStatus.Success)
+					LvConfigurationsRefresh();
+				else
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
 			}
 			MainOpacity(1d);
 		}
@@ -187,13 +210,50 @@ namespace Peninsular.UserControls.Requirements
 		}
 		private void BtConfigurationCustomer_Click(object sender, RoutedEventArgs e)
 		{
-			var customer = Windows.Customer.ShowWindow();
+			var customer = Customers.ShowWindow();
 			if (customer != null)
 			{
-				_customer = customer;
-				LbConfigurationCustomer.Content = $"{_customer.MovexId} - {_customer.Name}";
-				LvConfigurations_SelectionChanged(LvConfigurations, null);
+				if (customer.MovexId == 0)
+				{
+					_customer = null;
+					LbConfigurationCustomer.Content = "Todos los clientes";
+				}
+				else
+				{
+					_customer = customer;
+					LbConfigurationCustomer.Content = $"{_customer.MovexId} - {_customer.Name}";
+				}
+				LvConfigurationsRefresh();
 			}
+		}
+		private void BtConfigurationItem_Click(object sender, RoutedEventArgs e)
+		{
+			var item = Items.ShowWindow();
+			if (item != null)
+			{
+				TbConfigurationItem.Text = item.Articulo;
+				LbConfigurationItem.Content = item.Nombre;
+			}
+		}
+		private void TbConfigurationItem_LostFocus(object sender, RoutedEventArgs e)
+		{
+			if (!string.IsNullOrWhiteSpace(TbConfigurationItem.Text))
+			{
+				TbConfigurationItem.Text.Trim();
+				var item = _items.FirstOrDefault(i => i.Articulo == TbConfigurationItem.Text);
+				if (item != null)
+					LbConfigurationItem.Content = item.Nombre;
+				else
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow($"El artículo {TbConfigurationItem.Text} no existe.", Message.MessageType.Ok);
+					MainOpacity(1d);
+					TbConfigurationItem.Text = string.Empty;
+					LbConfigurationItem.Content = "Todos los artículos";
+				}
+			}
+			else
+				LbConfigurationItem.Content = "Todos los artículos";
 		}
 
 		private void BtConfigurationOk_Click(object sender, RoutedEventArgs e)
@@ -219,13 +279,13 @@ namespace Peninsular.UserControls.Requirements
 
 		private bool ConfigurationCheck()
 		{
-			if (string.IsNullOrEmpty(TbConfigurationItem.Text))
+			if (CbConfigurationExtension.SelectedIndex < 0)
 			{
 				TbConfiguration.IsSelected = true;
 				MainOpacity(0.5d);
-				Message.ShowWindow("El campo descripción es obligatorio.", Message.MessageType.Ok);
+				Message.ShowWindow("Debe de seleccionar una extensión.", Message.MessageType.Ok);
 				MainOpacity(1d);
-				TbConfigurationItem.Focus();
+				CbConfigurationExtension.Focus();
 				return false;
 			}
 
@@ -235,23 +295,38 @@ namespace Peninsular.UserControls.Requirements
 		{
 			var settings = Settings.GetInstance();
 
-			//var listGetAllApi = new ListGetAllApi();
-			//var listGetAllRQ = new ListGetAllRQ { };
-			//var listGetAllRS = listGetAllApi.Post(listGetAllRQ);
-			//if (listGetAllRS.Status == "Ok" && listGetAllRS.Response.Status == ResponseStatus.Success)
-			//	CbConfigurationLists.ItemsSource = listGetAllRS.Response.Lists;
-			//else
-			//{
-			//	MainOpacity(0.5d);
-			//	Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-			//	MainOpacity(1d);
-			//}
+			var extensionGetAllApi = new ExtensionGetAllApi();
+			var extensionGetAllRQ = new ExtensionGetAllRQ { };
+			var extensionGetAllRS = extensionGetAllApi.Post(extensionGetAllRQ);
+			if (extensionGetAllRS.Status == "Ok" && extensionGetAllRS.Response.Status == ResponseStatus.Success)
+				CbConfigurationExtension.ItemsSource = extensionGetAllRS.Response.Extensions;
+			else
+			{
+				MainOpacity(0.5d);
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				MainOpacity(1d);
+			}
 
-			TbConfigurationItem.Text = _configuration.Customer.ToString();
+			if (_configuration.Item != null)
+				TbConfigurationItem.Text = _configuration.Item.Trim();
+			else
+				TbConfigurationItem.Text = String.Empty;
+			var item = _items.FirstOrDefault(i => i.Articulo == TbConfigurationItem.Text);
+			if (item != null)
+				LbConfigurationItem.Content = item.Nombre;
+			else
+				LbConfigurationItem.Content = "Todos los artículos";
+
+			CbConfigurationTransport.Text = _configuration.Transport;
+			TbConfigurationOrder.Text = _configuration.Order;
+			CbConfigurationExtension.SelectedValue = _configuration.ExtensionId;
 		}
 		private void ConfigurationRestore()
 		{
-			//_configuration.Customer = TbConfigurationName.Text;
+			_configuration.Item = TbConfigurationItem.Text;
+			_configuration.Transport = CbConfigurationTransport.Text;
+			_configuration.Order = TbConfigurationOrder.Text;
+			_configuration.ExtensionId = (Guid)CbConfigurationExtension.SelectedValue;
 		}
 		private void ConfigurationSave()
 		{
@@ -262,38 +337,43 @@ namespace Peninsular.UserControls.Requirements
 			var settings = Settings.GetInstance();
 			if (_isConfigurationNew)
 			{
-				//var configurationAddApi = new ConfigurationAddApi();
-				//var configurationAddRQ = new ConfigurationAddRQ
-				//{
-				//	Customer = _configuration.Customer,
-				//};
-				//var configurationAddRS = configurationAddApi.Post(configurationAddRQ);
-				//if (configurationAddRS.Status == "Ok" || configurationAddRS.Response.Status == ResponseStatus.Success)
-				//	_configuration.ConfigurationId = configurationAddRS.Response.ConfigurationId;
-				//else
-				//{
-				//	MainOpacity(0.5d);
-				//	Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-				//	MainOpacity(1d);
-				//}
+				var configurationAddApi = new ConfigurationAddApi();
+				var configurationAddRQ = new ConfigurationAddRQ
+				{
+					Customer = _configuration.Customer,
+					Item = !string.IsNullOrEmpty(_configuration.Item) ? _configuration.Item : null,
+					Transport = _configuration.Transport,
+					Order = _configuration.Order,
+					ExtensionId = _configuration.ExtensionId
+				};
+				var configurationAddRS = configurationAddApi.Post(configurationAddRQ);
+				if (configurationAddRS.Status == "Ok" && configurationAddRS.Response.Status == ResponseStatus.Success)
+					_configuration.ConfigurationId = configurationAddRS.Response.ConfigurationId;
+				else
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+					MainOpacity(1d);
+				}
 			}
 			else
 			{
-				//var configurationUpdApi = new ConfigurationUpdApi();
-				//var configurationUpdRQ = new ConfigurationUpdRQ
-				//{
-				//	ConfigurationId = _configuration.ConfigurationId,
-				//	Customer = _configuration.Customer,
-				//	Item = _configuration.Item,
-				//	Transport = _configuration.Transport,
-				//};
-				//var configurationUpdRS = configurationUpdApi.Post(configurationUpdRQ);
-				//if (configurationUpdRS.Status != "Ok" || configurationUpdRS.Response.Status != ResponseStatus.Success)
-				//{
-				//	MainOpacity(0.5d);
-				//	Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-				//	MainOpacity(1d);
-				//}
+				var configurationUpdApi = new ConfigurationUpdApi();
+				var configurationUpdRQ = new ConfigurationUpdRQ
+				{
+					ConfigurationId = _configuration.ConfigurationId,
+					Customer = _configuration.Customer,
+					Item = !string.IsNullOrEmpty(_configuration.Item) ? _configuration.Item : null,
+					Transport = _configuration.Transport,
+					ExtensionId = _configuration.ExtensionId
+				};
+				var configurationUpdRS = configurationUpdApi.Post(configurationUpdRQ);
+				if (configurationUpdRS.Status != "Ok" || configurationUpdRS.Response.Status != ResponseStatus.Success)
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+					MainOpacity(1d);
+				}
 			}
 
 			_isConfigurationNew = false;
@@ -352,9 +432,10 @@ namespace Peninsular.UserControls.Requirements
 		protected class ConfigurationItem
 		{
 			public Guid ConfigurationId { get; set; }
-			public string Name { get; set; }
-			public string Selection { get; set; }
-			public string Type { get; set; }
+			public string Item { get; set; }
+			public string Transport { get; set; }
+			public string Order { get; set; }
+			public string Extension { get; set; }
 		}
 		#endregion
 	}
