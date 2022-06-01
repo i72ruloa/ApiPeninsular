@@ -28,6 +28,8 @@ namespace Agsw.Peninsular.Business.Requirements
 		#region Field
 		private readonly IDalConfiguration _dalConfiguration = Core.Injector.New<IDalConfiguration>();
 		private readonly IDalRequirement _dalRequirement = Core.Injector.New<IDalRequirement>();
+		private readonly IDalExtension _dalExtension = Core.Injector.New<IDalExtension>();
+		private readonly IDalListValue _dalListValue = Core.Injector.New<IDalListValue>();
 		#endregion
 
 		#region Requirements
@@ -58,12 +60,12 @@ namespace Agsw.Peninsular.Business.Requirements
 						var requirement = RequirementMapping(requirementGetByCustomerRQ.Customer, configuration);
 
 						var checkExist = requirementGetByCustomerRS.Requirements.FirstOrDefault(i => i.Item.Articulo == requirement.Item.Articulo &&
-						                                                                             i.Transport == requirement.Transport &&
-						                                                                             i.Extension.ExtensionId == requirement.Extension.ExtensionId);
+																									 i.Transport == requirement.Transport &&
+																									 i.Extension.ExtensionId == requirement.Extension.ExtensionId);
 						if (checkExist == null)
 							requirementGetByCustomerRS.Requirements.Add(requirement);
 					}
-					
+
 					foreach (var requirement in requirementGetByCustomerRS.Requirements)
 					{
 						foreach (var value in await _dalRequirement.GetByCustomerConfigurationIdAsync(requirementGetByCustomerRQ.Customer, requirement.ConfigurationId).ConfigureAwait(false))
@@ -114,7 +116,19 @@ namespace Agsw.Peninsular.Business.Requirements
 				Extension = new Extension
 				{
 					ExtensionId = configuration.Extension.ExtensionId,
-					Name = configuration.Extension.Name
+					Name = configuration.Extension.Name,
+					Selection = configuration.Extension.Selection,
+					Type = configuration.Extension.Type,
+					StringLenght = configuration.Extension.StringLenght,
+					IntegerFromMin = configuration.Extension.IntegerFromMin,
+					IntegerFromMax = configuration.Extension.IntegerFromMax,
+					IntegerToMin = configuration.Extension.IntegerToMin,
+					IntegerToMax = configuration.Extension.IntegerToMax,
+					DecimalMin = configuration.Extension.DecimalMin,
+					DecimalMax = configuration.Extension.DecimalMax,
+					DecimalPlaces = configuration.Extension.DecimalPlaces,
+					DefaultValue1 = configuration.Extension.DefaultValue1,
+					DefaultValue2 = configuration.Extension.DefaultValue2
 				},
 				Values = new List<RequirementValue>()
 			};
@@ -131,6 +145,7 @@ namespace Agsw.Peninsular.Business.Requirements
 				Status = ResponseStatus.Success,
 				ResponseTime = 0,
 				Messages = new List<Message>(),
+				Extension = new Extension(),
 				Values = new List<RequirementValue>()
 			};
 
@@ -139,6 +154,44 @@ namespace Agsw.Peninsular.Business.Requirements
 				try
 				{
 					#region Mapping fields
+
+					var configuration = await _dalConfiguration.GetByConfigurationIdAsync(requirementGetByCustomerConfigurationIdRQ.ConfigurationId).ConfigureAwait(false);
+					if (configuration == null)
+					{
+						requirementGetByCustomerConfigurationIdRS.Status = ResponseStatus.Error;
+						requirementGetByCustomerConfigurationIdRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"The configuration {requirementGetByCustomerConfigurationIdRQ.ConfigurationId} does not exist." });
+						Core.Log.Warning($"The configuration {requirementGetByCustomerConfigurationIdRQ.ConfigurationId} does not exist.");
+						return requirementGetByCustomerConfigurationIdRS;
+					}
+
+					var extension = await _dalExtension.GetByExtensionIdAsync(configuration.Extension.ExtensionId).ConfigureAwait(false);
+					if (extension == null)
+					{
+						requirementGetByCustomerConfigurationIdRS.Status = ResponseStatus.Error;
+						requirementGetByCustomerConfigurationIdRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"The extension {configuration.Extension.ExtensionId} does not exist." });
+						Core.Log.Warning($"The extension {configuration.Extension.ExtensionId} does not exist.");
+						return requirementGetByCustomerConfigurationIdRS;
+					}
+
+					requirementGetByCustomerConfigurationIdRS.Extension = new Extension
+					{
+						ExtensionId = extension.ExtensionId,
+						Name = extension.Name,
+						Selection = extension.Selection,
+						Type = extension.Type,
+						ListId = extension.List.ListId,
+						StringLenght = extension.StringLenght,
+						IntegerFromMin = extension.IntegerFromMin,
+						IntegerFromMax = extension.IntegerFromMax,
+						IntegerToMin = extension.IntegerToMin,
+						IntegerToMax = extension.IntegerToMax,
+						DecimalMin = extension.DecimalMin,
+						DecimalMax = extension.DecimalMax,
+						DecimalPlaces = extension.DecimalPlaces,
+						DefaultValue1 = extension.DefaultValue1,
+						DefaultValue2 = extension.DefaultValue2
+					};
+
 					foreach (var value in await _dalRequirement.GetByCustomerConfigurationIdAsync(requirementGetByCustomerConfigurationIdRQ.Customer, requirementGetByCustomerConfigurationIdRQ.ConfigurationId).ConfigureAwait(false))
 					{
 						requirementGetByCustomerConfigurationIdRS.Values.Add(new RequirementValue
@@ -147,6 +200,22 @@ namespace Agsw.Peninsular.Business.Requirements
 							Value1 = value.Value1,
 							Value2 = value.Value2
 						});
+					}
+
+					if (extension.List != null && extension.List.ListId != Guid.Empty)
+					{
+						requirementGetByCustomerConfigurationIdRS.ListValues = new List<ListValue>();
+
+						foreach (var value in await _dalListValue.GetByListIdAsync(extension.List.ListId).ConfigureAwait(false))
+						{
+							requirementGetByCustomerConfigurationIdRS.ListValues.Add(new ListValue
+							{
+								ValueId = value.ValueId,
+								Sequence = value.Sequence,
+								Reference = value.Reference,
+								Description = value.Description
+							});
+						}
 					}
 					#endregion
 
@@ -198,8 +267,10 @@ namespace Agsw.Peninsular.Business.Requirements
 					var index = 0;
 					foreach (var value in requirementUpdRQ.Values)
 					{
-						var ret = await _dalRequirement.InsertAsync(new Agsw.Peninsular.Data.Entities.REQ.Requirement
+						var ret = await _dalRequirement.InsertAsync(new Data.Entities.REQ.Requirement
 						{
+							Customer = requirementUpdRQ.Customer,
+							Configuration = new Data.Entities.REQ.Configuration { ConfigurationId = requirementUpdRQ.ConfigurationId },
 							Index = index++,
 							Value1 = value.Value1,
 							Value2 = value.Value2

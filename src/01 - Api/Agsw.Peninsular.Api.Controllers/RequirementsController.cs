@@ -395,7 +395,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		/// <param name="requirementUpdRQ">Requirement Upd Api request model</param>
 		/// <param name="cancellationToken">Cancellation token</param>
 		/// <returns>Requirement Upd api response</returns>
-		[HttpPost("requirements/requirementupd")]
+		[HttpPost("requirements/requirementsupd")]
 		[ApiExplorerSettings(GroupName = "v1")]
 		[FormatFilter]
 		[ProducesResponseType(typeof(ApiResponse<RequirementUpdRS>), 200)]

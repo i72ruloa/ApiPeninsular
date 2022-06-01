@@ -26,7 +26,7 @@ namespace Peninsular.UserControls.Requirements
 		public event EventHandler EhOpacity;
 
 		private Customer _customer = null;
-		private bool _isRequirementChanged = false;
+		private RequirementGetByCustomerConfigurationIdRS _requirement = null;
 
 		private readonly RoutedEventHandler ehRequirementOk;
 		private readonly RoutedEventHandler ehRequirementCancel;
@@ -77,13 +77,23 @@ namespace Peninsular.UserControls.Requirements
 					var items = new List<RequirementItem>();
 					foreach (var item in requirementGetByCustomerRS.Response.Requirements)
 					{
+						var values = string.Empty;
+						foreach (var val in item.Values)
+						{
+							if (string.IsNullOrEmpty(values))
+								values = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+							else
+								values = ", " + FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+						}
+
 						items.Add(new RequirementItem
 						{
 							ConfigurationId = item.ConfigurationId,
 							Item = !string.IsNullOrEmpty(item.Item.Articulo) ? $"{item.Item.Articulo } - {item.Item.Nombre}" : "Todos los artículos",
 							Transport = item.Transport,
 							Order = item.Order,
-							Extension = item.Extension.Name
+							Extension = item.Extension.Name,
+							Values = values
 						});
 					}
 					LvRequirements.ItemsSource = items;
@@ -127,7 +137,6 @@ namespace Peninsular.UserControls.Requirements
 
 		private void BtRequirementEdit_Click(object sender, RoutedEventArgs e)
 		{
-			_isRequirementChanged = false;
 			if (LvRequirements.SelectedItems.Count > 0)
 			{
 				this.Cursor = Cursors.Wait;
@@ -137,7 +146,7 @@ namespace Peninsular.UserControls.Requirements
 				var requirementGetByCustomerConfigurationIdRS = requirementGetByCustomerConfigurationIdApi.Post(requirementGetByCustomerConfigurationIdRQ);
 				if (requirementGetByCustomerConfigurationIdRS.Status == "Ok" && requirementGetByCustomerConfigurationIdRS.Response.Status == ResponseStatus.Success)
 				{
-					//_requirement = requirementGetByCustomerConfigurationIdRS.Response.Requirement;
+					_requirement = requirementGetByCustomerConfigurationIdRS.Response;
 					RequirementLoad();
 					RequirementDisplayPanel(2);
 				}
@@ -213,13 +222,109 @@ namespace Peninsular.UserControls.Requirements
 		}
 		private void RequirementLoad()
 		{
-			var settings = Settings.GetInstance();
-			//CbRequirementTransport.Text = _requirement.Transport;
-			//TbRequirementOrder.Text = _requirement.Order;
-			//CbRequirementExtension.SelectedValue = _requirement.Extension.ExtensionId;
+			var requirementItem = (RequirementItem)LvRequirements.SelectedItem;
+			LbConfigurationCustomer.Content = $"{_customer.MovexId} - {_customer.Name}";
+			LbConfigurationItem.Content = requirementItem.Item;
+			LbConfigurationTransport.Content = requirementItem.Transport;
+			LbConfigurationOrder.Content = requirementItem.Order;
+			LbConfigurationExtension.Content = requirementItem.Extension;
+
+			PanelList.Visibility = Visibility.Collapsed;
+			PanelString.Visibility = Visibility.Collapsed;
+			PanelInteger.Visibility = Visibility.Collapsed;
+			PanelIntegerRange.Visibility = Visibility.Collapsed;
+			PanelDecimal.Visibility = Visibility.Collapsed;
+			PanelMultiple.Visibility = Visibility.Collapsed;
+
+			switch (_requirement.Extension.Selection)
+			{
+				case RequirementsExtensionSelection.Single:
+					switch (_requirement.Extension.Type)
+					{
+						case RequirementsExtensionType.List:
+							CbConfigurationList.ItemsSource = _requirement.ListValues;
+							if (_requirement.Values.Count > 0)
+								CbConfigurationList.SelectedValue = new Guid(_requirement.Values[0].Value1);
+							PanelList.Visibility = Visibility.Visible;
+							break;
+						case RequirementsExtensionType.String:
+							if (_requirement.Values.Count > 0)
+								TbConfigurationString.Text = _requirement.Values[0].Value1;
+							else
+								TbConfigurationString.Text = _requirement.Extension.DefaultValue1;
+							PanelString.Visibility = Visibility.Visible;
+							break;
+						case RequirementsExtensionType.Integer:
+							if (_requirement.Values.Count > 0)
+								TbConfigurationInteger.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value1);
+							else
+								TbConfigurationInteger.TextBoxValue = Convert.ToInt32(_requirement.Extension.DefaultValue1);
+							PanelInteger.Visibility = Visibility.Visible;
+							break;
+						case RequirementsExtensionType.IntegerRange:
+							if (_requirement.Values.Count > 0)
+							{
+								TbConfigurationMin.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value1);
+								TbConfigurationMax.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value2);
+							}
+							else
+							{
+								TbConfigurationMin.TextBoxValue = Convert.ToInt32(_requirement.Extension.DefaultValue1);
+								TbConfigurationMax.TextBoxValue = Convert.ToInt32(_requirement.Extension.DefaultValue2);
+							}
+							PanelIntegerRange.Visibility = Visibility.Visible;
+							break;
+						case RequirementsExtensionType.Decimal:
+							TbConfigurationDecimal.TextBoxDecimalPlace = _requirement.Extension.DecimalPlaces;
+							if (_requirement.Values.Count > 0)
+								TbConfigurationDecimal.TextBoxValue = Convert.ToDecimal(_requirement.Values[0].Value1);
+							else
+								TbConfigurationDecimal.TextBoxValue = Convert.ToDecimal(_requirement.Extension.DefaultValue1);
+							PanelDecimal.Visibility = Visibility.Visible;
+							break;
+					}
+					break;
+				case RequirementsExtensionSelection.Multiple:
+					PanelMultiple.Visibility = Visibility.Visible;
+					break;
+			}
 		}
 		private void RequirementRestore()
 		{
+			_requirement.Values.Clear();
+
+			switch (_requirement.Extension.Selection)
+			{
+				case RequirementsExtensionSelection.Single:
+					switch (_requirement.Extension.Type)
+					{
+						case RequirementsExtensionType.List:
+							CbConfigurationList.ItemsSource = _requirement.ListValues;
+							break;
+						case RequirementsExtensionType.String:
+							TbConfigurationString.Text = _requirement.Values[0].Value1;
+							break;
+						case RequirementsExtensionType.Integer:
+							_requirement.Values.Add(new RequirementValue
+							{
+								Index = 0,
+								Value1 = TbConfigurationInteger.TextBoxValue.ToString(),
+								Value2 = String.Empty
+							});
+							break;
+						case RequirementsExtensionType.IntegerRange:
+							TbConfigurationMin.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value1);
+							TbConfigurationMax.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value2);
+							break;
+						case RequirementsExtensionType.Decimal:
+							TbConfigurationDecimal.TextBoxValue = Convert.ToDecimal(_requirement.Values[0].Value1);
+							break;
+					}
+					break;
+				case RequirementsExtensionSelection.Multiple:
+					break;
+			}
+
 			//_requirement.Item = new Item { Articulo = TbRequirementItem.Text };
 			//_requirement.Transport = CbRequirementTransport.Text;
 			//_requirement.Order = TbRequirementOrder.Text;
@@ -232,25 +337,23 @@ namespace Peninsular.UserControls.Requirements
 			RequirementRestore();
 
 			var settings = Settings.GetInstance();
-			//var requirementUpdApi = new RequirementUpdApi();
-			//var requirementUpdRQ = new RequirementUpdRQ
-			//{
-			//	RequirementId = _requirement.RequirementId,
-			//	Customer = _requirement.Customer,
-			//	Item = !string.IsNullOrEmpty(_requirement.Item.Articulo) ? _requirement.Item.Articulo : null,
-			//	Transport = _requirement.Transport,
-			//	ExtensionId = _requirement.Extension.ExtensionId
-			//};
-			//var requirementUpdRS = requirementUpdApi.Post(requirementUpdRQ);
-			//if (requirementUpdRS.Status != "Ok" || requirementUpdRS.Response.Status != ResponseStatus.Success)
-			//{
-			//	MainOpacity(0.5d);
-			//	Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-			//	MainOpacity(1d);
-			//}
+			var requirementUpdApi = new RequirementUpdApi();
+			var requirementUpdRQ = new RequirementUpdRQ
+			{
+				Customer = _customer.MovexId,
+				ConfigurationId = ((RequirementItem)LvRequirements.SelectedItem).ConfigurationId,
+				Values = _requirement.Values
+			};
+			var requirementUpdRS = requirementUpdApi.Post(requirementUpdRQ);
+			if (requirementUpdRS.Status != "Ok" || requirementUpdRS.Response.Status != ResponseStatus.Success)
+			{
+				MainOpacity(0.5d);
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				MainOpacity(1d);
+			}
+			else
+				LvRequirementsRefresh(((RequirementItem)LvRequirements.SelectedItem).ConfigurationId);
 
-			//_isRequirementNew = false;
-			//_isRequirementChanged = true;
 			this.Cursor = Cursors.Arrow;
 		}
 
@@ -302,6 +405,32 @@ namespace Peninsular.UserControls.Requirements
 			Buttons.ApplyEnabled.SetValue(RequirementPanel1, true);
 		}
 
+		private void LvConfigurations_SelectionChanged(object sender, SelectionChangedEventArgs e)
+		{
+
+		}
+		private void BtConfigurationAdd_Click(object sender, RoutedEventArgs e)
+		{
+
+		}
+		private void BtConfigurationDelete_Click(object sender, RoutedEventArgs e)
+		{
+
+		}
+
+		private string FormatValue(RequirementsExtensionType type, int decimalPlaces, string value)
+		{
+			switch (type)
+			{
+				case RequirementsExtensionType.Integer:
+					return Convert.ToInt32( value).ToString("###,###,##0");
+				case RequirementsExtensionType.IntegerRange:
+					return Convert.ToInt32(value).ToString("###,###,##0");
+				case RequirementsExtensionType.Decimal:
+					return value;
+			}
+			return value;
+		}
 		protected class RequirementItem
 		{
 			public Guid ConfigurationId { get; set; }
@@ -309,6 +438,7 @@ namespace Peninsular.UserControls.Requirements
 			public string Transport { get; set; }
 			public string Order { get; set; }
 			public string Extension { get; set; }
+			public string Values { get; set; }
 		}
 		#endregion
 	}

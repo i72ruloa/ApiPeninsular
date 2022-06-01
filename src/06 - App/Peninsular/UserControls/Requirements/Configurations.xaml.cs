@@ -307,7 +307,7 @@ namespace Peninsular.UserControls.Requirements
 				MainOpacity(1d);
 			}
 
-			if (_configuration.Item != null)
+			if (_configuration.Item != null && _configuration.Item.Articulo != null)
 				TbConfigurationItem.Text = _configuration.Item.Articulo.Trim();
 			else
 				TbConfigurationItem.Text = String.Empty;

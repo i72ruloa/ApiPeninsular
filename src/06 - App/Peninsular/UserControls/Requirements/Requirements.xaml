@@ -39,9 +39,10 @@
                         <ListView.View>
                             <GridView>
                                 <GridViewColumn Width="500" DisplayMemberBinding="{Binding Item}" Header="Artículo" />
-                                <GridViewColumn Width="300" DisplayMemberBinding="{Binding Transport}" Header="Transporte" />
-                                <GridViewColumn Width="200" DisplayMemberBinding="{Binding Order}" Header="Pedido" />
+                                <GridViewColumn Width="200" DisplayMemberBinding="{Binding Transport}" Header="Transporte" />
+                                <GridViewColumn Width="100" DisplayMemberBinding="{Binding Order}" Header="Pedido" />
                                 <GridViewColumn Width="300" DisplayMemberBinding="{Binding Extension}" Header="Extensión" />
+                                <GridViewColumn Width="300" DisplayMemberBinding="{Binding Values}" Header="Valores" />
                             </GridView>
                         </ListView.View>
                     </ListView>
@@ -54,43 +55,93 @@
                     <RowDefinition Height="55"/>
                 </Grid.RowDefinitions>
                 <TabControl Grid.Row="0" Margin="8">
-                    <TabItem x:Name="TbRequirement" Header="Configuración" Width="100">
-
+                    <TabItem x:Name="TbRequirement" Header="Extensión" Width="100">
                         <Grid>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="90"/>
+                                <RowDefinition Height="260"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <Label Grid.Row="0"  Content="Información de configuración" Margin="37 30 0 0" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" FontWeight="DemiBold"/>
+                            <StackPanel Grid.Row="0" x:Name="PanelTitle" Orientation="Vertical" Margin="37 60 40 0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Label Content="Cliente:" Width="100" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" />
+                                    <Label x:Name="LbConfigurationCustomer"  Content="Customer"  Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" FontWeight="DemiBold"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Label Content="Artículo:" Width="100" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16"/>
+                                    <Label x:Name="LbConfigurationItem"  Content="Item" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" FontWeight="DemiBold"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Label Content="Transporte:" Width="100" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16"/>
+                                    <Label x:Name="LbConfigurationTransport"  Content="Transport" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" FontWeight="DemiBold"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Label Content="Pedido:" Width="100" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16"/>
+                                    <Label x:Name="LbConfigurationOrder"  Content="Order" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" FontWeight="DemiBold"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Label Content="Extensión:" Width="100" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16"/>
+                                    <Label x:Name="LbConfigurationExtension"  Content="Extension" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" FontWeight="DemiBold"/>
+                                </StackPanel>
+                            </StackPanel>
 
                             <StackPanel Grid.Row="1" x:Name="PanelList" Orientation="Vertical" Visibility="Collapsed">
-                                <Label Content="Información de configuración" Margin="37 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" FontWeight="DemiBold"/>
+                                <ComboBox x:Name="CbConfigurationList" materialDesign:HintAssist.Hint="Selección" TabIndex="1" DisplayMemberPath="Reference" SelectedValuePath="ValueId" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="40 15 40 0" Width="340" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" Cursor="Hand" HorizontalAlignment="Left" SelectionChanged="RequirementPanel2_SelectionChanged" KeyDown="RequirementPanel2_KeyDown"/>
                             </StackPanel>
 
                             <StackPanel Grid.Row="1" x:Name="PanelString" Orientation="Vertical" Visibility="Collapsed">
-                                <TextBox x:Name="TbConfigurationString" materialDesign:HintAssist.Hint="Valor por defecto" TabIndex="5" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="40 0 40 0" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" TextChanged="RequirementPanel2_TextChanged" KeyDown="RequirementPanel2_KeyDown"/>
+                                <TextBox x:Name="TbConfigurationString" materialDesign:HintAssist.Hint="Valor" TabIndex="1" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="40 0 40 0" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" TextChanged="RequirementPanel2_TextChanged" KeyDown="RequirementPanel2_KeyDown"/>
                             </StackPanel>
 
-                            <StackPanel Grid.Row="1" x:Name="PanelInteger" Orientation="Vertical" Visibility="Visible">
-                                <vsc:TextBoxNumeric x:Name="TbConfigurationInteger" Width="200" materialDesign:HintAssist.Hint="Valor máximo" TabIndex="5" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
-                            </StackPanel>
-                            <StackPanel Grid.Row="1" x:Name="PanelIntegerRange" Orientation="Horizontal" Visibility="Visible">
-                                <vsc:TextBoxNumeric x:Name="TbConfigurationMin" Width="200" materialDesign:HintAssist.Hint="Valor mínimo" TabIndex="5" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
-                                <vsc:TextBoxNumeric x:Name="TbConfigurationMax" Width="200" materialDesign:HintAssist.Hint="Valor máximo" TabIndex="5" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
+                            <StackPanel Grid.Row="1" x:Name="PanelInteger" Orientation="Vertical" Visibility="Collapsed">
+                                <vsc:TextBoxNumeric x:Name="TbConfigurationInteger" Width="200" materialDesign:HintAssist.Hint="Valor" TabIndex="1" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
                             </StackPanel>
 
-                            <!--<StackPanel Grid.Row="0" Orientation="Vertical">
-                            <Label Content="Información de configuración" Margin="37 30 0 0" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" FontWeight="DemiBold"/>
-                            <StackPanel Grid.Row="0" Margin="40 20 40 0"  Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBox x:Name="TbRequirementItem" materialDesign:HintAssist.Hint="Artículo" TabIndex="1" Width="140"  VerticalAlignment="Center" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" TextChanged="RequirementPanel2_TextChanged" KeyDown="RequirementPanel2_KeyDown" LostFocus="TbRequirementItem_LostFocus"/>
-                                <Label x:Name="LbRequirementItem" Width="600" FontSize="16" TabIndex="2" VerticalAlignment="Center" Margin="20 15 0 0" />
-                                <Button x:Name="BtRequirementItem" Content="Seleccionar" VerticalAlignment="Center" TabIndex="3" Margin="20 15 0 0" Click="BtRequirementItem_Click"/>
+                            <StackPanel Grid.Row="1" x:Name="PanelIntegerRange" Orientation="Horizontal" Visibility="Collapsed">
+                                <vsc:TextBoxNumeric x:Name="TbConfigurationMin" Width="200" materialDesign:HintAssist.Hint="Desde" TabIndex="1" Margin="40 0 40 0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
+                                <vsc:TextBoxNumeric x:Name="TbConfigurationMax" Width="200" materialDesign:HintAssist.Hint="Hasta" TabIndex="2" Margin="40 0 40 0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
                             </StackPanel>
-                            <ComboBox x:Name="CbRequirementTransport" materialDesign:HintAssist.Hint="Tipo de transporte" TabIndex="4" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="40 15 40 0" Width="340" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" Cursor="Hand" HorizontalAlignment="Left" SelectionChanged="RequirementPanel2_SelectionChanged" KeyDown="RequirementPanel2_KeyDown"/>
-                            <TextBox x:Name="TbRequirementOrder" materialDesign:HintAssist.Hint="Pedido" TabIndex="5" Width="340" Margin="40 15 40 0" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" TextChanged="RequirementPanel2_TextChanged" KeyDown="RequirementPanel2_KeyDown" LostFocus="TbRequirementItem_LostFocus"/>
-                            <ComboBox x:Name="CbRequirementExtension" materialDesign:HintAssist.Hint="Extension" TabIndex="6" DisplayMemberPath="Name" SelectedValuePath="ExtensionId" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="40 15 40 0" Width="340" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" Cursor="Hand" HorizontalAlignment="Left" SelectionChanged="RequirementPanel2_SelectionChanged" KeyDown="RequirementPanel2_KeyDown"/>
-                        </StackPanel>-->
+
+                            <StackPanel Grid.Row="1" x:Name="PanelDecimal" Orientation="Vertical" Visibility="Collapsed">
+                                <vsc:TextBoxNumeric x:Name="TbConfigurationDecimal" Width="200" materialDesign:HintAssist.Hint="Valor" TabIndex="1" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" x:Name="PanelMultiple" Margin="37 0 0 30" Orientation="Horizontal" Visibility="Visible">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <ToolBar Grid.Row="0" Style="{StaticResource MaterialDesignToolBar}" Height="40" Margin="0 0 1 0">
+                                        <Button x:Name="BtConfigurationAdd" ToolTip="Añadir" Click="BtConfigurationAdd_Click" Content="{materialDesign:PackIcon Kind=PlusBold}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                                        <Separator/>
+                                        <Button x:Name="BtConfigurationDelete" ToolTip="Eliminar" Click="BtConfigurationDelete_Click" Content="{materialDesign:PackIcon Kind=Delete}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                                    </ToolBar>
+
+                                    <Border Grid.Row="1" Margin="3 0 3 3" BorderThickness="1" BorderBrush="LightGray">
+                                        <ListView x:Name="LvConfigurations" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
+                                                  ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                                                  ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                                                  SelectionChanged="LvConfigurations_SelectionChanged">
+                                            <ListView.Resources>
+                                                <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                    <Setter Property="Height" Value="36"/>
+                                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                                    <Setter Property="Padding" Value="14 0 0 0"/>
+                                                </Style>
+                                            </ListView.Resources>
+                                            <ListView.View>
+                                                <GridView>
+                                                    <GridViewColumn Width="200" DisplayMemberBinding="{Binding Item}" Header="Referencia" />
+                                                    <GridViewColumn Width="800" DisplayMemberBinding="{Binding Transport}" Header="Descripción" />
+                                                </GridView>
+                                            </ListView.View>
+                                        </ListView>
+                                    </Border>
+                                </Grid>
+
+
+                            </StackPanel>
                         </Grid>
                     </TabItem>
                 </TabControl>
