@@ -355,6 +355,55 @@ namespace Agsw.Peninsular.Api.Controllers
 			var configurations = new Configurations();
 			return configurations.ConfigurationDelAsync(configurationDelRQ).WaitAndResults();
 		}
+
+
+		/// <summary>
+		/// Post Requirement Get By Customer request
+		/// </summary>
+		/// <param name="requirementGetByCustomerRQ">Requirement Get By Customer Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Requirement Get By Customer api response</returns>
+		[HttpPost("requirements/requirementsgetbycustomer")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<RequirementGetByCustomerRS>), 200)]
+		public RequirementGetByCustomerRS RequirementGetByCustomer([FromBody] RequirementGetByCustomerRQ requirementGetByCustomerRQ, CancellationToken cancellationToken)
+		{
+			var requirements = new Business.Requirements.Requirements();
+			return requirements.RequirementGetByCustomerAsync(requirementGetByCustomerRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Requirement Get By Customer ConfigurationId request
+		/// </summary>
+		/// <param name="requirementGetByCustomerConfigurationIdRQ">Requirement Get By Customer ConfigurationId Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Requirement Get By Customer ConfigurationId api response</returns>
+		[HttpPost("requirements/requirementsgetbycustomerconfigurationid")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<RequirementGetByCustomerConfigurationIdRS>), 200)]
+		public RequirementGetByCustomerConfigurationIdRS RequirementGetByCustomerConfigurationId([FromBody] RequirementGetByCustomerConfigurationIdRQ requirementGetByCustomerConfigurationIdRQ, CancellationToken cancellationToken)
+		{
+			var requirements = new Business.Requirements.Requirements();
+			return requirements.RequirementGetByCustomerConfigurationIdAsync(requirementGetByCustomerConfigurationIdRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Requirement Upd request
+		/// </summary>
+		/// <param name="requirementUpdRQ">Requirement Upd Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Requirement Upd api response</returns>
+		[HttpPost("requirements/requirementupd")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<RequirementUpdRS>), 200)]
+		public RequirementUpdRS RequirementUpd([FromBody] RequirementUpdRQ requirementUpdRQ, CancellationToken cancellationToken)
+		{
+			var requirements = new Business.Requirements.Requirements();
+			return requirements.RequirementUpdAsync(requirementUpdRQ).WaitAndResults();
+		}
 		#endregion
 	}
 }

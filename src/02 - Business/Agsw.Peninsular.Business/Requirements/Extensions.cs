@@ -12,7 +12,7 @@ using TWCore;
 using TWCore.Diagnostics.Log;
 using Agsw.Peninsular.Models.Enums;
 using Agsw.Peninsular.Models;
-using Agsw.Requirements.Data.Interfaces;
+using Agsw.Peninsular.Data.Interfaces.REQ;
 using Agsw.Peninsular.Models.Requirements;
 // ReSharper disable UnusedMember.Global
 
@@ -171,13 +171,13 @@ namespace Agsw.Peninsular.Business.Requirements
 			{
 				try
 				{
-					var extension = new Agsw.Requirements.Data.Entities.Extension
+					var extension = new Agsw.Peninsular.Data.Entities.REQ.Extension
 					{
 						ExtensionId = Factory.NewGuid(true),
 						Name = extensionAddRQ.Name,
 						Selection = extensionAddRQ.Selection,
 						Type = extensionAddRQ.Type,
-						List = new Agsw.Requirements.Data.Entities.List { ListId = extensionAddRQ.ListId },
+						List = new Agsw.Peninsular.Data.Entities.REQ.List { ListId = extensionAddRQ.ListId },
 						StringLenght = extensionAddRQ.StringLenght,
 						IntegerFromMin = extensionAddRQ.IntegerFromMin,
 						IntegerFromMax = extensionAddRQ.IntegerFromMax,
@@ -247,7 +247,7 @@ namespace Agsw.Peninsular.Business.Requirements
 					extension.Name = extensionUpdRQ.Name;
 					extension.Selection = extensionUpdRQ.Selection;
 					extension.Type = extensionUpdRQ.Type;
-					extension.List = new Agsw.Requirements.Data.Entities.List { ListId = extensionUpdRQ.ListId };
+					extension.List = new Agsw.Peninsular.Data.Entities.REQ.List { ListId = extensionUpdRQ.ListId };
 					extension.StringLenght = extensionUpdRQ.StringLenght;
 					extension.IntegerFromMin = extensionUpdRQ.IntegerFromMin;
 					extension.IntegerFromMax = extensionUpdRQ.IntegerFromMax;

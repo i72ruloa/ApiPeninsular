@@ -32,9 +32,8 @@
 			<Item Key="Core.Status.Transport.File.Path" Value="./status" />
 			<Item Key="Core.Status.Transport.File.Format" Value="Agsw.Peninsular.Test [STATUS]-{yyyy}-{MM}-{dd}_{HH}-{mm}" />
 			<Item Key="Core.Status.Transport.Http.Port" Value="28903" />
-			<Item Key="BackendDbDal.ConnectionString" Value="Data Source=AGSERVER;Initial Catalog=QUERY_ANALYZER;User Id=sa;Password=genesis;Pooling=True" />
+			<Item Key="BackendDbDal.ConnectionString" Value="Data Source=AGSERVER;Initial Catalog=PENINSULAR_BACKEND;User Id=sa;Password=genesis;Pooling=True" />
 			<Item Key="RawMaterialsDbDal.ConnectionString" Value="Data Source=.;Initial Catalog=raw_materials;User Id=sa;Password=genesis;Pooling=True" />
-			<Item Key="RequirementsDbDal.ConnectionString" Value="Data Source=.;Initial Catalog=CUSTOMER_REQUIREMENTS;User Id=sa;Password=genesis;Pooling=True" />
 			<Item Key="Movex.ConnectionString" Value="DSN=PENINSULAR;Uid=MANUEL;Pwd=GENESIS" />
 		</Items>
 	</AppSettings>

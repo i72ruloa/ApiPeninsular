@@ -12,7 +12,7 @@ using TWCore;
 using TWCore.Diagnostics.Log;
 using Agsw.Peninsular.Models.Enums;
 using Agsw.Peninsular.Models;
-using Agsw.Requirements.Data.Interfaces;
+using Agsw.Peninsular.Data.Interfaces.REQ;
 using Agsw.Peninsular.Models.Requirements;
 // ReSharper disable UnusedMember.Global
 
@@ -54,13 +54,19 @@ namespace Agsw.Peninsular.Business.Requirements
 						{
 							ConfigurationId = configuration.ConfigurationId,
 							Customer = configuration.Customer,
-							Item = configuration.Item.Articulo,
-							ItemName = configuration.Item.Nombre,
-							ItemDescription = configuration.Item.Descripcion,
+							Item = new Item
+							{
+								Articulo = configuration.Item.Articulo,
+								Nombre = configuration.Item.Nombre,
+								Descripcion = configuration.Item.Descripcion,
+							},
 							Transport = configuration.Transport,
 							Order = configuration.Order,
-							ExtensionId = configuration.Extension.ExtensionId,
-							ExtensionName = configuration.Extension.Name
+							Extension = new Extension
+							{
+								ExtensionId = configuration.Extension.ExtensionId,
+								Name = configuration.Extension.Name
+							}
 						});
 					}
 					#endregion
@@ -114,13 +120,19 @@ namespace Agsw.Peninsular.Business.Requirements
 					{
 						ConfigurationId = configuration.ConfigurationId,
 						Customer = configuration.Customer,
-						Item = configuration.Item.Articulo,
-						ItemName = configuration.Item.Nombre,
-						ItemDescription = configuration.Item.Descripcion,
+						Item = new Item
+						{
+							Articulo = configuration.Item.Articulo,
+							Nombre = configuration.Item.Nombre,
+							Descripcion = configuration.Item.Descripcion,
+						},
 						Transport = configuration.Transport,
 						Order = configuration.Order,
-						ExtensionId = configuration.Extension.ExtensionId,
-						ExtensionName = configuration.Extension.Name
+						Extension = new Extension
+						{
+							ExtensionId = configuration.Extension.ExtensionId,
+							Name = configuration.Extension.Name
+						}
 					};
 					#endregion
 
@@ -159,14 +171,14 @@ namespace Agsw.Peninsular.Business.Requirements
 			{
 				try
 				{
-					var configuration = new Agsw.Requirements.Data.Entities.Configuration
+					var configuration = new Agsw.Peninsular.Data.Entities.REQ.Configuration
 					{
 						ConfigurationId = Factory.NewGuid(true),
 						Customer = configurationAddRQ.Customer,
-						Item = new Agsw.Requirements.Data.Entities.Item { Articulo = configurationAddRQ.Item },
+						Item = new Agsw.Peninsular.Data.Entities.REQ.Item { Articulo = configurationAddRQ.Item },
 						Transport = configurationAddRQ.Transport,
 						Order = configurationAddRQ.Order,
-						Extension = new Agsw.Requirements.Data.Entities.Extension { ExtensionId = configurationAddRQ.ExtensionId }
+						Extension = new Agsw.Peninsular.Data.Entities.REQ.Extension { ExtensionId = configurationAddRQ.ExtensionId }
 					};
 					var ret = await _dalConfiguration.InsertAsync(configuration, "SYSTEM").ConfigureAwait(false);
 					if (ret == 0)
@@ -224,10 +236,10 @@ namespace Agsw.Peninsular.Business.Requirements
 					}
 
 					configuration.Customer = configurationUpdRQ.Customer;
-					configuration.Item = new Agsw.Requirements.Data.Entities.Item { Articulo = configurationUpdRQ.Item };
+					configuration.Item = new Agsw.Peninsular.Data.Entities.REQ.Item { Articulo = configurationUpdRQ.Item };
 					configuration.Transport = configurationUpdRQ.Transport;
 					configuration.Order = configurationUpdRQ.Order;
-					configuration.Extension = new Agsw.Requirements.Data.Entities.Extension { ExtensionId = configurationUpdRQ.ExtensionId };
+					configuration.Extension = new Agsw.Peninsular.Data.Entities.REQ.Extension { ExtensionId = configurationUpdRQ.ExtensionId };
 
 					var ret = await _dalConfiguration.UpdateAsync(configuration, "SYSTEM").ConfigureAwait(false);
 					if (ret == 0)

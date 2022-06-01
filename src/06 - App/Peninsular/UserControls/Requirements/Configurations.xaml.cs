@@ -96,10 +96,10 @@ namespace Peninsular.UserControls.Requirements
 					items.Add(new ConfigurationItem
 					{
 						ConfigurationId = item.ConfigurationId,
-						Item = !string.IsNullOrEmpty(item.Item) ? $"{item.Item } - {item.ItemName}" : "Todos los artículos",
+						Item = !string.IsNullOrEmpty(item.Item.Articulo) ? $"{item.Item.Articulo } - {item.Item.Nombre}" : "Todos los artículos",
 						Transport = item.Transport,
 						Order = item.Order,
-						Extension = item.ExtensionName
+						Extension = item.Extension.Name
 					});
 				}
 				LvConfigurations.ItemsSource = items;
@@ -151,9 +151,9 @@ namespace Peninsular.UserControls.Requirements
 			{
 				ConfigurationId = Guid.NewGuid(),
 				Customer = _customer != null ? _customer.MovexId : 0,
-				Item = string.Empty,
+				Item = new Item { Articulo = String.Empty },
 				Transport = "Todos los transportes",
-				ExtensionId = Guid.Empty
+				Extension = new Extension { ExtensionId = Guid.Empty }
 			};
 			ConfigurationLoad();
 			ConfigurationDisplayPanel(2);
@@ -308,7 +308,7 @@ namespace Peninsular.UserControls.Requirements
 			}
 
 			if (_configuration.Item != null)
-				TbConfigurationItem.Text = _configuration.Item.Trim();
+				TbConfigurationItem.Text = _configuration.Item.Articulo.Trim();
 			else
 				TbConfigurationItem.Text = String.Empty;
 			var item = _items.FirstOrDefault(i => i.Articulo == TbConfigurationItem.Text);
@@ -319,14 +319,14 @@ namespace Peninsular.UserControls.Requirements
 
 			CbConfigurationTransport.Text = _configuration.Transport;
 			TbConfigurationOrder.Text = _configuration.Order;
-			CbConfigurationExtension.SelectedValue = _configuration.ExtensionId;
+			CbConfigurationExtension.SelectedValue = _configuration.Extension.ExtensionId;
 		}
 		private void ConfigurationRestore()
 		{
-			_configuration.Item = TbConfigurationItem.Text;
+			_configuration.Item = new Item { Articulo = TbConfigurationItem.Text };
 			_configuration.Transport = CbConfigurationTransport.Text;
 			_configuration.Order = TbConfigurationOrder.Text;
-			_configuration.ExtensionId = (Guid)CbConfigurationExtension.SelectedValue;
+			_configuration.Extension = new Extension { ExtensionId = (Guid)CbConfigurationExtension.SelectedValue };
 		}
 		private void ConfigurationSave()
 		{
@@ -341,10 +341,10 @@ namespace Peninsular.UserControls.Requirements
 				var configurationAddRQ = new ConfigurationAddRQ
 				{
 					Customer = _configuration.Customer,
-					Item = !string.IsNullOrEmpty(_configuration.Item) ? _configuration.Item : null,
+					Item = !string.IsNullOrEmpty(_configuration.Item.Articulo) ? _configuration.Item.Articulo : null,
 					Transport = _configuration.Transport,
 					Order = _configuration.Order,
-					ExtensionId = _configuration.ExtensionId
+					ExtensionId = _configuration.Extension.ExtensionId
 				};
 				var configurationAddRS = configurationAddApi.Post(configurationAddRQ);
 				if (configurationAddRS.Status == "Ok" && configurationAddRS.Response.Status == ResponseStatus.Success)
@@ -363,9 +363,9 @@ namespace Peninsular.UserControls.Requirements
 				{
 					ConfigurationId = _configuration.ConfigurationId,
 					Customer = _configuration.Customer,
-					Item = !string.IsNullOrEmpty(_configuration.Item) ? _configuration.Item : null,
+					Item = !string.IsNullOrEmpty(_configuration.Item.Articulo) ? _configuration.Item.Articulo : null,
 					Transport = _configuration.Transport,
-					ExtensionId = _configuration.ExtensionId
+					ExtensionId = _configuration.Extension.ExtensionId
 				};
 				var configurationUpdRS = configurationUpdApi.Post(configurationUpdRQ);
 				if (configurationUpdRS.Status != "Ok" || configurationUpdRS.Response.Status != ResponseStatus.Success)

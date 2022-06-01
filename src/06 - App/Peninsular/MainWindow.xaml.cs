@@ -135,7 +135,6 @@ namespace Peninsular
 				ActionTabs.SelectedItem = tabItem;
 			RbExtensionList.Cursor = Cursors.Hand;
 		}
-
 		private void RbExtensionExt_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
 			RbExtensionExt.Cursor = Cursors.Wait;
@@ -163,6 +162,20 @@ namespace Peninsular
 			else
 				ActionTabs.SelectedItem = tabItem;
 			RbExtensionConfig.Cursor = Cursors.Hand;
+		}
+		private void RbExtensionCustomer_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+			RbExtensionCustomer.Cursor = Cursors.Wait;
+			var tabItem = Vmd.ExistTab("ExtensionCustomer");
+			if (tabItem == null)
+			{
+				var requirements = new UserControls.Requirements.Requirements();
+				requirements.EhOpacity += Window_Opacity;
+				ActionTabs.SelectedItem = Vmd.Populate(false, "ExtensionCustomer", "Clientes", requirements);
+			}
+			else
+				ActionTabs.SelectedItem = tabItem;
+			RbExtensionCustomer.Cursor = Cursors.Hand;
 		}
 
 		private void RbQueries_MouseDoubleClick(object sender, MouseButtonEventArgs e)

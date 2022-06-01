@@ -12,7 +12,7 @@ using TWCore;
 using TWCore.Diagnostics.Log;
 using Agsw.Peninsular.Models.Enums;
 using Agsw.Peninsular.Models;
-using Agsw.Requirements.Data.Interfaces;
+using Agsw.Peninsular.Data.Interfaces.REQ;
 using Agsw.Peninsular.Models.Requirements;
 // ReSharper disable UnusedMember.Global
 
@@ -146,7 +146,7 @@ namespace Agsw.Peninsular.Business.Requirements
 			{
 				try
 				{
-					var list = new Agsw.Requirements.Data.Entities.List
+					var list = new Agsw.Peninsular.Data.Entities.REQ.List
 					{
 						ListId = Factory.NewGuid(true),
 						Description = listAddRQ.Description
@@ -365,7 +365,7 @@ namespace Agsw.Peninsular.Business.Requirements
 					var sequence = 0;
 					foreach (var value in listValueUpdRQ.Values)
 					{
-						var ret = await _dalListValue.InsertAsync(new Agsw.Requirements.Data.Entities.ListValue
+						var ret = await _dalListValue.InsertAsync(new Agsw.Peninsular.Data.Entities.REQ.ListValue
 						{
 							ValueId = Factory.NewGuid(true),
 							Sequence = sequence++,

@@ -12,7 +12,7 @@ using TWCore;
 using TWCore.Diagnostics.Log;
 using Agsw.Peninsular.Models.Enums;
 using Agsw.Peninsular.Models;
-using Agsw.Requirements.Data.Interfaces;
+using Agsw.Peninsular.Data.Interfaces.REQ;
 using Agsw.Peninsular.Models.Requirements;
 // ReSharper disable UnusedMember.Global
 

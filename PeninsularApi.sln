@@ -177,10 +177,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Picking", "src\06 - App\Pic
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Picking.Android", "src\06 - App\Picking\Picking.Android\Picking.Android.csproj", "{1346A35C-5A99-4195-9669-215859AF800A}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Requirements.Data", "src\04 - Data\SqlServer\Agsw.Requirements.Data\Agsw.Requirements.Data.csproj", "{1900028F-A27B-4A1D-9E1D-A839622956CA}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Agsw.Requirements.Data.SqlServer", "src\04 - Data\SqlServer\Agsw.Requirements.Data.SqlServer\Agsw.Requirements.Data.SqlServer.csproj", "{08D9EEB6-93F7-4408-BBCA-7FE639775AA7}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -323,18 +319,6 @@ Global
 		{1346A35C-5A99-4195-9669-215859AF800A}.TeamCity|Any CPU.ActiveCfg = Debug|Any CPU
 		{1346A35C-5A99-4195-9669-215859AF800A}.TeamCity|Any CPU.Build.0 = Debug|Any CPU
 		{1346A35C-5A99-4195-9669-215859AF800A}.TeamCity|Any CPU.Deploy.0 = Debug|Any CPU
-		{1900028F-A27B-4A1D-9E1D-A839622956CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{1900028F-A27B-4A1D-9E1D-A839622956CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{1900028F-A27B-4A1D-9E1D-A839622956CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{1900028F-A27B-4A1D-9E1D-A839622956CA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{1900028F-A27B-4A1D-9E1D-A839622956CA}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
-		{1900028F-A27B-4A1D-9E1D-A839622956CA}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
-		{08D9EEB6-93F7-4408-BBCA-7FE639775AA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{08D9EEB6-93F7-4408-BBCA-7FE639775AA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{08D9EEB6-93F7-4408-BBCA-7FE639775AA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{08D9EEB6-93F7-4408-BBCA-7FE639775AA7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{08D9EEB6-93F7-4408-BBCA-7FE639775AA7}.TeamCity|Any CPU.ActiveCfg = TeamCity|Any CPU
-		{08D9EEB6-93F7-4408-BBCA-7FE639775AA7}.TeamCity|Any CPU.Build.0 = TeamCity|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -375,8 +359,6 @@ Global
 		{81826465-BDF1-421C-9693-E6D82D149F60} = {B6752E15-9B40-4B4B-AF5B-3692F2A19663}
 		{B7AC3502-2FA9-44D3-A1A0-67A4B67314B5} = {8DD77A72-C01A-4496-910C-02F40C77AA09}
 		{1346A35C-5A99-4195-9669-215859AF800A} = {8DD77A72-C01A-4496-910C-02F40C77AA09}
-		{1900028F-A27B-4A1D-9E1D-A839622956CA} = {3BAF3565-C243-428E-8619-ABAC99578769}
-		{08D9EEB6-93F7-4408-BBCA-7FE639775AA7} = {3BAF3565-C243-428E-8619-ABAC99578769}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {FE108C5E-D492-4F80-93A8-4118D2C26C41}
