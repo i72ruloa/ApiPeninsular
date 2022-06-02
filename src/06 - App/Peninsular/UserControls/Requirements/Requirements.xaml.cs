@@ -1,15 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Agsw.Peninsular.Models.Enums;
 using Agsw.Peninsular.Models.Requirements;
 using Peninsular.Api.Client.Api.Requirements;
@@ -78,13 +72,57 @@ namespace Peninsular.UserControls.Requirements
 					foreach (var item in requirementGetByCustomerRS.Response.Requirements)
 					{
 						var values = string.Empty;
+
 						foreach (var val in item.Values)
 						{
+							string value1;
+							string value2;
+
 							if (string.IsNullOrEmpty(values))
-								values = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+							{
+								switch (item.Extension.Type)
+								{
+									case RequirementsExtensionType.List:
+										var listValue = item.ListValues.FirstOrDefault(i => i.ValueId == new Guid(val.Value1));
+										if (listValue != null)
+											values = listValue.Reference;
+										break;
+									case RequirementsExtensionType.String:
+									case RequirementsExtensionType.Integer:
+									case RequirementsExtensionType.Decimal:
+										values = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+										break;
+									case RequirementsExtensionType.IntegerRange:
+										value1 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+										value2 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value2);
+										values = value1 + "-" + value2;
+										break;
+								}
+							}
 							else
-								values = ", " + FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+							{
+								switch (item.Extension.Type)
+								{
+									case RequirementsExtensionType.List:
+										var listValue = item.ListValues.FirstOrDefault(i => i.ValueId == new Guid(val.Value1));
+										if (listValue != null)
+											values += ", " + listValue.Reference;
+										break;
+									case RequirementsExtensionType.String:
+									case RequirementsExtensionType.Integer:
+									case RequirementsExtensionType.Decimal:
+										values += ", " + FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+										break;
+									case RequirementsExtensionType.IntegerRange:
+										value1 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+										value2 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value2);
+										values += ", " + value1 + "-" + value2;
+										break;
+								}
+
+							}
 						}
+
 
 						items.Add(new RequirementItem
 						{
@@ -168,7 +206,9 @@ namespace Peninsular.UserControls.Requirements
 		}
 		private void BtRequirementCustomer_Click(object sender, RoutedEventArgs e)
 		{
+			MainOpacity(0.5d);
 			var customer = Customers.ShowWindow();
+			MainOpacity(1d);
 			if (customer != null)
 			{
 				if (customer.MovexId == 0)
@@ -285,50 +325,62 @@ namespace Peninsular.UserControls.Requirements
 					}
 					break;
 				case RequirementsExtensionSelection.Multiple:
+					LvConfigurationsRefresh();
 					PanelMultiple.Visibility = Visibility.Visible;
 					break;
 			}
 		}
 		private void RequirementRestore()
 		{
-			_requirement.Values.Clear();
-
 			switch (_requirement.Extension.Selection)
 			{
 				case RequirementsExtensionSelection.Single:
+					_requirement.Values.Clear();
+
 					switch (_requirement.Extension.Type)
 					{
 						case RequirementsExtensionType.List:
-							CbConfigurationList.ItemsSource = _requirement.ListValues;
+							_requirement.Values.Add(new RequirementValue
+							{
+								Index = 0,
+								Value1 = CbConfigurationList.SelectedValue.ToString()
+							});
+
 							break;
 						case RequirementsExtensionType.String:
-							TbConfigurationString.Text = _requirement.Values[0].Value1;
+							_requirement.Values.Add(new RequirementValue
+							{
+								Index = 0,
+								Value1 = TbConfigurationString.Text
+							});
 							break;
 						case RequirementsExtensionType.Integer:
 							_requirement.Values.Add(new RequirementValue
 							{
 								Index = 0,
-								Value1 = TbConfigurationInteger.TextBoxValue.ToString(),
-								Value2 = String.Empty
+								Value1 = TbConfigurationInteger.TextBoxValue.ToString()
 							});
 							break;
 						case RequirementsExtensionType.IntegerRange:
-							TbConfigurationMin.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value1);
-							TbConfigurationMax.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value2);
+							_requirement.Values.Add(new RequirementValue
+							{
+								Index = 0,
+								Value1 = TbConfigurationMin.TextBoxValue.ToString(),
+								Value2 = TbConfigurationMax.TextBoxValue.ToString()
+							});
 							break;
 						case RequirementsExtensionType.Decimal:
-							TbConfigurationDecimal.TextBoxValue = Convert.ToDecimal(_requirement.Values[0].Value1);
+							_requirement.Values.Add(new RequirementValue
+							{
+								Index = 0,
+								Value1 = TbConfigurationDecimal.TextBoxValue.ToString()
+							});
 							break;
 					}
 					break;
 				case RequirementsExtensionSelection.Multiple:
 					break;
 			}
-
-			//_requirement.Item = new Item { Articulo = TbRequirementItem.Text };
-			//_requirement.Transport = CbRequirementTransport.Text;
-			//_requirement.Order = TbRequirementOrder.Text;
-			//_requirement.Extension = new Extension { ExtensionId = (Guid)CbRequirementExtension.SelectedValue };
 		}
 		private void RequirementSave()
 		{
@@ -405,28 +457,117 @@ namespace Peninsular.UserControls.Requirements
 			Buttons.ApplyEnabled.SetValue(RequirementPanel1, true);
 		}
 
+
+		private void LvConfigurationsRefresh()
+		{
+			this.Cursor = Cursors.Wait;
+
+			LvConfigurations.ItemsSource = null;
+			if (_requirement.Values != null && _requirement.Values.Count > 0)
+			{
+				var items = new List<ValueItem>();
+				foreach (var item in _requirement.Values)
+				{
+					var value1 = string.Empty;
+					var value2 = string.Empty;
+
+					switch (_requirement.Extension.Type)
+					{
+						case RequirementsExtensionType.List:
+							var listValue = _requirement.ListValues.FirstOrDefault(i => i.ValueId == new Guid(item.Value1));
+							if (listValue != null)
+								value1 = listValue.Reference;
+							break;
+						case RequirementsExtensionType.String:
+						case RequirementsExtensionType.Integer:
+						case RequirementsExtensionType.Decimal:
+							value1 = FormatValue(_requirement.Extension.Type, _requirement.Extension.DecimalPlaces, item.Value1);
+							break;
+						case RequirementsExtensionType.IntegerRange:
+							value1 = FormatValue(_requirement.Extension.Type, _requirement.Extension.DecimalPlaces, item.Value1);
+							value2 = FormatValue(_requirement.Extension.Type, _requirement.Extension.DecimalPlaces, item.Value2);
+							break;
+					}
+
+					items.Add(new ValueItem
+					{
+						Index = item.Index,
+						Value1 = value1,
+						Value2 = value2
+					});
+				}
+				LvConfigurations.ItemsSource = items;
+			}
+
+			LvConfigurations_SelectionChanged(LvConfigurations, null);
+			this.Cursor = Cursors.Arrow;
+		}
 		private void LvConfigurations_SelectionChanged(object sender, SelectionChangedEventArgs e)
 		{
-
+			if (LvConfigurations.SelectedItems.Count > 0)
+				BtConfigurationDelete.IsEnabled = true;
+			else
+				BtConfigurationDelete.IsEnabled = false;
 		}
 		private void BtConfigurationAdd_Click(object sender, RoutedEventArgs e)
 		{
+			MainOpacity(0.5d);
+			var result = RequirementExtensions.ShowWindow("Test", _requirement.Extension.Type, _requirement.ListValues);
+			MainOpacity(1d);
 
+			if (result != null)
+			{
+				var index = 0;
+				if (_requirement.Values.Count > 0)
+				{
+					index = _requirement.Values.Max(i => i.Index);
+					index++;
+				}
+				_requirement.Values.Add(new RequirementValue
+				{
+					Index = index,
+					Value1 = result,
+				});
+				LvConfigurationsRefresh();
+			}
 		}
 		private void BtConfigurationDelete_Click(object sender, RoutedEventArgs e)
 		{
-
+			var valueItem = (ValueItem)LvConfigurations.SelectedItem;
+			var value = _requirement.Values.FirstOrDefault(i => i.Index == valueItem.Index);
+			if (value != null)
+				_requirement.Values.Remove(value);
+			LvConfigurationsRefresh();
 		}
 
 		private string FormatValue(RequirementsExtensionType type, int decimalPlaces, string value)
 		{
 			switch (type)
 			{
+				case RequirementsExtensionType.String:
+					return value;
 				case RequirementsExtensionType.Integer:
-					return Convert.ToInt32( value).ToString("###,###,##0");
+					return Convert.ToInt32(value).ToString("###,###,##0");
 				case RequirementsExtensionType.IntegerRange:
 					return Convert.ToInt32(value).ToString("###,###,##0");
 				case RequirementsExtensionType.Decimal:
+					switch (decimalPlaces)
+					{
+						case 0:
+							return Convert.ToInt32(value).ToString("###,###,##0");
+						case 1:
+							return Convert.ToInt32(value).ToString("###,###,##0,0");
+						case 2:
+							return Convert.ToInt32(value).ToString("###,###,##0,00");
+						case 3:
+							return Convert.ToInt32(value).ToString("###,###,##0,000");
+						case 4:
+							return Convert.ToInt32(value).ToString("###,###,##0,0000");
+						case 5:
+							return Convert.ToInt32(value).ToString("###,###,##0,00000");
+						case 6:
+							return Convert.ToInt32(value).ToString("###,###,##0,000000");
+					}
 					return value;
 			}
 			return value;
@@ -439,6 +580,12 @@ namespace Peninsular.UserControls.Requirements
 			public string Order { get; set; }
 			public string Extension { get; set; }
 			public string Values { get; set; }
+		}
+		protected class ValueItem
+		{
+			public int Index { get; set; }
+			public string Value1 { get; set; }
+			public string Value2 { get; set; }
 		}
 		#endregion
 	}

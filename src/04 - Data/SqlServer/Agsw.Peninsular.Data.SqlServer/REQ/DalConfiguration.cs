@@ -63,6 +63,7 @@ namespace Agsw.Peninsular.Data.SqlServer.REQ
 			var configuration = binder.Bind<Configuration>(rowValues);
 			configuration.Item = binder.Bind<Item>(rowValues, "REQ_ITEMS_%");
 			configuration.Extension = binder.Bind<Extension>(rowValues, "REQ_EXTENSIONS_%");
+			configuration.Extension.List = binder.Bind<List>(rowValues, "REQ_LISTS_%");
 			return configuration;
 		}
 		private static Dictionary<string, object> GetParameters(Configuration entity, string user, string transaction)

@@ -77,9 +77,27 @@ namespace Agsw.Peninsular.Business.Requirements
 								Value2 = value.Value2
 							});
 						}
+
+						if (requirement.Extension.Type == RequirementsExtensionType.List)
+						{
+							requirement.ListValues = new List<ListValue>();
+							var configuration = await _dalConfiguration.GetByConfigurationIdAsync(requirement.ConfigurationId).ConfigureAwait(false);
+							if (configuration != null)
+							{
+								foreach (var value in await _dalListValue.GetByListIdAsync(configuration.Extension.List.ListId).ConfigureAwait(false))
+								{
+									requirement.ListValues.Add(new ListValue
+									{
+										ValueId = value.ValueId,
+										Sequence = value.Sequence,
+										Reference = value.Reference,
+										Description = value.Description
+									});
+								}
+							}
+						}
+
 					}
-
-
 					#endregion
 
 					requirementGetByCustomerRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });

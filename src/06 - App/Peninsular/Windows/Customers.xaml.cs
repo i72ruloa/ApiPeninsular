@@ -95,6 +95,5 @@ namespace Peninsular.Windows
 			window.ShowDialog();
 			return window._customer;
 		}
-
 	}
 }

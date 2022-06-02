@@ -36,5 +36,8 @@ namespace Agsw.Peninsular.Models.Requirements
 
 		[XmlArray("Values"), XmlArrayItem("Value"), DataMember(Name = "values", EmitDefaultValue = false)]
 		public List<RequirementValue> Values { get; set; }
+
+		[XmlArray("ListValues"), XmlArrayItem("ListValue"), DataMember(Name = "listValues", EmitDefaultValue = false)]
+		public List<ListValue> ListValues { get; set; }
 	}
 }

@@ -132,8 +132,8 @@
                                             </ListView.Resources>
                                             <ListView.View>
                                                 <GridView>
-                                                    <GridViewColumn Width="200" DisplayMemberBinding="{Binding Item}" Header="Referencia" />
-                                                    <GridViewColumn Width="800" DisplayMemberBinding="{Binding Transport}" Header="Descripción" />
+                                                    <GridViewColumn Width="500" DisplayMemberBinding="{Binding Value1}" Header="Valor 1" />
+                                                    <GridViewColumn Width="500" DisplayMemberBinding="{Binding Value2}" Header="Valor 2" />
                                                 </GridView>
                                             </ListView.View>
                                         </ListView>

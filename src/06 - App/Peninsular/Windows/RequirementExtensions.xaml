@@ -1,0 +1,51 @@
+﻿<Window x:Class="Peninsular.Windows.RequirementExtensions"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Peninsular.Windows"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" xmlns:vsc="clr-namespace:Peninsular.Controls" xmlns:vsc1="clr-namespace:Peninsular.Controls"
+        mc:Ignorable="d"
+        Title="Extensión" Height="450" Width="800" WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" x:Name="PanelTitle" Orientation="Vertical" Margin="37 30 40 0">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Extensión:" Width="100" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16"/>
+                <Label x:Name="LbConfigurationExtension"  Content="Extension" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" FontWeight="DemiBold"/>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" x:Name="PanelList" Orientation="Vertical" Visibility="Visible">
+            <ComboBox x:Name="CbConfigurationList" materialDesign:HintAssist.Hint="Selección" TabIndex="1" DisplayMemberPath="Reference" SelectedValuePath="ValueId" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="40 15 40 0" Width="340" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" Cursor="Hand" HorizontalAlignment="Left" KeyDown="Configuration_KeyDown"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" x:Name="PanelString" Orientation="Vertical" Visibility="Collapsed">
+            <TextBox x:Name="TbConfigurationString" materialDesign:HintAssist.Hint="Valor" TabIndex="1" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="40 0 40 0" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" KeyDown="Configuration_KeyDown"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" x:Name="PanelInteger" Orientation="Vertical" Visibility="Collapsed">
+            <vsc:TextBoxNumeric x:Name="TbConfigurationInteger" Width="200" materialDesign:HintAssist.Hint="Valor" TabIndex="1" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="Configuration_KeyDown"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" x:Name="PanelIntegerRange" Orientation="Horizontal" Visibility="Collapsed">
+            <vsc:TextBoxNumeric x:Name="TbConfigurationMin" Width="200" materialDesign:HintAssist.Hint="Desde" TabIndex="1" Margin="40 0 40 0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" KeyDown="Configuration_KeyDown"/>
+            <vsc:TextBoxNumeric x:Name="TbConfigurationMax" Width="200" materialDesign:HintAssist.Hint="Hasta" TabIndex="2" Margin="40 0 40 0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" KeyDown="Configuration_KeyDown"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" x:Name="PanelDecimal" Orientation="Vertical" Visibility="Collapsed">
+            <vsc:TextBoxNumeric x:Name="TbConfigurationDecimal" Width="200" materialDesign:HintAssist.Hint="Valor" TabIndex="1" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="Configuration_KeyDown"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="BtOk" TabIndex="2" Content="Aceptar" Margin="15 0 0 0" Height="36" Width="100" FontSize="14" Click="BtOk_Click"/>
+            <Button x:Name="BtCancel" TabIndex="3" Content="Cancelar" Margin="15 0 15 0" Height="36" Width="100" FontSize="14" Click="BtCancel_Click"/>
+        </StackPanel>
+
+    </Grid>
+</Window>
