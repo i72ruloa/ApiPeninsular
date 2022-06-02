@@ -207,7 +207,7 @@ namespace Peninsular.UserControls.Requirements
 		private void BtRequirementCustomer_Click(object sender, RoutedEventArgs e)
 		{
 			MainOpacity(0.5d);
-			var customer = Customers.ShowWindow();
+			var customer = Customers.ShowWindow(false);
 			MainOpacity(1d);
 			if (customer != null)
 			{

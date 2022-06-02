@@ -69,7 +69,7 @@
                                 <ComboBox x:Name="CbExtensionLists" materialDesign:HintAssist.Hint="Lista" TabIndex="4" DisplayMemberPath="Description" SelectedValuePath="ListId" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="40 0 40 0" Width="340" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" Cursor="Hand" HorizontalAlignment="Left" SelectionChanged="CbExtensionType_SelectionChanged" KeyDown="ExtensionPanel2_KeyDown"/>
                             </StackPanel>
                             <StackPanel Grid.Row="1" x:Name="PanelString" Orientation="Vertical" VerticalAlignment="Top" Visibility="Collapsed">
-                                <vsc:TextBoxNumeric x:Name="TbExtensionStringLenght" Width="200" materialDesign:HintAssist.Hint="Longitud cadena" TabIndex="4" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="ExtensionPanel2_KeyDown"/>
+                                <vsc:TextBoxNumeric x:Name="TbExtensionStringLenght" Width="200" materialDesign:HintAssist.Hint="Longitud cadena" TabIndex="4" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16"  KeyDown="ExtensionPanel2_KeyDown"/>
                                 <TextBox x:Name="TbExtensionStringDefaultValue" materialDesign:HintAssist.Hint="Valor por defecto" TabIndex="5" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="40 0 40 0" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" TextChanged="ExtensionPanel2_TextChanged" KeyDown="ExtensionPanel2_KeyDown"/>
                             </StackPanel>
                             <StackPanel Grid.Row="1" x:Name="PanelInteger" Orientation="Horizontal" VerticalAlignment="Top" Visibility="Collapsed">

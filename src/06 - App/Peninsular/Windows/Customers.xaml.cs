@@ -18,10 +18,15 @@ namespace Peninsular.Windows
 		private Customer _customer;
 		private List<Customer> _customers;
 
-		public Customers()
+		public Customers(bool allCustomerButton)
 		{
 			InitializeComponent();
 			this.Owner = App.Current.MainWindow;
+
+			if (allCustomerButton)
+				BtAll.Visibility = Visibility.Visible;
+			else
+				BtAll.Visibility = Visibility.Hidden;
 
 			BtOk.IsEnabled = false;
 			var customerGetAllApi = new CustomerGetAllApi();
@@ -89,9 +94,9 @@ namespace Peninsular.Windows
 			this.Close();
 		}
 
-		public static Customer ShowWindow()
+		public static Customer ShowWindow(bool allCustomerButton)
 		{
-			var window = new Customers();
+			var window = new Customers(allCustomerButton);
 			window.ShowDialog();
 			return window._customer;
 		}

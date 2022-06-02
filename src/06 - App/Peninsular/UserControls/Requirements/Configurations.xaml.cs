@@ -210,7 +210,7 @@ namespace Peninsular.UserControls.Requirements
 		}
 		private void BtConfigurationCustomer_Click(object sender, RoutedEventArgs e)
 		{
-			var customer = Customers.ShowWindow();
+			var customer = Customers.ShowWindow(true);
 			if (customer != null)
 			{
 				if (customer.MovexId == 0)

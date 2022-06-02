@@ -369,7 +369,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<RequirementGetByCustomerRS>), 200)]
 		public RequirementGetByCustomerRS RequirementGetByCustomer([FromBody] RequirementGetByCustomerRQ requirementGetByCustomerRQ, CancellationToken cancellationToken)
 		{
-			var requirements = new Business.Requirements.Requirements();
+			var requirements = new Requirements();
 			return requirements.RequirementGetByCustomerAsync(requirementGetByCustomerRQ).WaitAndResults();
 		}
 
@@ -385,7 +385,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<RequirementGetByCustomerConfigurationIdRS>), 200)]
 		public RequirementGetByCustomerConfigurationIdRS RequirementGetByCustomerConfigurationId([FromBody] RequirementGetByCustomerConfigurationIdRQ requirementGetByCustomerConfigurationIdRQ, CancellationToken cancellationToken)
 		{
-			var requirements = new Business.Requirements.Requirements();
+			var requirements = new Requirements();
 			return requirements.RequirementGetByCustomerConfigurationIdAsync(requirementGetByCustomerConfigurationIdRQ).WaitAndResults();
 		}
 
@@ -401,8 +401,24 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<RequirementUpdRS>), 200)]
 		public RequirementUpdRS RequirementUpd([FromBody] RequirementUpdRQ requirementUpdRQ, CancellationToken cancellationToken)
 		{
-			var requirements = new Business.Requirements.Requirements();
+			var requirements = new Requirements();
 			return requirements.RequirementUpdAsync(requirementUpdRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Requirement Retrieve request
+		/// </summary>
+		/// <param name="requirementRetrieveRQ">Requirement Retrieve Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Requirement Retrieve api response</returns>
+		[HttpPost("requirements/requirementsretrieve")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<RequirementRetrieveRS>), 200)]
+		public RequirementRetrieveRS RequirementRetrieve([FromBody] RequirementRetrieveRQ requirementRetrieveRQ, CancellationToken cancellationToken)
+		{
+			var requirements = new Requirements();
+			return requirements.RequirementRetrieveAsync(requirementRetrieveRQ).WaitAndResults();
 		}
 		#endregion
 	}

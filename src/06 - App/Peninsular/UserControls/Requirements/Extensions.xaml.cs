@@ -526,6 +526,7 @@ namespace Peninsular.UserControls.Requirements
 					PanelDecimal.Visibility = Visibility.Visible;
 					break;
 			}
+			Buttons.ApplyEnabled.SetValue(ExtensionPanel1, true);
 		}
 		private void TbExtensionDecimalPlaces_LostFocus(object sender, RoutedEventArgs e)
 		{

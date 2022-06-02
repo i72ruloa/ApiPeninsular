@@ -177,6 +177,20 @@ namespace Peninsular
 				ActionTabs.SelectedItem = tabItem;
 			RbExtensionCustomer.Cursor = Cursors.Hand;
 		}
+		private void RbExtensionSimulator_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+			RbExtensionSimulator.Cursor = Cursors.Wait;
+			var tabItem = Vmd.ExistTab("ExtensionSimulator");
+			if (tabItem == null)
+			{
+				var simulator = new UserControls.Requirements.Simulator();
+				simulator.EhOpacity += Window_Opacity;
+				ActionTabs.SelectedItem = Vmd.Populate(false, "ExtensionSimulator", "Simulator", simulator);
+			}
+			else
+				ActionTabs.SelectedItem = tabItem;
+			RbExtensionSimulator.Cursor = Cursors.Hand;
+		}
 
 		private void RbQueries_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{

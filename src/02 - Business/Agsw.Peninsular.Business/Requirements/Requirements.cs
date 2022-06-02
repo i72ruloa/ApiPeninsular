@@ -117,40 +117,6 @@ namespace Agsw.Peninsular.Business.Requirements
 
 			return requirementGetByCustomerRS;
 		}
-		private Requirement RequirementMapping(int customer, Agsw.Peninsular.Data.Entities.REQ.Configuration configuration)
-		{
-			return new Requirement
-			{
-				Customer = customer,
-				ConfigurationId = configuration.ConfigurationId,
-				Item = new Item
-				{
-					Articulo = configuration.Item.Articulo,
-					Nombre = configuration.Item.Nombre,
-					Descripcion = configuration.Item.Descripcion,
-				},
-				Transport = configuration.Transport,
-				Order = configuration.Order,
-				Extension = new Extension
-				{
-					ExtensionId = configuration.Extension.ExtensionId,
-					Name = configuration.Extension.Name,
-					Selection = configuration.Extension.Selection,
-					Type = configuration.Extension.Type,
-					StringLenght = configuration.Extension.StringLenght,
-					IntegerFromMin = configuration.Extension.IntegerFromMin,
-					IntegerFromMax = configuration.Extension.IntegerFromMax,
-					IntegerToMin = configuration.Extension.IntegerToMin,
-					IntegerToMax = configuration.Extension.IntegerToMax,
-					DecimalMin = configuration.Extension.DecimalMin,
-					DecimalMax = configuration.Extension.DecimalMax,
-					DecimalPlaces = configuration.Extension.DecimalPlaces,
-					DefaultValue1 = configuration.Extension.DefaultValue1,
-					DefaultValue2 = configuration.Extension.DefaultValue2
-				},
-				Values = new List<RequirementValue>()
-			};
-		}
 
 		/// <inheritdoc />
 		/// <summary>
@@ -319,6 +285,137 @@ namespace Agsw.Peninsular.Business.Requirements
 			}
 
 			return requirementUpdRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Requirement Retrieve
+		/// </summary>
+		public async Task<RequirementRetrieveRS> RequirementRetrieveAsync(RequirementRetrieveRQ requirementRetrieveRQ)
+		{
+			var requirementRetrieveRS = new RequirementRetrieveRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Requirements = new List<Requirement>(),
+			};
+
+			using (var watch = Watch.Create("Requirement Retrieve request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Mapping fields
+					foreach (var configuration in await _dalConfiguration.GetByCustomerAsync(requirementRetrieveRQ.Customer).ConfigureAwait(false))
+					{
+						if ((configuration.Item.Articulo == requirementRetrieveRQ.Item || string.IsNullOrWhiteSpace(configuration.Item.Articulo)) &&
+							(configuration.Transport == requirementRetrieveRQ.Transport || configuration.Transport == "Todos los transportes") &&
+							(requirementRetrieveRQ.Order == configuration.Order))
+							requirementRetrieveRS.Requirements.Add(RequirementMapping(requirementRetrieveRQ.Customer, configuration));
+					}
+
+					foreach (var configuration in await _dalConfiguration.GetByCustomerAsync(0).ConfigureAwait(false))
+					{
+						var requirement = RequirementMapping(requirementRetrieveRQ.Customer, configuration);
+
+						var checkExist = requirementRetrieveRS.Requirements.FirstOrDefault(i => i.Item.Articulo == requirement.Item.Articulo &&
+																									 i.Transport == requirement.Transport &&
+																									 i.Extension.ExtensionId == requirement.Extension.ExtensionId);
+						if (checkExist == null)
+
+							if ((configuration.Item.Articulo == requirementRetrieveRQ.Item || string.IsNullOrWhiteSpace(configuration.Item.Articulo)) &&
+								(configuration.Transport == requirementRetrieveRQ.Transport || configuration.Transport == "Todos los transportes") &&
+								(requirementRetrieveRQ.Order == configuration.Order))
+								requirementRetrieveRS.Requirements.Add(requirement);
+					}
+
+
+					foreach (var requirement in requirementRetrieveRS.Requirements)
+					{
+						foreach (var value in await _dalRequirement.GetByCustomerConfigurationIdAsync(requirementRetrieveRQ.Customer, requirement.ConfigurationId).ConfigureAwait(false))
+						{
+							requirement.Values.Add(new RequirementValue
+							{
+								Index = value.Index,
+								Value1 = value.Value1,
+								Value2 = value.Value2
+							});
+						}
+
+						if (requirement.Extension.Type == RequirementsExtensionType.List)
+						{
+							requirement.ListValues = new List<ListValue>();
+							var configuration = await _dalConfiguration.GetByConfigurationIdAsync(requirement.ConfigurationId).ConfigureAwait(false);
+							if (configuration != null)
+							{
+								foreach (var value in await _dalListValue.GetByListIdAsync(configuration.Extension.List.ListId).ConfigureAwait(false))
+								{
+									requirement.ListValues.Add(new ListValue
+									{
+										ValueId = value.ValueId,
+										Sequence = value.Sequence,
+										Reference = value.Reference,
+										Description = value.Description
+									});
+								}
+							}
+						}
+
+					}
+					#endregion
+
+					requirementRetrieveRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					requirementRetrieveRS.Status = ResponseStatus.Error;
+					requirementRetrieveRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					requirementRetrieveRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return requirementRetrieveRS;
+		}
+
+
+		private Requirement RequirementMapping(int customer, Agsw.Peninsular.Data.Entities.REQ.Configuration configuration)
+		{
+			return new Requirement
+			{
+				Customer = customer,
+				ConfigurationId = configuration.ConfigurationId,
+				Item = new Item
+				{
+					Articulo = configuration.Item.Articulo,
+					Nombre = configuration.Item.Nombre,
+					Descripcion = configuration.Item.Descripcion,
+				},
+				Transport = configuration.Transport,
+				Order = configuration.Order,
+				Extension = new Extension
+				{
+					ExtensionId = configuration.Extension.ExtensionId,
+					Name = configuration.Extension.Name,
+					Selection = configuration.Extension.Selection,
+					Type = configuration.Extension.Type,
+					StringLenght = configuration.Extension.StringLenght,
+					IntegerFromMin = configuration.Extension.IntegerFromMin,
+					IntegerFromMax = configuration.Extension.IntegerFromMax,
+					IntegerToMin = configuration.Extension.IntegerToMin,
+					IntegerToMax = configuration.Extension.IntegerToMax,
+					DecimalMin = configuration.Extension.DecimalMin,
+					DecimalMax = configuration.Extension.DecimalMax,
+					DecimalPlaces = configuration.Extension.DecimalPlaces,
+					DefaultValue1 = configuration.Extension.DefaultValue1,
+					DefaultValue2 = configuration.Extension.DefaultValue2
+				},
+				Values = new List<RequirementValue>()
+			};
 		}
 		#endregion
 	}
