@@ -107,20 +107,40 @@ namespace Peninsular
 			settings.MenuExpanded = btnMenu.IsChecked.Value;
 		}
 
-		private void RbPickings_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		private void RbPickingPrepare_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
-			RbPickings.Cursor = Cursors.Wait;
-			var tabItem = Vmd.ExistTab("Pickings");
+
+		}
+		private void RbPickingCheck_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+			RbPickingCheck.Cursor = Cursors.Wait;
+			var tabItem = Vmd.ExistTab("PickingCheck");
 			if (tabItem == null)
 			{
 				var pickings = new Pickings(_user);
 				pickings.EhOpacity += Window_Opacity;
-				ActionTabs.SelectedItem = Vmd.Populate(false, "Pickings", "Comprobación", pickings);
+				ActionTabs.SelectedItem = Vmd.Populate(false, "PickingCheck", "Comprobación", pickings);
 			}
 			else
 				ActionTabs.SelectedItem = tabItem;
-			RbPickings.Cursor = Cursors.Hand;
+			RbPickingCheck.Cursor = Cursors.Hand;
 		}
+
+		private void RbInventory_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+		{
+			RbInventory.Cursor = Cursors.Wait;
+			var tabItem = Vmd.ExistTab("Inventory");
+			if (tabItem == null)
+			{
+				var inventories = new UserControls.Inventories.Inventories();
+				inventories.EhOpacity += Window_Opacity;
+				ActionTabs.SelectedItem = Vmd.Populate(false, "Inventory", "Inventorio", inventories);
+			}
+			else
+				ActionTabs.SelectedItem = tabItem;
+			RbInventory.Cursor = Cursors.Hand;
+		}
+
 		private void RbExtensionList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
 			RbExtensionList.Cursor = Cursors.Wait;

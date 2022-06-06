@@ -86,6 +86,7 @@
 		<Controller Name="BatchOrdersController" Verbs="POST" AuthorizationRequired="true" />
 		<Controller Name="ZebraController" Verbs="POST" AuthorizationRequired="true" />
 		<Controller Name="RequirementsController" Verbs="POST" AuthorizationRequired="true" />
+		<Controller Name="InventoriesController" Verbs="POST" AuthorizationRequired="true" />
 	</Group>
     <Group Name="DATA">
       <Controller Name="DataController" Verbs="GET, POST" AuthorizationRequired="false" />

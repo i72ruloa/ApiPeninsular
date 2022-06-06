@@ -73,7 +73,7 @@ namespace Peninsular.UserControls.Requirements
 		}
 		private void BtSimulatorItem_Click(object sender, RoutedEventArgs e)
 		{
-			var item = Items.ShowWindow();
+			var item = Windows.Items.ShowWindow();
 			if (item != null)
 			{
 				TbSimulatorItem.Text = item.Articulo;

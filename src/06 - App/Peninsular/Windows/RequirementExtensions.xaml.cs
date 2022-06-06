@@ -60,9 +60,21 @@ namespace Peninsular.Windows
 			switch (_type)
 			{
 				case RequirementsExtensionType.List:
+					if (CbConfigurationList.SelectedIndex < 0)
+					{
+						Message.ShowWindow("Debe de seleccionar un valor de la lista.", Message.MessageType.Ok);
+						CbConfigurationList.Focus();
+						return;
+					}
 					_result = CbConfigurationList.SelectedValue.ToString();
 					break;
 				case RequirementsExtensionType.String:
+					if (string.IsNullOrEmpty(TbConfigurationString.Text))
+					{
+						Message.ShowWindow("El campo valor es obligatorio.", Message.MessageType.Ok);
+						TbConfigurationString.Focus();
+						return;
+					}
 					_result = TbConfigurationString.Text;
 					break;
 				case RequirementsExtensionType.Integer:

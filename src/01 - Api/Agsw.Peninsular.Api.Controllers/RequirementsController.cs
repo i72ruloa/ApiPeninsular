@@ -77,7 +77,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ItemGetAllRS>), 200)]
 		public ItemGetAllRS ItemCustomerGetAll([FromBody] ItemGetAllRQ itemGetAllRQ, CancellationToken cancellationToken)
 		{
-			var items = new Items();
+			var items = new Business.Requirements.Items();
 			return items.ItemGetAllAsync(itemGetAllRQ).WaitAndResults();
 		}
 

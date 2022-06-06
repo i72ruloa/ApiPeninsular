@@ -1,0 +1,132 @@
+﻿/*
+Copyright (C) Avant-Garde Software, S.L. - All Rights Reserved
+
+Unauthorized copying of this file, via any medium is strictly prohibited
+Proprietary and confidential
+*/
+
+using System.Threading;
+using Microsoft.AspNetCore.Mvc;
+using TWCore;
+using Agsw.Peninsular.Api.Common.Server.Controllers;
+using Agsw.Peninsular.Api.Common.Server;
+using Agsw.Peninsular.Models.Inventories;
+using Agsw.Peninsular.Business.Inventories;
+
+namespace Agsw.Peninsular.Api.Controllers
+{
+	/// <inheritdoc />
+	/// <summary>
+	/// Inventories Controller
+	/// </summary>
+	public class InventoriesController : ApiController
+	{
+		private static readonly InventoriesControllerSettings Settings = Core.GetSettings<InventoriesControllerSettings>();
+		#region Nested Types
+		internal class InventoriesControllerSettings : ApiControllerContainerSettings
+		{
+			public InventoriesControllerSettings()
+			{
+				QueueName = "Agsw.Peninsular.Inventories.Business.Service";
+				CacheName = "Agsw.Peninsular.Api.Cache.Data";
+				CachePrefix = "Inventories";
+				EnableResponse = true;
+				CacheClientGroup = "Inventories";
+			}
+		}
+		#endregion
+
+		#region .ctor
+		/// <inheritdoc />
+		/// <summary>
+		/// Inventories controller
+		/// </summary>
+		/// <param name="apiRequest">Api request instance</param>
+		public InventoriesController(IApiRequest apiRequest) : base(apiRequest)
+		{
+		}
+		#endregion
+
+		#region Request/Response methods
+		/// <summary>
+		/// Post Inventory New request
+		/// </summary>
+		/// <param name="inventoryNewRQ">Inventory New Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory New api response</returns>
+		[HttpPost("inventories/new")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<InventoryNewRS>), 200)]
+		public InventoryNewRS InventoryNew([FromBody] InventoryNewRQ inventoryNewRQ, CancellationToken cancellationToken)
+		{
+			var inventories = new Inventories();
+			return inventories.InventoryNewAsync(inventoryNewRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Inventory Get All request
+		/// </summary>
+		/// <param name="inventoryGetAllRQ">Inventory Get All Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory Get All api response</returns>
+		[HttpPost("inventories/getall")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<InventoryGetAllRS>), 200)]
+		public InventoryGetAllRS InventoryGetAll([FromBody] InventoryGetAllRQ inventoryGetAllRQ, CancellationToken cancellationToken)
+		{
+			var inventories = new Inventories();
+			return inventories.InventoryGetAllAsync(inventoryGetAllRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Inventory Get Available request
+		/// </summary>
+		/// <param name="inventoryGetAvailableRQ">Inventory Get Available Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory Get Available api response</returns>
+		[HttpPost("inventories/getavailable")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<InventoryGetAvailableRS>), 200)]
+		public InventoryGetAvailableRS InventoryGetAvailable([FromBody] InventoryGetAvailableRQ inventoryGetAvailableRQ, CancellationToken cancellationToken)
+		{
+			var inventories = new Inventories();
+			return inventories.InventoryGetAvailableAsync(inventoryGetAvailableRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Inventory Get By InventoryId request
+		/// </summary>
+		/// <param name="inventoryGetByInventoryIdRQ">Inventory Get By InventoryId Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory Get By InventoryId api response</returns>
+		[HttpPost("inventories/getbyinventoryId")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<InventoryGetByInventoryIdRS>), 200)]
+		public InventoryGetByInventoryIdRS InventoryGetByInventoryId([FromBody] InventoryGetByInventoryIdRQ inventoryGetByInventoryIdRQ, CancellationToken cancellationToken)
+		{
+			var inventories = new Inventories();
+			return inventories.InventoryGetByInventoryIdAsync(inventoryGetByInventoryIdRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Inventory Upd Status request
+		/// </summary>
+		/// <param name="inventoryUpdStatusRQ">Inventory Upd Status Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory Upd Status api response</returns>
+		[HttpPost("inventories/updstatus")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<InventoryUpdStatusRS>), 200)]
+		public InventoryUpdStatusRS InventoryUpdStatus([FromBody] InventoryUpdStatusRQ inventoryUpdStatusRQ, CancellationToken cancellationToken)
+		{
+			var inventories = new Inventories();
+			return inventories.InventoryUpdStatusAsync(inventoryUpdStatusRQ).WaitAndResults();
+		}
+		#endregion
+	}
+}

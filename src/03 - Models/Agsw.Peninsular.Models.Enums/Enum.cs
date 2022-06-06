@@ -166,4 +166,22 @@ namespace Agsw.Peninsular.Models.Enums
 		IntegerRange = 3,
 		Decimal = 4
 	}
+
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum InventoryStatus
+	{
+		Preparation = 0,
+		Ready = 1,
+		Assigned = 2,
+		Completed = 3
+	}
+
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum InventoryOrigin
+	{
+		Movex = 0,
+		Device = 1
+	}
 }

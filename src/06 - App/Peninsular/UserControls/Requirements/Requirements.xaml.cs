@@ -248,16 +248,40 @@ namespace Peninsular.UserControls.Requirements
 
 		private bool RequirementCheck()
 		{
-			//if (CbRequirementExtension.SelectedIndex < 0)
-			//{
-			//	TbRequirement.IsSelected = true;
-			//	MainOpacity(0.5d);
-			//	Message.ShowWindow("Debe de seleccionar una extensión.", Message.MessageType.Ok);
-			//	MainOpacity(1d);
-			//	CbRequirementExtension.Focus();
-			//	return false;
-			//}
-
+			if (_requirement.Extension.Selection == RequirementsExtensionSelection.Single)
+			{
+				switch (_requirement.Extension.Type)
+				{
+					case RequirementsExtensionType.List:
+						if (CbConfigurationList.SelectedIndex < 0)
+						{
+							TbRequirement.IsSelected = true;
+							MainOpacity(0.5d);
+							Message.ShowWindow("Debe de seleccionar un valor de la lista.", Message.MessageType.Ok);
+							MainOpacity(1d);
+							CbConfigurationList.Focus();
+							return false;
+						}
+						break;
+					case RequirementsExtensionType.String:
+						if (string.IsNullOrEmpty(TbConfigurationString.Text))
+						{
+							TbRequirement.IsSelected = true;
+							MainOpacity(0.5d);
+							Message.ShowWindow("El campo valor es obligatorio.", Message.MessageType.Ok);
+							MainOpacity(1d);
+							TbConfigurationString.Focus();
+							return false;
+						}
+						break;
+					case RequirementsExtensionType.Integer:
+						break;
+					case RequirementsExtensionType.IntegerRange:
+						break;
+					case RequirementsExtensionType.Decimal:
+						break;
+				}
+			}
 			return true;
 		}
 		private void RequirementLoad()
@@ -332,54 +356,49 @@ namespace Peninsular.UserControls.Requirements
 		}
 		private void RequirementRestore()
 		{
-			switch (_requirement.Extension.Selection)
+			if (_requirement.Extension.Selection == RequirementsExtensionSelection.Single)
 			{
-				case RequirementsExtensionSelection.Single:
-					_requirement.Values.Clear();
+				_requirement.Values.Clear();
 
-					switch (_requirement.Extension.Type)
-					{
-						case RequirementsExtensionType.List:
-							_requirement.Values.Add(new RequirementValue
-							{
-								Index = 0,
-								Value1 = CbConfigurationList.SelectedValue.ToString()
-							});
-
-							break;
-						case RequirementsExtensionType.String:
-							_requirement.Values.Add(new RequirementValue
-							{
-								Index = 0,
-								Value1 = TbConfigurationString.Text
-							});
-							break;
-						case RequirementsExtensionType.Integer:
-							_requirement.Values.Add(new RequirementValue
-							{
-								Index = 0,
-								Value1 = TbConfigurationInteger.TextBoxValue.ToString()
-							});
-							break;
-						case RequirementsExtensionType.IntegerRange:
-							_requirement.Values.Add(new RequirementValue
-							{
-								Index = 0,
-								Value1 = TbConfigurationMin.TextBoxValue.ToString(),
-								Value2 = TbConfigurationMax.TextBoxValue.ToString()
-							});
-							break;
-						case RequirementsExtensionType.Decimal:
-							_requirement.Values.Add(new RequirementValue
-							{
-								Index = 0,
-								Value1 = TbConfigurationDecimal.TextBoxValue.ToString()
-							});
-							break;
-					}
-					break;
-				case RequirementsExtensionSelection.Multiple:
-					break;
+				switch (_requirement.Extension.Type)
+				{
+					case RequirementsExtensionType.List:
+						_requirement.Values.Add(new RequirementValue
+						{
+							Index = 0,
+							Value1 = CbConfigurationList.SelectedValue.ToString()
+						});
+						break;
+					case RequirementsExtensionType.String:
+						_requirement.Values.Add(new RequirementValue
+						{
+							Index = 0,
+							Value1 = TbConfigurationString.Text
+						});
+						break;
+					case RequirementsExtensionType.Integer:
+						_requirement.Values.Add(new RequirementValue
+						{
+							Index = 0,
+							Value1 = TbConfigurationInteger.TextBoxValue.ToString()
+						});
+						break;
+					case RequirementsExtensionType.IntegerRange:
+						_requirement.Values.Add(new RequirementValue
+						{
+							Index = 0,
+							Value1 = TbConfigurationMin.TextBoxValue.ToString(),
+							Value2 = TbConfigurationMax.TextBoxValue.ToString()
+						});
+						break;
+					case RequirementsExtensionType.Decimal:
+						_requirement.Values.Add(new RequirementValue
+						{
+							Index = 0,
+							Value1 = TbConfigurationDecimal.TextBoxValue.ToString()
+						});
+						break;
+				}
 			}
 		}
 		private void RequirementSave()
@@ -530,6 +549,7 @@ namespace Peninsular.UserControls.Requirements
 				});
 				LvConfigurationsRefresh();
 			}
+			Buttons.ApplyEnabled.SetValue(RequirementPanel1, true);
 		}
 		private void BtConfigurationDelete_Click(object sender, RoutedEventArgs e)
 		{
@@ -538,6 +558,7 @@ namespace Peninsular.UserControls.Requirements
 			if (value != null)
 				_requirement.Values.Remove(value);
 			LvConfigurationsRefresh();
+			Buttons.ApplyEnabled.SetValue(RequirementPanel1, true);
 		}
 
 		private string FormatValue(RequirementsExtensionType type, int decimalPlaces, string value)
