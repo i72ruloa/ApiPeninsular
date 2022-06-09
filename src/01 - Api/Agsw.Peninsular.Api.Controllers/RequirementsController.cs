@@ -23,6 +23,13 @@ namespace Agsw.Peninsular.Api.Controllers
 	public class RequirementsController : ApiController
 	{
 		private static readonly RequirementsControllerSettings Settings = Core.GetSettings<RequirementsControllerSettings>();
+		private Customers _customers;
+		private Items _items;
+		private Lists _lists;
+		private Extensions _extensions;
+		private Configurations _configurations;
+		private Requirements _requirements;
+
 		#region Nested Types
 		internal class RequirementsControllerSettings : ApiControllerContainerSettings
 		{
@@ -45,6 +52,12 @@ namespace Agsw.Peninsular.Api.Controllers
 		/// <param name="apiRequest">Api request instance</param>
 		public RequirementsController(IApiRequest apiRequest) : base(apiRequest)
 		{
+			_customers = new Customers();
+			_items = new Items();
+			_lists = new Lists();
+			_extensions = new Extensions();
+			_configurations = new Configurations();
+			_requirements = new Requirements();
 		}
 		#endregion
 
@@ -61,9 +74,9 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<CustomerGetAllRS>), 200)]
 		public CustomerGetAllRS CustomerGetAll([FromBody] CustomerGetAllRQ customerGetAllRQ, CancellationToken cancellationToken)
 		{
-			var customers = new Customers();
-			return customers.CustomerGetAllAsync(customerGetAllRQ).WaitAndResults();
+			return _customers.CustomerGetAllAsync(customerGetAllRQ).WaitAndResults();
 		}
+
 
 		/// <summary>
 		/// Post Item Get All request
@@ -77,10 +90,8 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ItemGetAllRS>), 200)]
 		public ItemGetAllRS ItemCustomerGetAll([FromBody] ItemGetAllRQ itemGetAllRQ, CancellationToken cancellationToken)
 		{
-			var items = new Business.Requirements.Items();
-			return items.ItemGetAllAsync(itemGetAllRQ).WaitAndResults();
+			return _items.ItemGetAllAsync(itemGetAllRQ).WaitAndResults();
 		}
-
 
 		/// <summary>
 		/// Post List Get All request
@@ -94,8 +105,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListGetAllRS>), 200)]
 		public ListGetAllRS ListGetAll([FromBody] ListGetAllRQ listGetAllRQ, CancellationToken cancellationToken)
 		{
-			var lists = new Lists();
-			return lists.ListGetAllAsync(listGetAllRQ).WaitAndResults();
+			return _lists.ListGetAllAsync(listGetAllRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -110,8 +120,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListGetByIdRS>), 200)]
 		public ListGetByIdRS ListsetById([FromBody] ListGetByIdRQ listGetByIdRQ, CancellationToken cancellationToken)
 		{
-			var lists = new Lists();
-			return lists.ListGetByIdAsync(listGetByIdRQ).WaitAndResults();
+			return _lists.ListGetByIdAsync(listGetByIdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -126,8 +135,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListAddRS>), 200)]
 		public ListAddRS ListNew([FromBody] ListAddRQ listAddRQ, CancellationToken cancellationToken)
 		{
-			var lists = new Lists();
-			return lists.ListNewAsync(listAddRQ).WaitAndResults();
+			return _lists.ListNewAsync(listAddRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -142,8 +150,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListUpdRS>), 200)]
 		public ListUpdRS ListUpd([FromBody] ListUpdRQ listUpdRQ, CancellationToken cancellationToken)
 		{
-			var lists = new Lists();
-			return lists.ListUpdAsync(listUpdRQ).WaitAndResults();
+			return _lists.ListUpdAsync(listUpdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -158,8 +165,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListDelRS>), 200)]
 		public ListDelRS ListDel([FromBody] ListDelRQ listDelRQ, CancellationToken cancellationToken)
 		{
-			var lists = new Lists();
-			return lists.ListDelAsync(listDelRQ).WaitAndResults();
+			return _lists.ListDelAsync(listDelRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -174,8 +180,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListValueGetByIdRS>), 200)]
 		public ListValueGetByIdRS ListValueGetById([FromBody] ListValueGetByIdRQ listValueGetByIdRQ, CancellationToken cancellationToken)
 		{
-			var lists = new Lists();
-			return lists.ListValueGetByIdAsync(listValueGetByIdRQ).WaitAndResults();
+			return _lists.ListValueGetByIdAsync(listValueGetByIdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -190,8 +195,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ListValueGetByIdRS>), 200)]
 		public ListValueUpdRS ListValueUpd([FromBody] ListValueUpdRQ listValueUpdRQ, CancellationToken cancellationToken)
 		{
-			var lists = new Lists();
-			return lists.ListValueUpdAsync(listValueUpdRQ).WaitAndResults();
+			return _lists.ListValueUpdAsync(listValueUpdRQ).WaitAndResults();
 		}
 
 
@@ -207,8 +211,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ExtensionGetAllRS>), 200)]
 		public ExtensionGetAllRS ExtensionGetAll([FromBody] ExtensionGetAllRQ extensionGetAllRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ExtensionGetAllAsync(extensionGetAllRQ).WaitAndResults();
+			return _extensions.ExtensionGetAllAsync(extensionGetAllRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -223,8 +226,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ExtensionGetByIdRS>), 200)]
 		public ExtensionGetByIdRS ExtensionGetById([FromBody] ExtensionGetByIdRQ extensionGetByIdRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ExtensionGetByIdAsync(extensionGetByIdRQ).WaitAndResults();
+			return _extensions.ExtensionGetByIdAsync(extensionGetByIdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -239,8 +241,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ExtensionAddRS>), 200)]
 		public ExtensionAddRS ExtensionNew([FromBody] ExtensionAddRQ extensionAddRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ExtensionAddAsync(extensionAddRQ).WaitAndResults();
+			return _extensions.ExtensionAddAsync(extensionAddRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -255,8 +256,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ExtensionUpdRS>), 200)]
 		public ExtensionUpdRS ExtensionUpd([FromBody] ExtensionUpdRQ extensionUpdRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ExtensionUpdAsync(extensionUpdRQ).WaitAndResults();
+			return _extensions.ExtensionUpdAsync(extensionUpdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -271,8 +271,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ExtensionDelRS>), 200)]
 		public ExtensionDelRS ExtensionDel([FromBody] ExtensionDelRQ extensionDelRQ, CancellationToken cancellationToken)
 		{
-			var extensions = new Extensions();
-			return extensions.ExtensionDelAsync(extensionDelRQ).WaitAndResults();
+			return _extensions.ExtensionDelAsync(extensionDelRQ).WaitAndResults();
 		}
 
 
@@ -288,8 +287,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ConfigurationGetByCustomerRS>), 200)]
 		public ConfigurationGetByCustomerRS ConfigurationGetByCustomer([FromBody] ConfigurationGetByCustomerRQ configurationGetByCustomerRQ, CancellationToken cancellationToken)
 		{
-			var configurations = new Configurations();
-			return configurations.ConfigurationGetByCustomerAsync(configurationGetByCustomerRQ).WaitAndResults();
+			return _configurations.ConfigurationGetByCustomerAsync(configurationGetByCustomerRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -304,8 +302,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ConfigurationGetByIdRS>), 200)]
 		public ConfigurationGetByIdRS ConfigurationGetById([FromBody] ConfigurationGetByIdRQ configurationGetByIdRQ, CancellationToken cancellationToken)
 		{
-			var configurations = new Configurations();
-			return configurations.ConfigurationGetByIdAsync(configurationGetByIdRQ).WaitAndResults();
+			return _configurations.ConfigurationGetByIdAsync(configurationGetByIdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -320,8 +317,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ConfigurationAddRS>), 200)]
 		public ConfigurationAddRS ConfigurationNew([FromBody] ConfigurationAddRQ configurationAddRQ, CancellationToken cancellationToken)
 		{
-			var configurations = new Configurations();
-			return configurations.ConfigurationAddAsync(configurationAddRQ).WaitAndResults();
+			return _configurations.ConfigurationAddAsync(configurationAddRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -336,8 +332,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ConfigurationUpdRS>), 200)]
 		public ConfigurationUpdRS ConfigurationUpd([FromBody] ConfigurationUpdRQ configurationUpdRQ, CancellationToken cancellationToken)
 		{
-			var configurations = new Configurations();
-			return configurations.ConfigurationUpdAsync(configurationUpdRQ).WaitAndResults();
+			return _configurations.ConfigurationUpdAsync(configurationUpdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -352,8 +347,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<ConfigurationDelRS>), 200)]
 		public ConfigurationDelRS ConfigurationDel([FromBody] ConfigurationDelRQ configurationDelRQ, CancellationToken cancellationToken)
 		{
-			var configurations = new Configurations();
-			return configurations.ConfigurationDelAsync(configurationDelRQ).WaitAndResults();
+			return _configurations.ConfigurationDelAsync(configurationDelRQ).WaitAndResults();
 		}
 
 
@@ -369,8 +363,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<RequirementGetByCustomerRS>), 200)]
 		public RequirementGetByCustomerRS RequirementGetByCustomer([FromBody] RequirementGetByCustomerRQ requirementGetByCustomerRQ, CancellationToken cancellationToken)
 		{
-			var requirements = new Requirements();
-			return requirements.RequirementGetByCustomerAsync(requirementGetByCustomerRQ).WaitAndResults();
+			return _requirements.RequirementGetByCustomerAsync(requirementGetByCustomerRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -385,8 +378,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<RequirementGetByCustomerConfigurationIdRS>), 200)]
 		public RequirementGetByCustomerConfigurationIdRS RequirementGetByCustomerConfigurationId([FromBody] RequirementGetByCustomerConfigurationIdRQ requirementGetByCustomerConfigurationIdRQ, CancellationToken cancellationToken)
 		{
-			var requirements = new Requirements();
-			return requirements.RequirementGetByCustomerConfigurationIdAsync(requirementGetByCustomerConfigurationIdRQ).WaitAndResults();
+			return _requirements.RequirementGetByCustomerConfigurationIdAsync(requirementGetByCustomerConfigurationIdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -401,8 +393,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<RequirementUpdRS>), 200)]
 		public RequirementUpdRS RequirementUpd([FromBody] RequirementUpdRQ requirementUpdRQ, CancellationToken cancellationToken)
 		{
-			var requirements = new Requirements();
-			return requirements.RequirementUpdAsync(requirementUpdRQ).WaitAndResults();
+			return _requirements.RequirementUpdAsync(requirementUpdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -417,8 +408,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<RequirementRetrieveRS>), 200)]
 		public RequirementRetrieveRS RequirementRetrieve([FromBody] RequirementRetrieveRQ requirementRetrieveRQ, CancellationToken cancellationToken)
 		{
-			var requirements = new Requirements();
-			return requirements.RequirementRetrieveAsync(requirementRetrieveRQ).WaitAndResults();
+			return _requirements.RequirementRetrieveAsync(requirementRetrieveRQ).WaitAndResults();
 		}
 		#endregion
 	}

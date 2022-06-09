@@ -22,6 +22,9 @@ namespace Agsw.Peninsular.Api.Controllers
 	public class InventoriesController : ApiController
 	{
 		private static readonly InventoriesControllerSettings Settings = Core.GetSettings<InventoriesControllerSettings>();
+		private Inventories _inventories;
+
+
 		#region Nested Types
 		internal class InventoriesControllerSettings : ApiControllerContainerSettings
 		{
@@ -44,6 +47,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		/// <param name="apiRequest">Api request instance</param>
 		public InventoriesController(IApiRequest apiRequest) : base(apiRequest)
 		{
+			_inventories = new Inventories();
 		}
 		#endregion
 
@@ -60,8 +64,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<InventoryNewRS>), 200)]
 		public InventoryNewRS InventoryNew([FromBody] InventoryNewRQ inventoryNewRQ, CancellationToken cancellationToken)
 		{
-			var inventories = new Inventories();
-			return inventories.InventoryNewAsync(inventoryNewRQ).WaitAndResults();
+			return _inventories.InventoryNewAsync(inventoryNewRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -76,8 +79,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<InventoryGetAllRS>), 200)]
 		public InventoryGetAllRS InventoryGetAll([FromBody] InventoryGetAllRQ inventoryGetAllRQ, CancellationToken cancellationToken)
 		{
-			var inventories = new Inventories();
-			return inventories.InventoryGetAllAsync(inventoryGetAllRQ).WaitAndResults();
+			return _inventories.InventoryGetAllAsync(inventoryGetAllRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -92,8 +94,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<InventoryGetAvailableRS>), 200)]
 		public InventoryGetAvailableRS InventoryGetAvailable([FromBody] InventoryGetAvailableRQ inventoryGetAvailableRQ, CancellationToken cancellationToken)
 		{
-			var inventories = new Inventories();
-			return inventories.InventoryGetAvailableAsync(inventoryGetAvailableRQ).WaitAndResults();
+			return _inventories.InventoryGetAvailableAsync(inventoryGetAvailableRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -108,8 +109,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<InventoryGetByInventoryIdRS>), 200)]
 		public InventoryGetByInventoryIdRS InventoryGetByInventoryId([FromBody] InventoryGetByInventoryIdRQ inventoryGetByInventoryIdRQ, CancellationToken cancellationToken)
 		{
-			var inventories = new Inventories();
-			return inventories.InventoryGetByInventoryIdAsync(inventoryGetByInventoryIdRQ).WaitAndResults();
+			return _inventories.InventoryGetByInventoryIdAsync(inventoryGetByInventoryIdRQ).WaitAndResults();
 		}
 
 		/// <summary>
@@ -124,8 +124,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ProducesResponseType(typeof(ApiResponse<InventoryUpdStatusRS>), 200)]
 		public InventoryUpdStatusRS InventoryUpdStatus([FromBody] InventoryUpdStatusRQ inventoryUpdStatusRQ, CancellationToken cancellationToken)
 		{
-			var inventories = new Inventories();
-			return inventories.InventoryUpdStatusAsync(inventoryUpdStatusRQ).WaitAndResults();
+			return _inventories.InventoryUpdStatusAsync(inventoryUpdStatusRQ).WaitAndResults();
 		}
 		#endregion
 	}

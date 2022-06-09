@@ -65,10 +65,10 @@ namespace Peninsular.UserControls.Inventories
 						InventoryId = item.InventoryId,
 						Warehouse = item.Warehouse,
 						User = item.User,
-						CreatedDate = item.CreatedDate.ToString("dd/MM/yyyy"),
-						ClosedDate = item.ClosedDate != DateTime.MinValue ?  item.ClosedDate.ToString("dd/MM/yyyy") : string.Empty,
+						CreatedDate = item.CreatedDate.ToString("dd/MM/yyyy HH:mm"),
+						ClosedDate = item.ClosedDate != DateTime.MinValue ? item.ClosedDate.ToString("dd/MM/yyyy HH:mm") : string.Empty,
 						Device = item.Device,
-						Status = item.Status.ToString()
+						Status = item.Status == InventoryStatus.Preparation ? "En preparación" : item.Status == InventoryStatus.Ready ? "Listo" : item.Status == InventoryStatus.Assigned ? "Asignado a un dispositivo" : "Completado"
 					});
 				}
 				LvInventories.ItemsSource = items;
@@ -114,18 +114,24 @@ namespace Peninsular.UserControls.Inventories
 
 		private void BtInventoryAdd_Click(object sender, RoutedEventArgs e)
 		{
-			var inventoryNewApi = new InventoryNewApi();
-			var inventoryNewRQ = new InventoryNewRQ { Warehouse = "PDL" };
-			var inventoryNewRS = inventoryNewApi.Post(inventoryNewRQ);
-			if (inventoryNewRS.Status == "Ok" && inventoryNewRS.Response.Status == ResponseStatus.Success)
+			var warehouse = Warehouses.ShowWindow();
+			if (warehouse != null)
 			{
-				LvInventoriesRefresh(inventoryNewRS.Response.InventoryId);
-			}
-			else
-			{
-				MainOpacity(0.5d);
-				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-				MainOpacity(1d);
+				this.Cursor = Cursors.Wait;
+				var inventoryNewApi = new InventoryNewApi();
+				var inventoryNewRQ = new InventoryNewRQ { Warehouse = warehouse.Reference };
+				var inventoryNewRS = inventoryNewApi.Post(inventoryNewRQ);
+				if (inventoryNewRS.Status == "Ok" && inventoryNewRS.Response.Status == ResponseStatus.Success)
+				{
+					LvInventoriesRefresh(inventoryNewRS.Response.InventoryId);
+				}
+				else
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+					MainOpacity(1d);
+				}
+				this.Cursor = Cursors.Arrow;
 			}
 		}
 		private void BtInventoryView_Click(object sender, RoutedEventArgs e)

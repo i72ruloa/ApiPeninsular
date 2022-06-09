@@ -40,8 +40,8 @@
                                 <GridViewColumn Width="100" DisplayMemberBinding="{Binding InventoryId}" Header="Inventario" />
                                 <GridViewColumn Width="100" DisplayMemberBinding="{Binding Warehouse}" Header="Almacén" />
                                 <GridViewColumn Width="300" DisplayMemberBinding="{Binding User}" Header="Usuario" />
-                                <GridViewColumn Width="130" DisplayMemberBinding="{Binding CreatedDate}" Header="F. Creado" />
-                                <GridViewColumn Width="130" DisplayMemberBinding="{Binding ClosedDate}" Header="F. Cerrado" />
+                                <GridViewColumn Width="150" DisplayMemberBinding="{Binding CreatedDate}" Header="Fecha creado" />
+                                <GridViewColumn Width="150" DisplayMemberBinding="{Binding ClosedDate}" Header="Fecha Cerrado" />
                                 <GridViewColumn Width="200" DisplayMemberBinding="{Binding Device}" Header="Dispositivo" />
                                 <GridViewColumn Width="200" DisplayMemberBinding="{Binding Status}" Header="Estado" />
                             </GridView>
