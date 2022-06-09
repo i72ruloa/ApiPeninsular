@@ -21,19 +21,20 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="170"/>
                     </Grid.ColumnDefinitions>
-                    <vsc:TextBoxNumeric Grid.Column="0"  x:Name="TbSimulatorCustomer" Width="220" materialDesign:HintAssist.Hint="Cliente" TabIndex="1" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" LostFocus="TbSimulatorCustomer_LostFocus"/>
+                    <TextBox Grid.Column="0" x:Name="TbSimulatorCustomer" materialDesign:HintAssist.Hint="Cliente" TabIndex="1" Width="220"  VerticalAlignment="Center" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" LostFocus="TbSimulatorCustomer_LostFocus" Grid.ColumnSpan="2"/>
                     <Label Grid.Column="1" x:Name="LbSimulatorCustomer" Width="600" FontSize="16" Margin="20 0 0 0" VerticalAlignment="Center" HorizontalAlignment="Left" />
                     <Button Grid.Column="2" x:Name="BtSimulatorCustomer" Content="Seleccionar cliente" VerticalAlignment="Center"  Click="BtSimulatorCustomer_Click"/>
                 </Grid>
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="240"/>
+                        <ColumnDefinition Width="87.057"/>
+                        <ColumnDefinition Width="152.943"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="170"/>
                     </Grid.ColumnDefinitions>
-                    <TextBox Grid.Column="0" x:Name="TbSimulatorItem" materialDesign:HintAssist.Hint="Artículo" TabIndex="2" Width="220"  VerticalAlignment="Center" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" LostFocus="TbSimulatorItem_LostFocus"/>
-                    <Label Grid.Column="1" x:Name="LbSimulatorItem" Width="600" FontSize="16" Margin="20 0 0 0" VerticalAlignment="Center" HorizontalAlignment="Left" />
-                    <Button Grid.Column="2" x:Name="BtSimulatorItem" Content="Seleccionar artículo" VerticalAlignment="Center" Click="BtSimulatorItem_Click"/>
+                    <TextBox Grid.Column="0" x:Name="TbSimulatorItem" materialDesign:HintAssist.Hint="Artículo" TabIndex="2" Width="220"  VerticalAlignment="Center" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" LostFocus="TbSimulatorItem_LostFocus" Grid.ColumnSpan="2"/>
+                    <Label Grid.Column="2" x:Name="LbSimulatorItem" Width="600" FontSize="16" Margin="20,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.ColumnSpan="2" />
+                    <Button Grid.Column="3" x:Name="BtSimulatorItem" Content="Seleccionar artículo" VerticalAlignment="Center" Click="BtSimulatorItem_Click"/>
                 </Grid>
                 <ComboBox x:Name="CbSimulatorTransport" materialDesign:HintAssist.Hint="Tipo de transporte" TabIndex="3" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Width="220" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16" Cursor="Hand" HorizontalAlignment="Left"/>
                 <TextBox x:Name="TbSimulatorOrder" materialDesign:HintAssist.Hint="Pedido" TabIndex="4" Width="220" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Foreground="{DynamicResource PrimaryBlackColor}" FontSize="16"/>

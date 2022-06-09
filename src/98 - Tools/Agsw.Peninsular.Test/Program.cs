@@ -52,49 +52,6 @@ namespace Agsw.Peninsular.Data.Backend.Test
 
 			//IDalSTOCK dalSTOCK = new DalSTOCK();
 			//var stocks = dalSTOCK.GetByConoWhlo(1M, "PDL");
-
-
-			var domains = new Dictionary<string, string>
-			{
-				{ "pilato.es", "" },
-				{ "yomapai.com", "" },
-				{ "flightalert24.com", "" },
-				{ "findandgo.com", "" }
-			};
-
-			var myWanIp = GetIpPublica();
-
-			foreach (var domain in domains)
-			{
-				var host = Dns.GetHostEntry(domain.Key);
-				if (host != null)
-				{
-					var domainIp = host.AddressList.FirstOrDefault().ToString();
-					if (domainIp != myWanIp)
-					{
-
-						var Test = string.Empty;
-					}
-				}
-			}
-		}
-
-		public static string GetIpPublica()
-		{
-			string publicIPAddress;
-
-			var request = (HttpWebRequest)WebRequest.Create("https://api.ipify.org/");
-			request.UserAgent = "curl";
-			request.Method = "GET";
-
-			using (var response = request.GetResponse())
-			{
-				using (var reader = new StreamReader(response.GetResponseStream()))
-				{
-					publicIPAddress = reader.ReadToEnd();
-				}
-			}
-			return publicIPAddress.Replace("\n", "");
 		}
 	}
 }

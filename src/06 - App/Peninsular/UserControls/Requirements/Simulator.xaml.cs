@@ -26,7 +26,6 @@ namespace Peninsular.UserControls.Requirements
 			InitializeComponent();
 
 			CbSimulatorTransport.Items.Clear();
-			CbSimulatorTransport.Items.Add("Todos los transportes");
 			CbSimulatorTransport.Items.Add("Transporte normal");
 			CbSimulatorTransport.Items.Add("Transporte basculante");
 			CbSimulatorTransport.Items.Add("Contenedor 20 piés");
@@ -67,7 +66,7 @@ namespace Peninsular.UserControls.Requirements
 			var customer = Customers.ShowWindow(false);
 			if (customer != null)
 			{
-				TbSimulatorCustomer.TextBoxValue = customer.MovexId;
+				TbSimulatorCustomer.Text = customer.MovexId.ToString();
 				LbSimulatorCustomer.Content = customer.Name;
 			}
 		}
@@ -83,17 +82,20 @@ namespace Peninsular.UserControls.Requirements
 
 		private void TbSimulatorCustomer_LostFocus(object sender, RoutedEventArgs e)
 		{
-			if (TbSimulatorCustomer.TextBoxValue != 0)
+
+			if (!string.IsNullOrEmpty(TbSimulatorCustomer.Text))
 			{
-				var item = _customers.FirstOrDefault(i => i.MovexId == TbSimulatorCustomer.TextBoxValue);
+				TbSimulatorCustomer.Text = TbSimulatorCustomer.Text.Trim().ToUpper();
+
+				var item = _customers.FirstOrDefault(i => i.MovexId.ToString() == TbSimulatorCustomer.Text);
 				if (item != null)
 					LbSimulatorCustomer.Content = item.Name;
 				else
 				{
 					MainOpacity(0.5d);
-					Message.ShowWindow($"El cliente {TbSimulatorCustomer.TextBoxValue} no existe.", Message.MessageType.Ok);
+					Message.ShowWindow($"El cliente {TbSimulatorCustomer.Text} no existe.", Message.MessageType.Ok);
 					MainOpacity(1d);
-					TbSimulatorCustomer.TextBoxValue = 0;
+					TbSimulatorCustomer.Text = string.Empty;
 					LbSimulatorCustomer.Content = "Seleccionar cliente";
 					TbSimulatorCustomer.Focus();
 				}
@@ -106,7 +108,7 @@ namespace Peninsular.UserControls.Requirements
 		{
 			if (!string.IsNullOrWhiteSpace(TbSimulatorItem.Text))
 			{
-				TbSimulatorItem.Text.Trim();
+				TbSimulatorItem.Text = TbSimulatorItem.Text.Trim().ToUpper();
 				var item = _items.FirstOrDefault(i => i.Articulo == TbSimulatorItem.Text);
 				if (item != null)
 					LbSimulatorItem.Content = item.Nombre;
@@ -126,7 +128,8 @@ namespace Peninsular.UserControls.Requirements
 
 		private void BtSimulator_Click(object sender, RoutedEventArgs e)
 		{
-			if (TbSimulatorCustomer.TextBoxValue == 0)
+				TbSimulatorCustomer.Text = TbSimulatorCustomer.Text.Trim().ToUpper();
+			if (string.IsNullOrEmpty(TbSimulatorCustomer.Text))
 			{
 				MainOpacity(0.5d);
 				Message.ShowWindow($"Debe de seleccionar un cliente.", Message.MessageType.Ok);
@@ -134,6 +137,7 @@ namespace Peninsular.UserControls.Requirements
 				return;
 			}
 
+				TbSimulatorItem.Text = TbSimulatorItem.Text.Trim().ToUpper();
 			if (string.IsNullOrWhiteSpace(TbSimulatorItem.Text))
 			{
 				MainOpacity(0.5d);
@@ -147,7 +151,7 @@ namespace Peninsular.UserControls.Requirements
 			var requirementRetrieveApi = new RequirementRetrieveApi();
 			var requirementRetrieveRQ = new RequirementRetrieveRQ
 			{
-				Customer = decimal.ToInt32(TbSimulatorCustomer.TextBoxValue),
+				Customer = int.Parse(TbSimulatorCustomer.Text),
 				Item = TbSimulatorItem.Text,
 				Transport = CbSimulatorTransport.Text,
 				Order = TbSimulatorOrder.Text

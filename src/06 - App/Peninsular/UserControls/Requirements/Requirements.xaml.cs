@@ -34,6 +34,7 @@ namespace Peninsular.UserControls.Requirements
 			ehRequirementCancel = new RoutedEventHandler(BtRequirementCancel_Click);
 			ehRequirementApply = new RoutedEventHandler(BtRequirementApply_Click);
 
+			_customer = new Customer { MovexId = 0 };
 			RequirementDisplayPanel(1);
 		}
 
@@ -62,7 +63,6 @@ namespace Peninsular.UserControls.Requirements
 
 			if (_customer != null)
 			{
-
 				var requirementGetByCustomerApi = new RequirementGetByCustomerApi();
 				var requirementGetByCustomerRQ = new RequirementGetByCustomerRQ { Customer = _customer != null ? _customer.MovexId : 0 };
 				var requirementGetByCustomerRS = requirementGetByCustomerApi.Post(requirementGetByCustomerRQ);
@@ -127,7 +127,7 @@ namespace Peninsular.UserControls.Requirements
 						items.Add(new RequirementItem
 						{
 							ConfigurationId = item.ConfigurationId,
-							Item = !string.IsNullOrEmpty(item.Item.Articulo) ? $"{item.Item.Articulo } - {item.Item.Nombre}" : "Todos los artículos",
+							Item = !string.IsNullOrEmpty(item.Item.Articulo) ? $"{item.Item.Articulo} - {item.Item.Nombre}" : "Todos los artículos",
 							Transport = item.Transport,
 							Order = item.Order,
 							Extension = item.Extension.Name,
@@ -207,7 +207,7 @@ namespace Peninsular.UserControls.Requirements
 		private void BtRequirementCustomer_Click(object sender, RoutedEventArgs e)
 		{
 			MainOpacity(0.5d);
-			var customer = Customers.ShowWindow(false);
+			var customer = Customers.ShowWindow(true);
 			MainOpacity(1d);
 			if (customer != null)
 			{
@@ -287,7 +287,10 @@ namespace Peninsular.UserControls.Requirements
 		private void RequirementLoad()
 		{
 			var requirementItem = (RequirementItem)LvRequirements.SelectedItem;
-			LbConfigurationCustomer.Content = $"{_customer.MovexId} - {_customer.Name}";
+			if (_customer.MovexId != 0)
+				LbConfigurationCustomer.Content = $"{_customer.MovexId} - {_customer.Name}";
+			else
+				LbConfigurationCustomer.Content = "Todos los clientes";
 			LbConfigurationItem.Content = requirementItem.Item;
 			LbConfigurationTransport.Content = requirementItem.Transport;
 			LbConfigurationOrder.Content = requirementItem.Order;

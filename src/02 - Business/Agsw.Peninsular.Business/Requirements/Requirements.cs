@@ -305,7 +305,6 @@ namespace Agsw.Peninsular.Business.Requirements
 			{
 				try
 				{
-					#region Mapping fields
 					foreach (var configuration in await _dalConfiguration.GetByCustomerAsync(requirementRetrieveRQ.Customer).ConfigureAwait(false))
 					{
 						if ((configuration.Item.Articulo == requirementRetrieveRQ.Item || string.IsNullOrWhiteSpace(configuration.Item.Articulo)) &&
@@ -316,14 +315,16 @@ namespace Agsw.Peninsular.Business.Requirements
 
 					foreach (var configuration in await _dalConfiguration.GetByCustomerAsync(0).ConfigureAwait(false))
 					{
+						if (string.IsNullOrEmpty(configuration.Order)) configuration.Order = string.Empty;
+
 						var requirement = RequirementMapping(requirementRetrieveRQ.Customer, configuration);
 
 						var checkExist = requirementRetrieveRS.Requirements.FirstOrDefault(i => i.Item.Articulo == requirement.Item.Articulo &&
-																									 i.Transport == requirement.Transport &&
-																									 i.Extension.ExtensionId == requirement.Extension.ExtensionId);
+																								i.Transport == requirement.Transport &&
+																								i.Extension.ExtensionId == requirement.Extension.ExtensionId);
 						if (checkExist == null)
 
-							if ((configuration.Item.Articulo == requirementRetrieveRQ.Item || string.IsNullOrWhiteSpace(configuration.Item.Articulo)) &&
+							if ((configuration.Item.Articulo == requirementRetrieveRQ.Item || configuration.Item.Articulo == null) &&
 								(configuration.Transport == requirementRetrieveRQ.Transport || configuration.Transport == "Todos los transportes") &&
 								(requirementRetrieveRQ.Order == configuration.Order))
 								requirementRetrieveRS.Requirements.Add(requirement);
@@ -332,14 +333,30 @@ namespace Agsw.Peninsular.Business.Requirements
 
 					foreach (var requirement in requirementRetrieveRS.Requirements)
 					{
+						var customerRequirementExist = false;
 						foreach (var value in await _dalRequirement.GetByCustomerConfigurationIdAsync(requirementRetrieveRQ.Customer, requirement.ConfigurationId).ConfigureAwait(false))
 						{
+							customerRequirementExist = true;
+
 							requirement.Values.Add(new RequirementValue
 							{
 								Index = value.Index,
 								Value1 = value.Value1,
 								Value2 = value.Value2
 							});
+						}
+
+						if (!customerRequirementExist)
+						{
+							foreach (var value in await _dalRequirement.GetByCustomerConfigurationIdAsync(0, requirement.ConfigurationId).ConfigureAwait(false))
+							{
+								requirement.Values.Add(new RequirementValue
+								{
+									Index = value.Index,
+									Value1 = value.Value1,
+									Value2 = value.Value2
+								});
+							}
 						}
 
 						if (requirement.Extension.Type == RequirementsExtensionType.List)
@@ -362,7 +379,6 @@ namespace Agsw.Peninsular.Business.Requirements
 						}
 
 					}
-					#endregion
 
 					requirementRetrieveRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
 				}
@@ -381,7 +397,6 @@ namespace Agsw.Peninsular.Business.Requirements
 
 			return requirementRetrieveRS;
 		}
-
 
 		private Requirement RequirementMapping(int customer, Agsw.Peninsular.Data.Entities.REQ.Configuration configuration)
 		{

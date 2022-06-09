@@ -20,7 +20,7 @@
                     <Button x:Name="BtRequirementRefresh" ToolTip="Actualizar" Click="BtRequirementRefresh_Click" Content="{materialDesign:PackIcon Kind=Refresh}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                     <Separator/>
                     <Button x:Name="BtRequirementCustomer" ToolTip="Seleccionar cliente" Click="BtRequirementCustomer_Click" Content="{materialDesign:PackIcon Kind=AccountMultiple}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
-                    <Label x:Name="LbRequirementCustomer" Content="Seleccinar cliente" VerticalAlignment="Center" FontSize="16"/>
+                    <Label x:Name="LbRequirementCustomer" Content="Todos los clientes" VerticalAlignment="Center" FontSize="16"/>
                 </ToolBar>
 
                 <Border Grid.Row="1" Margin="3 0 3 3" BorderThickness="1" BorderBrush="LightGray">
