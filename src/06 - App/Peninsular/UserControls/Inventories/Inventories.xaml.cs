@@ -110,6 +110,9 @@ namespace Peninsular.UserControls.Inventories
 				BtInventoryView.IsEnabled = false;
 				BtInventoryDelete.IsEnabled = false;
 			}
+
+			if (LvInventories.SelectedItems.Count > 0 && ((InventoryItem)LvInventories.SelectedItem).Status != "En preparación")
+				BtInventoryDelete.IsEnabled = false;
 		}
 		private void LvInventories_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
@@ -193,19 +196,41 @@ namespace Peninsular.UserControls.Inventories
 
 		private void MnInventoryStatusPreparation_Click(object sender, RoutedEventArgs e)
 		{
-
+			var inventoryId = ((InventoryItem)LvInventories.SelectedItem).InventoryId;
+			UpdateStatus(inventoryId, InventoryStatus.Preparation);
+			LvInventoriesRefresh(inventoryId);
 		}
 		private void MnInventoryStatusReady_Click(object sender, RoutedEventArgs e)
 		{
-
+			var inventoryId = ((InventoryItem)LvInventories.SelectedItem).InventoryId;
+			UpdateStatus(inventoryId, InventoryStatus.Ready);
+			LvInventoriesRefresh(inventoryId);
 		}
 		private void MnInventoryStatusAssigned_Click(object sender, RoutedEventArgs e)
 		{
-
+			var inventoryId = ((InventoryItem)LvInventories.SelectedItem).InventoryId;
+			UpdateStatus(inventoryId, InventoryStatus.Assigned);
+			LvInventoriesRefresh(inventoryId);
 		}
 		private void MnInventoryStatusCompleted_Click(object sender, RoutedEventArgs e)
 		{
-
+			var inventoryId = ((InventoryItem)LvInventories.SelectedItem).InventoryId;
+			UpdateStatus(inventoryId, InventoryStatus.Completed);
+			LvInventoriesRefresh(inventoryId);
+		}
+		private void UpdateStatus(int inventoryId, InventoryStatus status)
+		{
+			this.Cursor = Cursors.Arrow;
+			var inventoryUpdStatusApi = new InventoryUpdStatusApi();
+			var inventoryUpdStatusRQ = new InventoryUpdStatusRQ { InventoryId = inventoryId, Status = status };
+			var inventoryUpdStatusRS = inventoryUpdStatusApi.Post(inventoryUpdStatusRQ);
+			if (inventoryUpdStatusRS.Status != "Ok" || inventoryUpdStatusRS.Response.Status != ResponseStatus.Success)
+			{
+				MainOpacity(0.5d);
+				Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+				MainOpacity(1d);
+			}
+			this.Cursor = Cursors.Wait;
 		}
 
 		private void InventoryDisplayPanel(int panel)
