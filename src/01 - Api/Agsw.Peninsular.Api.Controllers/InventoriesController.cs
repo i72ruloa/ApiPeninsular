@@ -126,6 +126,21 @@ namespace Agsw.Peninsular.Api.Controllers
 		{
 			return _inventories.InventoryUpdStatusAsync(inventoryUpdStatusRQ).WaitAndResults();
 		}
+
+		/// <summary>
+		/// Post Inventory Del request
+		/// </summary>
+		/// <param name="inventoryDelRQ">Inventory Del Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory Del api response</returns>
+		[HttpPost("inventories/del")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<InventoryDelRS>), 200)]
+		public InventoryDelRS InventoryDel([FromBody] InventoryDelRQ inventoryDelRQ, CancellationToken cancellationToken)
+		{
+			return _inventories.InventoryDelAsync(inventoryDelRQ).WaitAndResults();
+		}
 		#endregion
 	}
 }

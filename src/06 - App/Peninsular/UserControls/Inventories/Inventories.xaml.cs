@@ -1,9 +1,6 @@
-﻿using Agsw.Peninsular.Models.Enums;
-using Agsw.Peninsular.Models.Inventories;
-using Peninsular.Api.Client.Api.Inventories;
-using Peninsular.Windows;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,6 +11,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Agsw.Peninsular.Models.Enums;
+using Agsw.Peninsular.Models.Inventories;
+using Peninsular.Api.Client.Api.Inventories;
+using Peninsular.Windows;
 
 namespace Peninsular.UserControls.Inventories
 {
@@ -24,6 +25,8 @@ namespace Peninsular.UserControls.Inventories
 	{
 		public delegate void EventHandler(Object sender, object e);
 		public event EventHandler EhOpacity;
+		private Inventory _inventory;
+		private bool _inventoryLoad = false;
 
 		public Inventories()
 		{
@@ -32,6 +35,7 @@ namespace Peninsular.UserControls.Inventories
 
 		private void UserControl_Loaded(object sender, RoutedEventArgs e)
 		{
+			InventoryDisplayPanel(1);
 			LvInventoriesRefresh();
 		}
 		protected virtual void MainOpacity(object e)
@@ -136,46 +140,47 @@ namespace Peninsular.UserControls.Inventories
 		}
 		private void BtInventoryView_Click(object sender, RoutedEventArgs e)
 		{
-			//_isInventoryNew = false;
-			//_isInventoryChanged = false;
-			//TbValues.Visibility = Visibility.Visible;
-			//if (LvInventories.SelectedItems.Count > 0)
-			//{
-			//	this.Cursor = Cursors.Wait;
-			//	var settings = Settings.GetInstance();
-			//	var inventoryGetByIdApi = new InventoryGetByIdApi();
-			//	var inventoryGetByIdRQ = new InventoryGetByIdRQ { InventoryId = ((InventoryItem)LvInventories.SelectedItem).InventoryId };
-			//	var inventoryGetByIdRS = inventoryGetByIdApi.Post(inventoryGetByIdRQ);
-			//	if (inventoryGetByIdRS.Status == "Ok" && inventoryGetByIdRS.Response.Status == ResponseStatus.Success)
-			//	{
-			//		_inventory = inventoryGetByIdRS.Response.Inventory;
-			//		InventoryLoad();
-			//		InventoryDisplayPanel(2);
-			//	}
-			//	else
-			//	{
-			//		MainOpacity(0.5d);
-			//		Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-			//		MainOpacity(1d);
-			//	}
-			//	this.Cursor = Cursors.Arrow;
-			//}
+			if (LvInventories.SelectedItems.Count > 0)
+			{
+				this.Cursor = Cursors.Wait;
+				_inventoryLoad = true;
+				var inventoryGetByInventoryIdApi = new InventoryGetByInventoryIdApi();
+				var inventoryGetByInventoryIdRQ = new InventoryGetByInventoryIdRQ { InventoryId = ((InventoryItem)LvInventories.SelectedItem).InventoryId };
+				var inventoryGetByInventoryIdRS = inventoryGetByInventoryIdApi.Post(inventoryGetByInventoryIdRQ);
+				if (inventoryGetByInventoryIdRS.Status == "Ok" && inventoryGetByInventoryIdRS.Response.Status == ResponseStatus.Success)
+				{
+					_inventory = inventoryGetByInventoryIdRS.Response.Inventory;
+					CbInventoryLeidos.IsChecked = true;
+					CbInventorySinLeer.IsChecked = true;
+					CbInventoryNuevos.IsChecked = true;
+					InventoryDisplayPanel(2);
+					LvInventoriesDetailRefresh();
+				}
+				else
+				{
+					MainOpacity(0.5d);
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+					MainOpacity(1d);
+				}
+				_inventoryLoad = false;
+				this.Cursor = Cursors.Arrow;
+			}
 		}
 		private void BtInventoryDelete_Click(object sender, RoutedEventArgs e)
 		{
 			MainOpacity(0.5d);
-			//var inventory = (InventoryItem)LvInventories.SelectedItem;
-			//if (Message.ShowWindow($"¿Desea eliminar la inventorya {inventory.Description}?", Message.MessageType.YesNo) == Message.MessageReturn.Yes)
-			//{
-			//	var settings = Settings.GetInstance();
-			//	var inventoryDelApi = new InventoryDelApi();
-			//	var inventoryDelRQ = new InventoryDelRQ { InventoryId = inventory.InventoryId };
-			//	var inventoryDelRS = inventoryDelApi.Post(inventoryDelRQ);
-			//	if (inventoryDelRS.Status == "Ok" && inventoryDelRS.Response.Status == ResponseStatus.Success)
-			//		LvInventoriesRefresh();
-			//	else
-			//		Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-			//}
+			var inventory = (InventoryItem)LvInventories.SelectedItem;
+			if (Message.ShowWindow($"¿Desea eliminar la inventorio {inventory.InventoryId}?", Message.MessageType.YesNo) == Message.MessageReturn.Yes)
+			{
+				var settings = Settings.GetInstance();
+				var inventoryDelApi = new InventoryDelApi();
+				var inventoryDelRQ = new InventoryDelRQ { InventoryId = inventory.InventoryId };
+				var inventoryDelRS = inventoryDelApi.Post(inventoryDelRQ);
+				if (inventoryDelRS.Status == "Ok" && inventoryDelRS.Response.Status == ResponseStatus.Success)
+					LvInventoriesRefresh();
+				else
+					Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
+			}
 			MainOpacity(1d);
 		}
 		private void BtInventoryRefresh_Click(object sender, RoutedEventArgs e)
@@ -186,104 +191,21 @@ namespace Peninsular.UserControls.Inventories
 				LvInventoriesRefresh();
 		}
 
-		private void BtInventoryOk_Click(object sender, RoutedEventArgs e)
+		private void MnInventoryStatusPreparation_Click(object sender, RoutedEventArgs e)
 		{
-			if (InventoryCheck())
-			{
-				InventorySave();
-				InventoryDisplayPanel(1);
-			}
-		}
-		private void BtInventoryCancel_Click(object sender, RoutedEventArgs e)
-		{
-			InventoryDisplayPanel(1);
-		}
-		private void BtInventoryApply_Click(object sender, RoutedEventArgs e)
-		{
-			if (InventoryCheck())
-			{
-				InventorySave();
-			}
-		}
-
-		private bool InventoryCheck()
-		{
-			//if (string.IsNullOrEmpty(TbInventoryDescription.Text))
-			//{
-			//	TbInventory.IsSelected = true;
-			//	MainOpacity(0.5d);
-			//	Message.ShowWindow("El campo descripción es obligatorio.", Message.MessageType.Ok);
-			//	MainOpacity(1d);
-			//	TbInventoryDescription.Focus();
-			//	return false;
-			//}
-
-			return true;
-		}
-
-		private void InventoryLoad()
-		{
-			var settings = Settings.GetInstance();
-
-			//if (_inventory.CreatedDate != DateTime.MinValue)
-			//	TbInventoryCreated.Content = $"{_inventory.CreatedUser} - {_inventory.CreatedDate.ToString("dd/MM/yyyy HH:mm:ss")}";
-			//else
-			//	TbInventoryCreated.Content = string.Empty;
-
-			//if (_inventory.UpdatedDate.HasValue)
-			//	TbInventoryUpdated.Content = $"{_inventory.UpdatedUser} - {_inventory.UpdatedDate.Value.ToString("dd/MM/yyyy HH:mm:ss")}";
-			//else
-			//	TbInventoryUpdated.Content = string.Empty;
 
 		}
-		private void InventoryRestore()
+		private void MnInventoryStatusReady_Click(object sender, RoutedEventArgs e)
 		{
+
 		}
-		private void InventorySave()
+		private void MnInventoryStatusAssigned_Click(object sender, RoutedEventArgs e)
 		{
-			this.Cursor = Cursors.Wait;
 
-			//InventoryRestore();
+		}
+		private void MnInventoryStatusCompleted_Click(object sender, RoutedEventArgs e)
+		{
 
-			//var settings = Settings.GetInstance();
-			//if (_isInventoryNew)
-			//{
-			//	var inventoryAddApi = new InventoryAddApi();
-			//	var inventoryAddRQ = new InventoryAddRQ
-			//	{
-			//		Description = _inventory.Description
-			//	};
-			//	var inventoryAddRS = inventoryAddApi.Post(inventoryAddRQ);
-			//	if (inventoryAddRS.Status == "Ok" || inventoryAddRS.Response.Status == ResponseStatus.Success)
-			//		_inventory.InventoryId = inventoryAddRS.Response.InventoryId;
-			//	else
-			//	{
-			//		MainOpacity(0.5d);
-			//		Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-			//		MainOpacity(1d);
-			//	}
-			//}
-			//else
-			//{
-			//	var inventoryUpdApi = new InventoryUpdApi();
-			//	var inventoryUpdRQ = new InventoryUpdRQ
-			//	{
-			//		InventoryId = _inventory.InventoryId,
-			//		Description = _inventory.Description
-			//	};
-			//	var inventoryUpdRS = inventoryUpdApi.Post(inventoryUpdRQ);
-			//	if (inventoryUpdRS.Status != "Ok" || inventoryUpdRS.Response.Status != ResponseStatus.Success)
-			//	{
-			//		MainOpacity(0.5d);
-			//		Message.ShowWindow("Ha ocurrido un error en la transacción.", Message.MessageType.Ok);
-			//		MainOpacity(1d);
-			//	}
-			//}
-
-			//_isInventoryNew = false;
-			//TbValues.Visibility = Visibility.Visible;
-			//_isInventoryChanged = true;
-			this.Cursor = Cursors.Arrow;
 		}
 
 		private void InventoryDisplayPanel(int panel)
@@ -291,48 +213,14 @@ namespace Peninsular.UserControls.Inventories
 			switch (panel)
 			{
 				case 1:
-					//Buttons.OkClick.DeRegisterHandler(ehInventoryOk);
-					//Buttons.CancelClick.DeRegisterHandler(ehInventoryCancel);
-					//Buttons.ApplyClick.DeRegisterHandler(ehInventoryApply);
-					//Buttons.ApplyEnabled.DeRegisterObject(InventoryPanel1);
-					//if (_isInventoryChanged)
-					//	LvInventoriesRefresh(_inventory.InventoryId);
-					//InventoryPanel1.Visibility = Visibility.Visible;
-					//InventoryPanel2.Visibility = Visibility.Collapsed;
-					//TbInventory.IsSelected = true;
+					InventoryPanel1.Visibility = Visibility.Visible;
+					InventoryPanel2.Visibility = Visibility.Collapsed;
 					break;
 				case 2:
-					//Buttons.OkClick.RegisterHandler(ehInventoryOk);
-					//Buttons.CancelClick.RegisterHandler(ehInventoryCancel);
-					//Buttons.ApplyClick.RegisterHandler(ehInventoryApply);
-					//Buttons.ApplyEnabled.RegisterObject(InventoryPanel1);
-					//Buttons.ApplyEnabled.SetValue(InventoryPanel1, false);
-					//InventoryPanel1.Visibility = Visibility.Collapsed;
-					//InventoryPanel2.Visibility = Visibility.Visible;
-					//InventoryValueDisplayPanel(1);
+					InventoryPanel1.Visibility = Visibility.Collapsed;
+					InventoryPanel2.Visibility = Visibility.Visible;
 					break;
 			}
-		}
-
-		private void InventoryPanel2_KeyDown(object sender, KeyEventArgs e)
-		{
-			switch (e.Key)
-			{
-				case Key.Enter:
-					BtInventoryOk_Click(Buttons, null);
-					break;
-				case Key.Escape:
-					BtInventoryCancel_Click(Buttons, null);
-					break;
-			}
-		}
-		private void InventoryPanel2_TextChanged(object sender, TextChangedEventArgs e)
-		{
-			//Buttons.ApplyEnabled.SetValue(InventoryPanel1, true);
-		}
-		private void InventoryPanel2_SelectionChanged(object sender, SelectionChangedEventArgs e)
-		{
-			//Buttons.ApplyEnabled.SetValue(InventoryPanel1, true);
 		}
 
 		protected class InventoryItem
@@ -346,6 +234,181 @@ namespace Peninsular.UserControls.Inventories
 			public string Status { get; set; }
 		}
 
+		#endregion
+
+		#region Inventories detail
+		private void LvInventoriesDetailRefresh()
+		{
+			LvInventoriesDetailRefresh(0M);
+		}
+		private void LvInventoriesDetailRefresh(decimal Id)
+		{
+			LbInventoryId.Content = _inventory.InventoryId.ToString();
+
+			InventoryMedidaItem inventoryMedidaItem = null;
+			var inventoryMedidaItems = new List<InventoryMedidaItem>();
+			var medida = decimal.Zero;
+			var cantidad = 0;
+			var kilos = decimal.Zero;
+			var leidos = 0;
+			var sinLeer = 0;
+			var nuevos = 0;
+
+			foreach (var item in _inventory.Items)
+			{
+				if (medida != item.Medida)
+				{
+					medida = item.Medida;
+					if (inventoryMedidaItem != null)
+					{
+						inventoryMedidaItem.Cantidad = cantidad.ToString("###,###,##0");
+						inventoryMedidaItem.Kilos = kilos.ToString("###,###,##0");
+						inventoryMedidaItem.Leidos = leidos != 0 ? leidos.ToString("###,###,##0") : string.Empty;
+						inventoryMedidaItem.SinLeer = sinLeer != 0 ? sinLeer.ToString("###,###,##0") : string.Empty;
+						inventoryMedidaItem.Nuevos = nuevos != 0 ? nuevos.ToString("###,###,##0") : string.Empty;
+						if (leidos != 0 || sinLeer != 0 || nuevos != 0)
+							inventoryMedidaItems.Add(inventoryMedidaItem);
+						cantidad = 0;
+						kilos = decimal.Zero;
+						leidos = 0;
+						sinLeer = 0;
+						nuevos = 0;
+					}
+					inventoryMedidaItem = new InventoryMedidaItem
+					{
+						Id = item.Medida,
+						Medida = item.Medida.ToString("###,###,##0.00"),
+						Articulos = new List<InventoryArticuloItem>()
+					};
+				}
+
+				var check = false;
+				var estado = string.Empty;
+				if (CbInventoryLeidos.IsChecked.Value && item.Origin == InventoryOrigin.Movex && item.Read)
+				{
+					check = true;
+					estado = "Leido";
+				}
+				if (!check && CbInventorySinLeer.IsChecked.Value && item.Origin == InventoryOrigin.Movex && !item.Read)
+				{
+					check = true;
+					estado = "Sin leer";
+				}
+				if (!check && CbInventoryNuevos.IsChecked.Value && item.Origin == InventoryOrigin.Device)
+				{
+					check = true;
+					estado = "Nuevo";
+				}
+
+				if (check)
+				{
+					inventoryMedidaItem.Articulos.Add(new InventoryArticuloItem
+					{
+						Estado = estado,
+						Ticket = item.Ticket,
+						Articulo = item.Articulo,
+						ArticuloDescripcion = item.ArticuloDescripcion,
+						AleacionI = item.AleacionI,
+						AleacionE = item.AleacionE,
+						Kilos = item.Kilos.ToString("###,###,##0"),
+						Colada = item.Colada,
+						Pedido = item.Pedido,
+						Linea = item.Linea != 0 ? item.Linea.ToString() : string.Empty,
+						Fecha = item.Fecha.ToString("dd/MM/yyyy"),
+						Cliente = item.Cliente,
+						ClienteNombre = item.ClienteNombre,
+						ClienteFinal = item.ClienteFinal,
+						ClienteFinalNombre = item.ClienteFinalNombre,
+					});
+
+					cantidad++;
+					kilos += item.Kilos;
+					if (item.Origin == InventoryOrigin.Movex && item.Read)
+						leidos++;
+					if (item.Origin == InventoryOrigin.Movex && !item.Read)
+						sinLeer++;
+					if (item.Origin == InventoryOrigin.Device)
+						nuevos++;
+				}
+			}
+			if (inventoryMedidaItem != null)
+			{
+				inventoryMedidaItem.Cantidad = cantidad.ToString("###,###,##0");
+				inventoryMedidaItem.Kilos = kilos.ToString("###,###,##0");
+				inventoryMedidaItem.Leidos = leidos != 0 ? leidos.ToString("###,###,##0") : string.Empty;
+				inventoryMedidaItem.SinLeer = sinLeer != 0 ? sinLeer.ToString("###,###,##0") : string.Empty;
+				inventoryMedidaItem.Nuevos = nuevos != 0 ? nuevos.ToString("###,###,##0") : string.Empty;
+				if (leidos != 0 || sinLeer != 0 || nuevos != 0)
+					inventoryMedidaItems.Add(inventoryMedidaItem);
+			}
+
+			LvInventoriesMedidas.ItemsSource = inventoryMedidaItems;
+
+			if (Id != 0)
+			{
+				foreach (var item in LvInventoriesMedidas.Items)
+				{
+					if (((InventoryMedidaItem)item).Id == Id)
+					{
+						LvInventoriesMedidas.SelectedItem = item;
+						break;
+					}
+				}
+			}
+		}
+
+		private void LvInventoriesMedidas_SelectionChanged(object sender, SelectionChangedEventArgs e)
+		{
+			List<InventoryArticuloItem> articulos = null;
+			if (LvInventoriesMedidas.SelectedItems.Count > 0)
+				articulos = ((InventoryMedidaItem)LvInventoriesMedidas.SelectedItem).Articulos;
+			LvInventoriesArticulos.ItemsSource = articulos;
+		}
+		private void CbInventory_Checked(object sender, RoutedEventArgs e)
+		{
+			if (!_inventoryLoad)
+			{
+				if (LvInventoriesMedidas.SelectedItems.Count > 0)
+					LvInventoriesDetailRefresh(((InventoryMedidaItem)LvInventoriesMedidas.SelectedItem).Id);
+				else
+					LvInventoriesDetailRefresh();
+			}
+		}
+
+		private void BtBack_Click(object sender, RoutedEventArgs e)
+		{
+			InventoryDisplayPanel(1);
+		}
+
+		protected class InventoryMedidaItem
+		{
+			public decimal Id { get; set; }
+			public string Medida { get; set; }
+			public string Cantidad { get; set; }
+			public string Kilos { get; set; }
+			public string Leidos { get; set; }
+			public string SinLeer { get; set; }
+			public string Nuevos { get; set; }
+			public List<InventoryArticuloItem> Articulos { get; set; }
+		}
+		protected class InventoryArticuloItem
+		{
+			public string Estado { get; set; }
+			public string Ticket { get; set; }
+			public string Articulo { get; set; }
+			public string ArticuloDescripcion { get; set; }
+			public string AleacionI { get; set; }
+			public string AleacionE { get; set; }
+			public string Kilos { get; set; }
+			public string Colada { get; set; }
+			public string Pedido { get; set; }
+			public string Linea { get; set; }
+			public string Fecha { get; set; }
+			public string Cliente { get; set; }
+			public string ClienteNombre { get; set; }
+			public string ClienteFinal { get; set; }
+			public string ClienteFinalNombre { get; set; }
+		}
 		#endregion
 	}
 }

@@ -385,8 +385,49 @@ namespace Agsw.Peninsular.Business.Inventories
 			return inventoryUpdStatusRS;
 		}
 
+		/// <inheritdoc />
+		/// <summary>
+		/// Inventory Del Status
+		/// </summary>
+		public async Task<InventoryDelRS> InventoryDelAsync(InventoryDelRQ inventoryDelRQ)
+		{
+			var inventoryDelRS = new InventoryDelRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
 
+			using (var watch = Watch.Create("Inventory Del Status request process", LogLevel.Stats))
+			{
+				try
+				{
+					var ret = await _dalInventory.DeleteAsync(inventoryDelRQ.InventoryId).ConfigureAwait(false);
+					if (ret == 0)
+					{
+						inventoryDelRS.Status = ResponseStatus.Error;
+						inventoryDelRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = "Error deleting inventory." });
+						Core.Log.Warning("Error deleting inventory.");
+						return inventoryDelRS;
+					}
 
+					inventoryDelRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					inventoryDelRS.Status = ResponseStatus.Error;
+					inventoryDelRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					inventoryDelRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return inventoryDelRS;
+		}
 		#endregion
 	}
 }

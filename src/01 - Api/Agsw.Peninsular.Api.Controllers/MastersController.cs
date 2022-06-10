@@ -57,7 +57,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		/// <param name="warehouseGetAllRQ">Inventory Get All Api request model</param>
 		/// <param name="cancellationToken">Cancellation token</param>
 		/// <returns>Inventory Get All api response</returns>
-		[HttpPost("masters/warehousegetall")]
+		[HttpPost("masters/warehousesgetall")]
 		[ApiExplorerSettings(GroupName = "v1")]
 		[FormatFilter]
 		[ProducesResponseType(typeof(ApiResponse<WarehouseGetAllRS>), 200)]

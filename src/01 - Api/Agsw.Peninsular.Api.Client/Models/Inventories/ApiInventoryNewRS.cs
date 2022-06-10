@@ -13,7 +13,7 @@ using Peninsular.Api.Client.Models.Api;
 namespace Peninsular.Api.Client.Models.Inventories
 {
 	/// <summary>
-	/// Api Configuration Add response object
+	/// Api Inventory New response object
 	/// </summary>
 	[DataContract]
     public class ApiInventoryNewRS : ApiResponse

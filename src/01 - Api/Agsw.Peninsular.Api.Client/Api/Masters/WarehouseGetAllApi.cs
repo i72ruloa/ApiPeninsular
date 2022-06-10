@@ -17,7 +17,7 @@ namespace Peninsular.Api.Client.Api.Masters
 {
     public class WarehouseGetAllApi : ApiBase
     {
-        private static readonly string Path = "/masters/warehousegetall";
+        private static readonly string Path = "/masters/warehousesgetall";
 
         /// <summary>
         /// Post

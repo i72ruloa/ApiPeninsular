@@ -134,7 +134,7 @@ namespace Peninsular
 			{
 				var inventories = new UserControls.Inventories.Inventories();
 				inventories.EhOpacity += Window_Opacity;
-				ActionTabs.SelectedItem = Vmd.Populate(false, "Inventory", "Inventorio", inventories);
+				ActionTabs.SelectedItem = Vmd.Populate(false, "Inventory", "Inventario", inventories);
 			}
 			else
 				ActionTabs.SelectedItem = tabItem;
