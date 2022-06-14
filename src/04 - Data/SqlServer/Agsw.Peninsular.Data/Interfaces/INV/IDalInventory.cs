@@ -23,6 +23,7 @@ namespace Agsw.Peninsular.Data.Interfaces.INV
 		int Insert(Inventory entity);
 		int Update(Inventory entity);
 		int UpdateStatus(int InventoryId, InventoryStatus status);
+		int UpdateDevice(int InventoryId, string device);
 		int Delete(int InventoryId);
 		#endregion
 
@@ -34,6 +35,7 @@ namespace Agsw.Peninsular.Data.Interfaces.INV
 		Task<int> InsertAsync(Inventory entity);
 		Task<int> UpdateAsync(Inventory entity);
 		Task<int> UpdateStatusAsync(int InventoryId, InventoryStatus status);
+		Task<int> UpdateDeviceAsync(int InventoryId, string device);
 		Task<int> DeleteAsync(int InventoryId);
 		#endregion
 	}

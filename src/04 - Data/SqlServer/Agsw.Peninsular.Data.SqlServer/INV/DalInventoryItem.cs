@@ -93,7 +93,7 @@ namespace Agsw.Peninsular.Data.SqlServer.INV
 				["@ClienteNombre"] = entity.ClienteNombre,
 				["@ClienteFinal"] = entity.ClienteFinal,
 				["@ClienteFinalNombre"] = entity.ClienteFinalNombre,
-				["@Read"] = entity.Read
+				["@Read"] = entity.Read != DateTime.MinValue ? entity.Read : (DateTime?)null,
 			};
 
 			return param;

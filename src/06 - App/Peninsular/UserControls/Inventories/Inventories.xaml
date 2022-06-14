@@ -94,9 +94,9 @@
                                 <ListView.View>
                                     <GridView>
                                         <GridViewColumn Width="160" DisplayMemberBinding="{Binding Medida}" Header="Medidas" />
-                                        <GridViewColumn Width="160" DisplayMemberBinding="{Binding Cantidad}" Header="Cantidad" />
+                                        <GridViewColumn Width="160" DisplayMemberBinding="{Binding Cantidad}" Header="Artículos" />
                                         <GridViewColumn Width="160" DisplayMemberBinding="{Binding Kilos}" Header="Peso" />
-                                        <GridViewColumn Header="Leídos" Width="100">
+                                        <GridViewColumn Header="Leidos" Width="100">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Path=Leidos , TargetNullValue=''}" Foreground="Green"/>
@@ -137,10 +137,28 @@
                                 </ListView.Resources>
                                 <ListView.View>
                                     <GridView>
-                                        <GridViewColumn Header="Estado" Width="100">
+                                        <GridViewColumn Header="Estado" Width="80">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Path=Estado , TargetNullValue=''}"/>
+                                                    <DataTemplate.Triggers>
+                                                        <DataTrigger Binding="{Binding Estado}" Value="Leido">
+                                                            <Setter Property="TextBlock.Foreground" Value="Green"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Estado}" Value="Sin leer">
+                                                            <Setter Property="TextBlock.Foreground" Value="Red"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Estado}" Value="Nuevo">
+                                                            <Setter Property="TextBlock.Foreground" Value="Blue"/>
+                                                        </DataTrigger>
+                                                    </DataTemplate.Triggers>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="Hora lectura" Width="140">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Path=Timestamp , TargetNullValue=''}"/>
                                                     <DataTemplate.Triggers>
                                                         <DataTrigger Binding="{Binding Estado}" Value="Leido">
                                                             <Setter Property="TextBlock.Foreground" Value="Green"/>

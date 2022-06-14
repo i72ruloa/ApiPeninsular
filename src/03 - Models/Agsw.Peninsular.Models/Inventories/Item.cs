@@ -65,6 +65,6 @@ namespace Agsw.Peninsular.Models.Inventories
 		public string ClienteFinalNombre { get; set; }
 
 		[XmlAttribute, DataMember(Name = "read", EmitDefaultValue = false)]
-		public bool Read { get; set; }
+		public DateTime Read { get; set; }
 	}
 }

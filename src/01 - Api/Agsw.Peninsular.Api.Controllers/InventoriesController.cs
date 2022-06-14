@@ -128,6 +128,21 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
+		/// Post Inventory Upd Device request
+		/// </summary>
+		/// <param name="inventoryUpdDeviceRQ">Inventory Upd Device Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory Upd Device api response</returns>
+		[HttpPost("inventories/upddevice")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<InventoryUpdDeviceRS>), 200)]
+		public InventoryUpdDeviceRS InventoryUpdDevice([FromBody] InventoryUpdDeviceRQ inventoryUpdDeviceRQ, CancellationToken cancellationToken)
+		{
+			return _inventories.InventoryUpdDeviceAsync(inventoryUpdDeviceRQ).WaitAndResults();
+		}
+
+		/// <summary>
 		/// Post Inventory Del request
 		/// </summary>
 		/// <param name="inventoryDelRQ">Inventory Del Api request model</param>
@@ -140,6 +155,21 @@ namespace Agsw.Peninsular.Api.Controllers
 		public InventoryDelRS InventoryDel([FromBody] InventoryDelRQ inventoryDelRQ, CancellationToken cancellationToken)
 		{
 			return _inventories.InventoryDelAsync(inventoryDelRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Inventory Close request
+		/// </summary>
+		/// <param name="inventoryCloseRQ">Inventory Close Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory Close api response</returns>
+		[HttpPost("inventories/close")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<InventoryCloseRS>), 200)]
+		public InventoryCloseRS InventoryClose([FromBody] InventoryCloseRQ inventoryCloseRQ, CancellationToken cancellationToken)
+		{
+			return _inventories.InventoryCloseAsync(inventoryCloseRQ).WaitAndResults();
 		}
 		#endregion
 	}

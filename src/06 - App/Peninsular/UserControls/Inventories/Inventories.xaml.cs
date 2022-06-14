@@ -268,7 +268,7 @@ namespace Peninsular.UserControls.Inventories
 		}
 		private void LvInventoriesDetailRefresh(decimal Id)
 		{
-			LbInventoryId.Content = _inventory.InventoryId.ToString();
+			LbInventoryId.Content = $"{_inventory.InventoryId} - {_inventory.Warehouse}";
 
 			InventoryMedidaItem inventoryMedidaItem = null;
 			var inventoryMedidaItems = new List<InventoryMedidaItem>();
@@ -309,12 +309,12 @@ namespace Peninsular.UserControls.Inventories
 
 				var check = false;
 				var estado = string.Empty;
-				if (CbInventoryLeidos.IsChecked.Value && item.Origin == InventoryOrigin.Movex && item.Read)
+				if (CbInventoryLeidos.IsChecked.Value && item.Origin == InventoryOrigin.Movex && item.Read != DateTime.MinValue)
 				{
 					check = true;
 					estado = "Leido";
 				}
-				if (!check && CbInventorySinLeer.IsChecked.Value && item.Origin == InventoryOrigin.Movex && !item.Read)
+				if (!check && CbInventorySinLeer.IsChecked.Value && item.Origin == InventoryOrigin.Movex && item.Read == DateTime.MinValue)
 				{
 					check = true;
 					estado = "Sin leer";
@@ -330,6 +330,7 @@ namespace Peninsular.UserControls.Inventories
 					inventoryMedidaItem.Articulos.Add(new InventoryArticuloItem
 					{
 						Estado = estado,
+						Timestamp = item.Read != DateTime.MinValue ? item.Read.ToString("dd/MM/hh HH:mm:ss") : String.Empty,
 						Ticket = item.Ticket,
 						Articulo = item.Articulo,
 						ArticuloDescripcion = item.ArticuloDescripcion,
@@ -348,9 +349,9 @@ namespace Peninsular.UserControls.Inventories
 
 					cantidad++;
 					kilos += item.Kilos;
-					if (item.Origin == InventoryOrigin.Movex && item.Read)
+					if (item.Origin == InventoryOrigin.Movex && item.Read != DateTime.MinValue)
 						leidos++;
-					if (item.Origin == InventoryOrigin.Movex && !item.Read)
+					if (item.Origin == InventoryOrigin.Movex && item.Read == DateTime.MinValue)
 						sinLeer++;
 					if (item.Origin == InventoryOrigin.Device)
 						nuevos++;
@@ -419,6 +420,7 @@ namespace Peninsular.UserControls.Inventories
 		protected class InventoryArticuloItem
 		{
 			public string Estado { get; set; }
+			public string Timestamp { get; set; }
 			public string Ticket { get; set; }
 			public string Articulo { get; set; }
 			public string ArticuloDescripcion { get; set; }

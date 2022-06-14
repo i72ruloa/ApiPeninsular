@@ -40,6 +40,9 @@ namespace Agsw.Peninsular.Data.SqlServer.INV
 		public int UpdateStatus(int InventoryId, InventoryStatus status)
 			=> Data.ExecuteNonQuery("sp_INV_INVENTORIES_UpdStatus", new { InventoryId = InventoryId, Status = status });
 
+		public int UpdateDevice(int InventoryId, string device)
+			=> Data.ExecuteNonQuery("sp_INV_INVENTORIES_UpdDevice", new { InventoryId = InventoryId, Device = device });
+
 		public int Delete(int InventoryId)
 			=> Data.ExecuteNonQuery("sp_INV_INVENTORIES_Del", new { InventoryId = InventoryId });
 		#endregion
@@ -65,6 +68,9 @@ namespace Agsw.Peninsular.Data.SqlServer.INV
 
 		public Task<int> UpdateStatusAsync(int InventoryId, InventoryStatus status)
 			=> DataAsync.ExecuteNonQueryAsync("sp_INV_INVENTORIES_UpdStatus", new { InventoryId = InventoryId, Status = status });
+
+		public Task<int> UpdateDeviceAsync(int InventoryId, string device)
+			=> DataAsync.ExecuteNonQueryAsync("sp_INV_INVENTORIES_UpdDevice", new { InventoryId = InventoryId, Device = device });
 
 		public Task<int> DeleteAsync(int InventoryId)
 			=> DataAsync.ExecuteNonQueryAsync("sp_INV_INVENTORIES_Del", new { InventoryId = InventoryId });

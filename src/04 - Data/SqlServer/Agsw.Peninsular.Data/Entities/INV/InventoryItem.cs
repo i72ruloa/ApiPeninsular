@@ -29,6 +29,6 @@ namespace Agsw.Peninsular.Data.Entities.INV
         public string ClienteNombre { get; set; }
         public string ClienteFinal { get; set; }
         public string ClienteFinalNombre { get; set; }
-        public bool Read { get; set; }
+        public DateTime Read { get; set; }
 	}
 }

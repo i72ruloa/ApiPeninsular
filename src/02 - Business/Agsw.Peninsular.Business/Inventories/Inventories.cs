@@ -111,7 +111,7 @@ namespace Agsw.Peninsular.Business.Inventories
 							ClienteNombre = stock.CLIENTE_NOMBRE,
 							ClienteFinal = stock.CLIENTE_FINAL,
 							ClienteFinalNombre = stock.CLIENTE_FINAL_NOMBRE,
-							Read = false
+							Read = DateTime.MinValue
 						};
 						ret = await _dalInventoryItem.InsertAsync(inventoryItem).ConfigureAwait(false);
 						if (ret == 0)
@@ -387,7 +387,55 @@ namespace Agsw.Peninsular.Business.Inventories
 
 		/// <inheritdoc />
 		/// <summary>
-		/// Inventory Del Status
+		/// Inventories Upd Device
+		/// </summary>
+		public async Task<InventoryUpdDeviceRS> InventoryUpdDeviceAsync(InventoryUpdDeviceRQ inventoryUpdDeviceRQ)
+		{
+			var inventoryUpdDeviceRS = new InventoryUpdDeviceRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Inventories Upd Device request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Upd Device Picking
+					var ret = await _dalInventory.UpdateDeviceAsync(inventoryUpdDeviceRQ.InventoryId, inventoryUpdDeviceRQ.Device).ConfigureAwait(false);
+
+					if (ret == 0)
+					{
+						Core.Log.Verbose($"The device of inventpry {inventoryUpdDeviceRQ.InventoryId} has not been changed.");
+						inventoryUpdDeviceRS.Status = ResponseStatus.Error;
+						inventoryUpdDeviceRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"The device of inventory {inventoryUpdDeviceRQ.InventoryId} has not been changed." });
+						inventoryUpdDeviceRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+					else
+						inventoryUpdDeviceRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+					#endregion
+
+				}
+				catch (Exception ex)
+				{
+					inventoryUpdDeviceRS.Status = ResponseStatus.Error;
+					inventoryUpdDeviceRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					inventoryUpdDeviceRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return inventoryUpdDeviceRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Inventory Del
 		/// </summary>
 		public async Task<InventoryDelRS> InventoryDelAsync(InventoryDelRQ inventoryDelRQ)
 		{
@@ -398,7 +446,7 @@ namespace Agsw.Peninsular.Business.Inventories
 				Messages = new List<Message>()
 			};
 
-			using (var watch = Watch.Create("Inventory Del Status request process", LogLevel.Stats))
+			using (var watch = Watch.Create("Inventory Del request process", LogLevel.Stats))
 			{
 				try
 				{
@@ -427,6 +475,101 @@ namespace Agsw.Peninsular.Business.Inventories
 			}
 
 			return inventoryDelRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Inventory Close
+		/// </summary>
+		public async Task<InventoryCloseRS> InventoryCloseAsync(InventoryCloseRQ inventoryCloseRQ)
+		{
+			var inventoryCloseRS = new InventoryCloseRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Inventory Close request process", LogLevel.Stats))
+			{
+				try
+				{
+					var inventory = await _dalInventory.GetByInventoryIdAsync(inventoryCloseRQ.InventoryId).ConfigureAwait(false);
+					if (inventory == null)
+					{
+						inventoryCloseRS.Status = ResponseStatus.Error;
+						inventoryCloseRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"inventory {inventoryCloseRQ.InventoryId} does not exist." });
+						Core.Log.Warning($"inventory {inventoryCloseRQ.InventoryId} does not exist.");
+						return inventoryCloseRS;
+					}
+
+					foreach (var item in inventoryCloseRQ.Items)
+					{
+						if (item.Origin == InventoryOrigin.Movex)
+						{
+							if (item.Read != DateTime.MinValue)
+							{
+								var articulo = await _dalInventoryItem.GetByInventoryIdTicketAsync(inventoryCloseRQ.InventoryId, item.Ticket).ConfigureAwait(false);
+								if (articulo != null)
+								{
+									articulo.Read = item.Read;
+									await _dalInventoryItem.UpdateAsync(articulo).ConfigureAwait(false);
+								}
+								else
+								{
+									inventoryCloseRS.Status = ResponseStatus.Error;
+									inventoryCloseRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"Ticket {item.Ticket} for inventory {inventoryCloseRQ.InventoryId} does not exist." });
+									Core.Log.Warning($"Ticket {item.Ticket} for inventory {inventoryCloseRQ.InventoryId} does not exist.");
+									return inventoryCloseRS;
+								}
+							}
+						}
+						else
+						{
+							await _dalInventoryItem.InsertAsync(new InventoryItem
+							{
+								Inventory = inventory,
+								Ticket = item.Ticket,
+								Origin = item.Origin,
+								Articulo = item.Articulo,
+								ArticuloDescripcion = item.ArticuloDescripcion,
+								Medida = item.Medida,
+								AleacionI = item.AleacionI,
+								AleacionE = item.AleacionE,
+								Kilos = item.Kilos,
+								Colada = item.Colada,
+								Pedido = item.Pedido,
+								Linea = item.Linea,
+								Fecha = item.Fecha,
+								Cliente = item.Cliente,
+								ClienteNombre = item.ClienteNombre,
+								ClienteFinal = item.ClienteFinal,
+								ClienteFinalNombre = item.ClienteFinalNombre,
+								Read = item.Read
+							}).ConfigureAwait(false);
+						}
+					}
+
+					inventory.ClosedDate = DateTime.Now;
+					inventory.Status = InventoryStatus.Completed;
+					await _dalInventory.UpdateAsync(inventory).ConfigureAwait(false);
+
+					inventoryCloseRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					inventoryCloseRS.Status = ResponseStatus.Error;
+					inventoryCloseRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					inventoryCloseRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return inventoryCloseRS;
 		}
 		#endregion
 	}
