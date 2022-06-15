@@ -171,6 +171,21 @@ namespace Agsw.Peninsular.Api.Controllers
 		{
 			return _inventories.InventoryCloseAsync(inventoryCloseRQ).WaitAndResults();
 		}
+
+		/// <summary>
+		/// Post Inventory Get Ticket request
+		/// </summary>
+		/// <param name="inventoryGetTicketRQ">Inventory Get Ticket Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory Get Ticket api response</returns>
+		[HttpPost("inventories/getticket")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<InventoryGetTicketRS>), 200)]
+		public InventoryGetTicketRS InventoryGetTicket([FromBody] InventoryGetTicketRQ inventoryGetTicketRQ, CancellationToken cancellationToken)
+		{
+			return _inventories.InventoryGetTicketAsync(inventoryGetTicketRQ).WaitAndResults();
+		}
 		#endregion
 	}
 }

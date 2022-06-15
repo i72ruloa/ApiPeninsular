@@ -17,6 +17,8 @@ using Agsw.Peninsular.Data.Interfaces.INV;
 using Agsw.Peninsular.Models.Inventories;
 using Agsw.Peninsular.Data.Movex.Interfaces;
 using Agsw.Peninsular.Data.Movex.Db2;
+using Agsw.Peninsular.Business.QueryAnalyzer;
+using Agsw.Peninsular.Data.Interfaces.QRY;
 // ReSharper disable UnusedMember.Global
 
 namespace Agsw.Peninsular.Business.Inventories
@@ -30,6 +32,7 @@ namespace Agsw.Peninsular.Business.Inventories
 		private IDalSTOCK _dalSTOCK;
 
 		#region Field
+		private readonly IDalUser _dalUser = Core.Injector.New<IDalUser>();
 		private readonly IDalInventory _dalInventory = Core.Injector.New<IDalInventory>();
 		private readonly IDalInventoryItem _dalInventoryItem = Core.Injector.New<IDalInventoryItem>();
 		#endregion
@@ -60,12 +63,25 @@ namespace Agsw.Peninsular.Business.Inventories
 			{
 				try
 				{
+					#region Retrieve the user
+					var userId = Token.Retrieve(inventoryNewRQ.UserId);
+					var user = await _dalUser.GetByUserIdAsync(userId).ConfigureAwait(false);
+					if (user == null)
+					{
+						Core.Log.Verbose($"UserId  [{inventoryNewRQ.UserId}] does not exist.");
+						inventoryNewRS.Status = ResponseStatus.Warning;
+						inventoryNewRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"UserId  [{inventoryNewRQ.UserId}] does not exist." });
+						inventoryNewRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+						return inventoryNewRS;
+					}
+					#endregion
+
 					var inventoryId = await _dalInventory.GetNextInventoryIdAsync().ConfigureAwait(false);
 					var inventory = new Data.Entities.INV.Inventory
 					{
 						InventoryId = inventoryId,
 						Warehouse = inventoryNewRQ.Warehouse,
-						User = "SYSTEM",
+						User = string.IsNullOrWhiteSpace(user.LastName) ? user.FirstName : $"{user.FirstName} {user.LastName}",
 						CreatedDate = DateTime.Now,
 						ClosedDate = DateTime.MinValue,
 						Device = null,
@@ -570,6 +586,68 @@ namespace Agsw.Peninsular.Business.Inventories
 			}
 
 			return inventoryCloseRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Inventory Get Ticket
+		/// </summary>
+		public async Task<InventoryGetTicketRS> InventoryGetTicketAsync(InventoryGetTicketRQ inventoryGetTicketRQ)
+		{
+			var inventoryGetTicketRS = new InventoryGetTicketRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Inventory Ticket request process", LogLevel.Stats))
+			{
+				try
+				{
+					var ticket = _dalSTOCK.GetByConoWhloBano(1M, inventoryGetTicketRQ.Warehouse, inventoryGetTicketRQ.Ticket);
+					if (ticket == null)
+					{
+						inventoryGetTicketRS.Status = ResponseStatus.Error;
+						inventoryGetTicketRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"Ticket {inventoryGetTicketRQ.Ticket} for warehouse {inventoryGetTicketRQ.Warehouse} does not exist." });
+						Core.Log.Warning($"Ticket {inventoryGetTicketRQ.Ticket} for warehouse {inventoryGetTicketRQ.Warehouse} does not exist.");
+						return inventoryGetTicketRS;
+					}
+
+					var fecha = ticket.FECHA.ToString();
+					inventoryGetTicketRS.Ticket = ticket.TICKET;
+					inventoryGetTicketRS.Ticket = ticket.TICKET;
+					inventoryGetTicketRS.Articulo = ticket.ARTICULO;
+					inventoryGetTicketRS.ArticuloDescripcion = ticket.DES_ARTICULO;
+					inventoryGetTicketRS.Medida = ticket.MEDIDA;
+					inventoryGetTicketRS.AleacionI = ticket.ALEACION_I;
+					inventoryGetTicketRS.AleacionE = ticket.ALEACION_I;
+					inventoryGetTicketRS.Kilos = ticket.KILOS;
+					inventoryGetTicketRS.Colada = ticket.COLADA;
+					inventoryGetTicketRS.Pedido = ticket.PEDIDO;
+					inventoryGetTicketRS.Linea = decimal.ToInt32(ticket.LINEA);
+					inventoryGetTicketRS.Fecha = DateTime.Parse($"{fecha.Substring(6, 2)}/{fecha.Substring(4, 2)}/{fecha.Substring(0, 4)}");
+					inventoryGetTicketRS.Cliente = ticket.CLIENTE;
+					inventoryGetTicketRS.ClienteNombre = ticket.CLIENTE_NOMBRE;
+					inventoryGetTicketRS.ClienteFinal = ticket.CLIENTE_FINAL;
+					inventoryGetTicketRS.ClienteFinalNombre = ticket.CLIENTE_FINAL_NOMBRE;
+
+					inventoryGetTicketRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					inventoryGetTicketRS.Status = ResponseStatus.Error;
+					inventoryGetTicketRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					inventoryGetTicketRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return inventoryGetTicketRS;
 		}
 		#endregion
 	}

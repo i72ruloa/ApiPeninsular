@@ -66,18 +66,18 @@
                     </Grid>
 
                     <StackPanel Grid.Row="1">
-                        <Label Content="Pickings" Style="{DynamicResource MaterialDesignLabel}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryBlueColor}" Padding="20 10"/>
+                        <Label x:Name="TitlePicking" Content="Pickings" Style="{DynamicResource MaterialDesignLabel}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryBlueColor}" Padding="20 10"/>
                         <RadioButton x:Name="RbPickingPrepare" IsChecked="True" Content="Preparación" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource warehouse}" Margin="0 3 0 0" MouseDoubleClick="RbPickingPrepare_MouseDoubleClick"/>
                         <RadioButton x:Name="RbPickingCheck" Content="Comprobación" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource truck-delivery-outline}" Margin="0 3 0 0" MouseDoubleClick="RbPickingCheck_MouseDoubleClick"/>
-                        <Label Content="Inventarios" Style="{DynamicResource MaterialDesignLabel}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryBlueColor}" Padding="20 10"/>
+                        <Label x:Name="TitleInventory" Content="Inventarios" Style="{DynamicResource MaterialDesignLabel}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryBlueColor}" Padding="20 10"/>
                         <RadioButton x:Name="RbInventory" Content="Inventario" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource numeric-7-box-multiple-outline}" Margin="0 3 0 0" MouseDoubleClick="RbInventory_MouseDoubleClick"/>
-                        <Label Content="Requerimientos" Style="{DynamicResource MaterialDesignLabel}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryBlueColor}" Padding="20 10"/>
+                        <Label x:Name="TitleRequirement" Content="Requerimientos" Style="{DynamicResource MaterialDesignLabel}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryBlueColor}" Padding="20 10"/>
                         <RadioButton x:Name="RbExtensionList" Content="Listas" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource format-list-bulleted}" Margin="0 3 0 0" MouseDoubleClick="RbExtensionList_MouseDoubleClick"/>
                         <RadioButton x:Name="RbExtensionExt" Content="Extensiones" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource puzzle-outline}" Margin="0 3 0 0" MouseDoubleClick="RbExtensionExt_MouseDoubleClick"/>
                         <RadioButton x:Name="RbExtensionConfig" Content="Configuración" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource settings}" Margin="0 3 0 0" MouseDoubleClick="RbExtensionConfig_MouseDoubleClick"/>
                         <RadioButton x:Name="RbExtensionCustomer" Content="Clientes" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource account-multiple-outline}" Margin="0 3 0 0" MouseDoubleClick="RbExtensionCustomer_MouseDoubleClick"/>
                         <RadioButton x:Name="RbExtensionSimulator" Content="Simulador" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource movie-star-outline}" Margin="0 3 0 0" MouseDoubleClick="RbExtensionSimulator_MouseDoubleClick"/>
-                        <Label Content="Query Analyzer" Style="{DynamicResource MaterialDesignLabel}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryBlueColor}" Padding="20 10"/>
+                        <Label x:Name="TitleQueryAnalyzer" Content="Query Analyzer" Style="{DynamicResource MaterialDesignLabel}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryBlueColor}" Padding="20 10"/>
                         <RadioButton x:Name="RbGroups" Content="Grupos" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource select-group}" Margin="0 3 0 0" MouseDoubleClick="RbQueries_MouseDoubleClick"/>
                         <RadioButton x:Name="RbQueries" Content="Consultas" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource format-columns}" Margin="0 3 0 0" MouseDoubleClick="RbQueries_MouseDoubleClick"/>
                         <RadioButton x:Name="RbLists" Content="Listas" Style="{DynamicResource MenuRadioButtonStyle}" Tag="{DynamicResource format-list-bulleted}" Margin="0 3 0 0" MouseDoubleClick="RbLists_MouseDoubleClick"/>

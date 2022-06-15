@@ -19,60 +19,60 @@ namespace Agsw.Peninsular.Data.SqlServer.QRY
 	{
 		#region Sync Methods
 		public IEnumerable<User> GetAll()
-			=> Data.SelectElements("sp_REQ_USERS_GetAll", FillEntity);
+			=> Data.SelectElements("sp_QRY_USERS_GetAll", FillEntity);
 
 		public IEnumerable<User> Search(string search)
-			=> Data.SelectElements("sp_REQ_USERS_Search", new { Search = search }, FillEntity);
+			=> Data.SelectElements("sp_QRY_USERS_Search", new { Search = search }, FillEntity);
 
 		public IEnumerable<User> FriendSearch(Guid userId, string search)
-			=> Data.SelectElements("sp_REQ_FRIENDS_Search", new { UserId = userId, Search = search }, FillEntity);
+			=> Data.SelectElements("sp_QRY_FRIENDS_Search", new { UserId = userId, Search = search }, FillEntity);
 
 		public User GetByUserId(Guid userId)
-			=> Data.SelectElement("sp_REQ_USERS_GetByUserId", new { UserId = userId }, FillEntity);
+			=> Data.SelectElement("sp_QRY_USERS_GetByUserId", new { UserId = userId }, FillEntity);
 
 		public User GetByAccount(string account)
-			=> Data.SelectElement("sp_REQ_USERS_GetByAccount", new { Account = account }, FillEntity);
+			=> Data.SelectElement("sp_QRY_USERS_GetByAccount", new { Account = account }, FillEntity);
 
 		public User GetBySecurityId(Guid securityId)
-			=> Data.SelectElement("sp_REQ_USERS_GetBySecurityId", new { SecurityId = securityId }, FillEntity);
+			=> Data.SelectElement("sp_QRY_USERS_GetBySecurityId", new { SecurityId = securityId }, FillEntity);
 
 		public int Insert(User entity, string createdUser)
-			=> Data.ExecuteNonQuery("sp_REQ_USERS_Ins", GetParameters(entity, createdUser, "Insert"));
+			=> Data.ExecuteNonQuery("sp_QRY_USERS_Ins", GetParameters(entity, createdUser, "Insert"));
 
 		public int Update(User entity, string updatedUser)
-			=> Data.ExecuteNonQuery("sp_REQ_USERS_Upd", GetParameters(entity, updatedUser, "Update"));
+			=> Data.ExecuteNonQuery("sp_QRY_USERS_Upd", GetParameters(entity, updatedUser, "Update"));
 
 		public int Delete(Guid userId)
-			=> Data.ExecuteNonQuery("sp_REQ_USERS_Del", new { UserId = userId });
+			=> Data.ExecuteNonQuery("sp_QRY_USERS_Del", new { UserId = userId });
 		#endregion
 
 		#region Async Methods
 		public Task<IEnumerable<User>> GetAllAsync()
-			=> DataAsync.SelectElementsAsync("sp_REQ_USERS_GetAll", FillEntity);
+			=> DataAsync.SelectElementsAsync("sp_QRY_USERS_GetAll", FillEntity);
 
 		public Task<IEnumerable<User>> SearchAsync(string search)
-			=> DataAsync.SelectElementsAsync("sp_REQ_USERS_Search", new { Search = "%" + search.Trim() + "%" }, FillEntity);
+			=> DataAsync.SelectElementsAsync("sp_QRY_USERS_Search", new { Search = "%" + search.Trim() + "%" }, FillEntity);
 
 		public Task<IEnumerable<User>> FriendSearchAsync(Guid userId,  string search)
-			=> DataAsync.SelectElementsAsync("sp_REQ_FRIENDS_Search", new { UserId = userId, Search = "%" + search.Trim() + "%" }, FillEntity);
+			=> DataAsync.SelectElementsAsync("sp_QRY_FRIENDS_Search", new { UserId = userId, Search = "%" + search.Trim() + "%" }, FillEntity);
 
 		public Task<User> GetByUserIdAsync(Guid userId)
-			=> DataAsync.SelectElementAsync("sp_REQ_USERS_GetByUserId", new { UserId = userId }, FillEntity);
+			=> DataAsync.SelectElementAsync("sp_QRY_USERS_GetByUserId", new { UserId = userId }, FillEntity);
 
 		public Task<User> GetByAccountAsync(string account)
-			=> DataAsync.SelectElementAsync("sp_REQ_USERS_GetByAccount", new { Account = account }, FillEntity);
+			=> DataAsync.SelectElementAsync("sp_QRY_USERS_GetByAccount", new { Account = account }, FillEntity);
 
 		public Task<User> GetBySecurityIdAsync(Guid securityId)
-			=> DataAsync.SelectElementAsync("sp_REQ_USERS_GetBySecurityId", new { SecurityId = securityId }, FillEntity);
+			=> DataAsync.SelectElementAsync("sp_QRY_USERS_GetBySecurityId", new { SecurityId = securityId }, FillEntity);
 
 		public Task<int> InsertAsync(User entity, string createdUser)
-			=> DataAsync.ExecuteNonQueryAsync("sp_REQ_USERS_Ins", GetParameters(entity, createdUser, "Insert"));
+			=> DataAsync.ExecuteNonQueryAsync("sp_QRY_USERS_Ins", GetParameters(entity, createdUser, "Insert"));
 
 		public Task<int> UpdateAsync(User entity, string updatedUser)
-			=> DataAsync.ExecuteNonQueryAsync("sp_REQ_USERS_Upd", GetParameters(entity, updatedUser, "Update"));
+			=> DataAsync.ExecuteNonQueryAsync("sp_QRY_USERS_Upd", GetParameters(entity, updatedUser, "Update"));
 
 		public Task<int> DeleteAsync(Guid userId)
-			=> DataAsync.ExecuteNonQueryAsync("sp_REQ_USERS_Del", new { UserId = userId });
+			=> DataAsync.ExecuteNonQueryAsync("sp_QRY_USERS_Del", new { UserId = userId });
 		#endregion
 
 		#region Private Methods

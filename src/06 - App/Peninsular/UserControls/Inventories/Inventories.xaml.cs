@@ -125,8 +125,9 @@ namespace Peninsular.UserControls.Inventories
 			if (warehouse != null)
 			{
 				this.Cursor = Cursors.Wait;
+				var settings = Settings.GetInstance();
 				var inventoryNewApi = new InventoryNewApi();
-				var inventoryNewRQ = new InventoryNewRQ { Warehouse = warehouse.Reference };
+				var inventoryNewRQ = new InventoryNewRQ { UserId = settings.UserId, Warehouse = warehouse.Reference };
 				var inventoryNewRS = inventoryNewApi.Post(inventoryNewRQ);
 				if (inventoryNewRS.Status == "Ok" && inventoryNewRS.Response.Status == ResponseStatus.Success)
 				{
@@ -273,6 +274,8 @@ namespace Peninsular.UserControls.Inventories
 			InventoryMedidaItem inventoryMedidaItem = null;
 			var inventoryMedidaItems = new List<InventoryMedidaItem>();
 			var medida = decimal.Zero;
+			var totalCantidad = 0;
+			var totalKilos = decimal.Zero;
 			var cantidad = 0;
 			var kilos = decimal.Zero;
 			var leidos = 0;
@@ -347,6 +350,8 @@ namespace Peninsular.UserControls.Inventories
 						ClienteFinalNombre = item.ClienteFinalNombre,
 					});
 
+					totalCantidad++;
+					totalKilos += item.Kilos;
 					cantidad++;
 					kilos += item.Kilos;
 					if (item.Origin == InventoryOrigin.Movex && item.Read != DateTime.MinValue)
@@ -367,6 +372,7 @@ namespace Peninsular.UserControls.Inventories
 				if (leidos != 0 || sinLeer != 0 || nuevos != 0)
 					inventoryMedidaItems.Add(inventoryMedidaItem);
 			}
+			LbInventoryItems.Content = $"Articulos: {totalCantidad.ToString("###,###,###")} - Peso: {totalKilos.ToString("###,###,###")}";
 
 			LvInventoriesMedidas.ItemsSource = inventoryMedidaItems;
 

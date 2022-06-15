@@ -14,5 +14,6 @@ namespace Agsw.Peninsular.Data.Movex.Interfaces
 	public interface IDalSTOCK
 	{
 		List<STOCK> GetByConoWhlo(decimal cono, string whlo);
+		STOCK GetByConoWhloBano(decimal cono, string whlo, string bano);
 	}
 }

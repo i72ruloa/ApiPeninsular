@@ -27,7 +27,4 @@
     <ProjectReference Include="..\..\04 - Data\SqlServer\Agsw.Raw_materials.Data.SqlServer\Agsw.RawMaterials.Data.SqlServer.csproj" />
     <ProjectReference Include="..\..\04 - Data\SqlServer\Agsw.Raw_materials.Data\Agsw.RawMaterials.Data.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="QueryAnalyzer\" />
-  </ItemGroup>
 </Project>

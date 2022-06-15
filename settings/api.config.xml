@@ -87,6 +87,8 @@
 		<Controller Name="ZebraController" Verbs="POST" AuthorizationRequired="true" />
 		<Controller Name="RequirementsController" Verbs="POST" AuthorizationRequired="true" />
 		<Controller Name="InventoriesController" Verbs="POST" AuthorizationRequired="true" />
+		<Controller Name="QueryAnalyzerSecurityController" Verbs="POST" AuthorizationRequired="true" />
+		<Controller Name="QueryAnalyzerUsersController" Verbs="POST" AuthorizationRequired="true" />
 		<Controller Name="MastersController" Verbs="POST" AuthorizationRequired="true" />
 	</Group>
     <Group Name="DATA">

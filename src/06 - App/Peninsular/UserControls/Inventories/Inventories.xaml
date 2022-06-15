@@ -79,6 +79,8 @@
                                 <CheckBox x:Name="CbInventoryLeidos" Content="Leidos" TabIndex="3" Style="{StaticResource MaterialDesignCheckBox}" Margin="30 0 0 0" VerticalAlignment="Center" FontSize="14" Checked="CbInventory_Checked" Unchecked="CbInventory_Checked"/>
                                 <CheckBox x:Name="CbInventorySinLeer" Content="Sin leer" TabIndex="3" Style="{StaticResource MaterialDesignCheckBox}" Margin="30 0 0 0" VerticalAlignment="Center" FontSize="14" Checked="CbInventory_Checked" Unchecked="CbInventory_Checked"/>
                                 <CheckBox x:Name="CbInventoryNuevos" Content="Nuevos" TabIndex="3" Style="{StaticResource MaterialDesignCheckBox}" Margin="30 0 0 0" VerticalAlignment="Center" FontSize="14" Checked="CbInventory_Checked" Unchecked="CbInventory_Checked"/>
+                                <Separator/>
+                                <Label x:Name="LbInventoryItems" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" Margin="30 0 0 0" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
                             </ToolBar>
                             <ListView x:Name="LvInventoriesMedidas" Grid.Row="1" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
                                       ScrollViewer.HorizontalScrollBarVisibility="Auto" 

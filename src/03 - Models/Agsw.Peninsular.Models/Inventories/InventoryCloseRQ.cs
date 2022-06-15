@@ -16,6 +16,9 @@ namespace Agsw.Peninsular.Models.Inventories
     [DataContract, Serializable]
 	public class InventoryCloseRQ
 	{
+		[XmlAttribute, DataMember(Name = "userId", EmitDefaultValue = false)]
+		public int UserId { get; set; }
+
 		[XmlAttribute, DataMember(Name = "inventoryId", EmitDefaultValue = false)]
 		public int InventoryId { get; set; }
 

@@ -15,6 +15,9 @@ namespace Agsw.Peninsular.Models.Inventories
     [DataContract, Serializable]
 	public class InventoryNewRQ
 	{
+		[XmlAttribute, DataMember(Name = "userId", EmitDefaultValue = false)]
+		public Guid UserId { get; set; }
+
 		[XmlAttribute, DataMember(Name = "warehouse", EmitDefaultValue = false)]
 		public string Warehouse { get; set; }
 	}

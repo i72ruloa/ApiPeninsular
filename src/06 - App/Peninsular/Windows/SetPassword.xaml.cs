@@ -6,19 +6,11 @@ Proprietary and confidential
 */
 
 using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-//using Agsw.Peninsular.Models.Enums;
-//using Agsw.Peninsular.Models.Users;
-//using Peninsular.Api.Client.Api;
+using Agsw.Peninsular.Models.Enums;
+using Agsw.Peninsular.Models.QueryAnalyzer.Users;
+using Peninsular.Api.Client.Api.QueryAnalyzer;
 
 namespace Peninsular.Windows
 {
@@ -39,22 +31,22 @@ namespace Peninsular.Windows
 
 		private void BtOk_Click(object sender, RoutedEventArgs e)
 		{
-			//var settings = Settings.GetInstance();
-			//var userSetPasswordApi = new UserSetPasswordApi();
-			//var userSetPasswordRQ = new UserSetPasswordRQ
-			//{
-			//	UserId = settings.UserId,
-			//	Id = _userId,
-			//	Password = TbPassword.Password
-			//};
-			//var userSetPasswordRS = userSetPasswordApi.Post(userSetPasswordRQ);
-			//if (userSetPasswordRS.Status == "Ok" && userSetPasswordRS.Response.Status == ResponseStatus.Success)
-			//{
-			//	_ret = true;
-			//	this.Close();
-			//}
-			//else
-			//	MessageBox.Show("Error");
+			var settings = Settings.GetInstance();
+			var userSetPasswordApi = new UserSetPasswordApi();
+			var userSetPasswordRQ = new UserSetPasswordRQ
+			{
+				UserId = settings.UserId,
+				Id = _userId,
+				Password = TbPassword.Password
+			};
+			var userSetPasswordRS = userSetPasswordApi.Post(userSetPasswordRQ);
+			if (userSetPasswordRS.Status == "Ok" && userSetPasswordRS.Response.Status == ResponseStatus.Success)
+			{
+				_ret = true;
+				this.Close();
+			}
+			else
+				MessageBox.Show("Error");
 		}
 
 		private void BtCancel_Click(object sender, RoutedEventArgs e)

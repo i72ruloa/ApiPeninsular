@@ -11,9 +11,9 @@ using Agsw.Peninsular.Models.Zebra.Entries;
 using Agsw.Peninsular.Models.Zebra.Deliveries;
 using Agsw.Peninsular.Models.Zebra.Pickings;
 using Agsw.Peninsular.Models.Enums;
-using Agsw.Peninsular.Models.Zebra.Login;
 using System.IO;
 using System.Windows.Media.Imaging;
+using Agsw.Peninsular.Models.QueryAnalyzer.Security;
 
 namespace Peninsular.UserControls
 {
