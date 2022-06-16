@@ -357,14 +357,14 @@ namespace Agsw.Peninsular.Business.QueryAnalyzer
 						changePasswordRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 						return changePasswordRS;
 					}
-					else if (!user.Admin)
-					{
-						Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
-						changePasswordRS.Status = ResponseStatus.Warning;
-						changePasswordRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
-						changePasswordRS.ResponseTime = watch.GlobalElapsedMilliseconds;
-						return changePasswordRS;
-					}
+					//else if (!user.Admin)
+					//{
+					//	Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
+					//	changePasswordRS.Status = ResponseStatus.Warning;
+					//	changePasswordRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
+					//	changePasswordRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					//	return changePasswordRS;
+					//}
 					#endregion
 
 					#region Encrypt password

@@ -16,6 +16,7 @@ namespace Picking.Models.Inventories
 	{
 		public int InventoryId { get; set; }
 		public string Warehouse { get; set; }
+		public string Date { get; set; }
 		public List<Group> Groups { get; set; }
 		public Status Status { get; set; }
 	}

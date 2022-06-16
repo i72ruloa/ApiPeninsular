@@ -14,13 +14,16 @@
                     <RowDefinition Height="1"/>
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="130"/>
+                    <ColumnDefinition Width="130"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Label Grid.Row="0" Grid.Column="0" Text="Inventario" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
                 <Label Grid.Row="0" Grid.Column="1" Text="Almacén" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="2" Text="Fecha" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
                 <Line Grid.Row="1" Grid.Column="0" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
                 <Line Grid.Row="1" Grid.Column="1" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
+                <Line Grid.Row="1" Grid.Column="2" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
             </Grid>
 
             <RefreshView x:DataType="local:InventoriesGetViewModel" Command="{Binding LoadItemsCommand}" IsRefreshing="{Binding IsBusy, Mode=TwoWay}">
@@ -32,11 +35,13 @@
                             <StackLayout Padding="10" x:DataType="model:Inventories.Inventory">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="130"/>
+                                        <ColumnDefinition Width="130"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <Label Grid.Column="0" Text="{Binding InventoryId}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="18" />
                                     <Label Grid.Column="1" Text="{Binding Warehouse}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="18" />
+                                    <Label Grid.Column="2" Text="{Binding Date}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="18" />
                                 </Grid>
                                 <StackLayout.GestureRecognizers>
                                     <TapGestureRecognizer 

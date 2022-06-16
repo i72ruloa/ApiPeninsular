@@ -52,7 +52,8 @@ namespace Picking.ViewModels
 						Items.Add(new Models.Inventories.Inventory
 						{
 							InventoryId = inventory.InventoryId,
-							Warehouse = inventory.Warehouse
+							Warehouse = inventory.Warehouse,
+							Date = inventory.CreatedDate.ToString("dd/MM/yyyy HH:mm")
 						});
 					}
 				}

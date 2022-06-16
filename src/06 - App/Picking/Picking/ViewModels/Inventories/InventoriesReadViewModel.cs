@@ -1,5 +1,6 @@
 ﻿using Peninsular.Api.Client.Api;
 using Peninsular.Api.Client.Models;
+using Peninsular.Api.Client.Models.Inventories;
 using Peninsular.Api.Client.Models.Zebra;
 using Picking.Models;
 using Picking.Views;
@@ -88,6 +89,50 @@ namespace Picking.ViewModels
 								var response = await Shell.Current.DisplayAlert("Aviso", $"El ticket {result.Item1} no pertenece a este inventario. ¿Desea agregarlo?", "Si", "No");
 								if (response)
 								{
+									var inventoryGetTicketApi = new InventoryGetTicketApi();
+									var inventoryGetTicketRQ = new InventoryGetTicketRQ
+									{
+										Warehouse=_inventory.Warehouse,
+										Ticket = result.Item1
+									};
+									var inventoryGetTicketRS = inventoryGetTicketApi.Post(inventoryGetTicketRQ);
+									if (inventoryGetTicketRS.Status == "Ok" && inventoryGetTicketRS.Response.Status == ResponseStatus.Success)
+									{
+										var group = _inventory.Groups.FirstOrDefault(i => i.Medida == inventoryGetTicketRS.Response.Medida.ToString("###,###,##0.00"));
+										if (group != null)
+										{ 
+											group.Articulos.Add(new Models.Inventories.Item
+											{
+												Ori = "D",
+												Ticket = inventoryGetTicketRS.Response.Ticket,
+												Origin = Models.Inventories.InventoryOrigin.Device,
+												Articulo = inventoryGetTicketRS.Response.Articulo,
+												ArticuloDescripcion = inventoryGetTicketRS.Response.ArticuloDescripcion,
+												Medida = inventoryGetTicketRS.Response.Medida,
+												AleacionI = inventoryGetTicketRS.Response.AleacionI,
+												AleacionE = inventoryGetTicketRS.Response.AleacionE,
+												Kilos = inventoryGetTicketRS.Response.Kilos,
+												Colada = inventoryGetTicketRS.Response.Colada,
+												Pedido = inventoryGetTicketRS.Response.Colada,
+												Linea = inventoryGetTicketRS.Response.Linea,
+												Fecha = inventoryGetTicketRS.Response.Fecha,
+												Cliente = inventoryGetTicketRS.Response.Cliente,
+												ClienteNombre = inventoryGetTicketRS.Response.ClienteNombre,
+												ClienteFinal = inventoryGetTicketRS.Response.ClienteFinal,
+												ClienteFinalNombre = inventoryGetTicketRS.Response.ClienteFinalNombre,
+												Read = DateTime.Now,
+												Scanned = true
+											});
+
+											await ExecuteLoadItemsCommand();
+										}
+										else
+											await Shell.Current.DisplayAlert("Error", $"El ticket {result.Item1} no tiene la medida {inventoryGetTicketRS.Response.Medida.ToString("###,###,##0.00")}.", "Ok");
+									}
+									else
+									{
+										await Shell.Current.DisplayAlert("Error", $"El ticket {result.Item1} no existe en este almacén.", "Ok");
+									}
 								}
 								zebra.Enabled = true;
 							}
@@ -119,6 +164,10 @@ namespace Picking.ViewModels
 				}
 			}
 
+			//return Tuple.Create("981482", 5000);
+			//return Tuple.Create("981659", 5000);
+			//return Tuple.Create("984180", 5000);
+			////return Tuple.Create("984181", 5000);
 			return Tuple.Create(ticket, quantity);
 		}
 		private bool CheckTicket(string ticket, int weight)
@@ -162,6 +211,7 @@ namespace Picking.ViewModels
 
 					Items.Add(new Models.Inventories.Item
 					{
+						Ori = item.Origin == Models.Inventories.InventoryOrigin.Movex ? "M" : "D",
 						Ticket = item.Ticket,
 						Articulo = item.Articulo,
 						ArticuloDescripcion = item.ArticuloDescripcion,
@@ -197,6 +247,9 @@ namespace Picking.ViewModels
 		{
 			_showStatus = status;
 			await ExecuteLoadItemsCommand();
+
+			//var zebra = Zebra.GetInstance();
+			//zebra.Data = "S981482|Q5000";
 		}
 
 		async void OnItemSelected(Models.Inventories.Item item)

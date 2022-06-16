@@ -61,14 +61,14 @@ namespace Agsw.Peninsular.Business.QueryAnalyzer
 						userGetAllRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 						return userGetAllRS;
 					}
-					else if (!user.Admin)
-					{
-						Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
-						userGetAllRS.Status = ResponseStatus.Warning;
-						userGetAllRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
-						userGetAllRS.ResponseTime = watch.GlobalElapsedMilliseconds;
-						return userGetAllRS;
-					}
+					//else if (!user.Admin)
+					//{
+					//	Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
+					//	userGetAllRS.Status = ResponseStatus.Warning;
+					//	userGetAllRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
+					//	userGetAllRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					//	return userGetAllRS;
+					//}
 					#endregion
 
 					foreach (var usr in await _dalUser.GetAllAsync().ConfigureAwait(false))
@@ -137,14 +137,14 @@ namespace Agsw.Peninsular.Business.QueryAnalyzer
 						userGetByIdRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 						return userGetByIdRS;
 					}
-					else if (!user.Admin)
-					{
-						Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
-						userGetByIdRS.Status = ResponseStatus.Warning;
-						userGetByIdRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
-						userGetByIdRS.ResponseTime = watch.GlobalElapsedMilliseconds;
-						return userGetByIdRS;
-					}
+					//else if (!user.Admin)
+					//{
+					//	Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
+					//	userGetByIdRS.Status = ResponseStatus.Warning;
+					//	userGetByIdRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
+					//	userGetByIdRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					//	return userGetByIdRS;
+					//}
 					#endregion
 
 					var usr = await _dalUser.GetByUserIdAsync(userGetByIdRQ.Id).ConfigureAwait(false);
@@ -239,14 +239,14 @@ namespace Agsw.Peninsular.Business.QueryAnalyzer
 						userAddRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 						return userAddRS;
 					}
-					else if (!user.Admin)
-					{
-						Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
-						userAddRS.Status = ResponseStatus.Warning;
-						userAddRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
-						userAddRS.ResponseTime = watch.GlobalElapsedMilliseconds;
-						return userAddRS;
-					}
+					//else if (!user.Admin)
+					//{
+					//	Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
+					//	userAddRS.Status = ResponseStatus.Warning;
+					//	userAddRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
+					//	userAddRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					//	return userAddRS;
+					//}
 					#endregion
 
 					var usrId = Guid.NewGuid();
@@ -317,14 +317,14 @@ namespace Agsw.Peninsular.Business.QueryAnalyzer
 						userUpdRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 						return userUpdRS;
 					}
-					else if (!user.Admin)
-					{
-						Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
-						userUpdRS.Status = ResponseStatus.Warning;
-						userUpdRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
-						userUpdRS.ResponseTime = watch.GlobalElapsedMilliseconds;
-						return userUpdRS;
-					}
+					//else if (!user.Admin)
+					//{
+					//	Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
+					//	userUpdRS.Status = ResponseStatus.Warning;
+					//	userUpdRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
+					//	userUpdRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					//	return userUpdRS;
+					//}
 					#endregion
 
 					var usr = await _dalUser.GetByUserIdAsync(userUpdRQ.Id);
@@ -392,14 +392,14 @@ namespace Agsw.Peninsular.Business.QueryAnalyzer
 						userDelRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 						return userDelRS;
 					}
-					else if (!user.Admin)
-					{
-						Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
-						userDelRS.Status = ResponseStatus.Warning;
-						userDelRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
-						userDelRS.ResponseTime = watch.GlobalElapsedMilliseconds;
-						return userDelRS;
-					}
+					//else if (!user.Admin)
+					//{
+					//	Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
+					//	userDelRS.Status = ResponseStatus.Warning;
+					//	userDelRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
+					//	userDelRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					//	return userDelRS;
+					//}
 					#endregion
 
 					var response = await _dalUser.DeleteAsync(userDelRQ.Id).ConfigureAwait(false);
@@ -457,14 +457,14 @@ namespace Agsw.Peninsular.Business.QueryAnalyzer
 						userSetPasswordRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 						return userSetPasswordRS;
 					}
-					else if (!user.Admin)
-					{
-						Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
-						userSetPasswordRS.Status = ResponseStatus.Warning;
-						userSetPasswordRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
-						userSetPasswordRS.ResponseTime = watch.GlobalElapsedMilliseconds;
-						return userSetPasswordRS;
-					}
+					//else if (!user.Admin)
+					//{
+					//	Core.Log.Verbose($"the user account [{user.Account}] is not an administrator.");
+					//	userSetPasswordRS.Status = ResponseStatus.Warning;
+					//	userSetPasswordRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = "Wrong credentials" });
+					//	userSetPasswordRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					//	return userSetPasswordRS;
+					//}
 					#endregion
 
 					var usr = await _dalUser.GetByUserIdAsync(userSetPasswordRQ.Id);

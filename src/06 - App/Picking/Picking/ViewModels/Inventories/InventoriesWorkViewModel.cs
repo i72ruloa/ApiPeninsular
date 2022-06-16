@@ -171,6 +171,15 @@ namespace Picking.ViewModels
 		{
 			IsBusy = true;
 			SelectedItem = null;
+
+			//var zebra = Zebra.GetInstance();
+			//zebra.Enabled = true;
+		}
+		public void OnDisappearing()
+		{
+			//var zebra = Zebra.GetInstance();
+			//zebra.Enabled = false;
+			//_isLive = false;
 		}
 
 		public Models.Inventories.Group SelectedItem

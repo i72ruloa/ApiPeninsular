@@ -11,6 +11,7 @@ namespace Picking.Models.Inventories
     [Serializable]
 	public class Item
     {
+        public string Ori { get; set; }
         public string Ticket { get; set; }
         public InventoryOrigin Origin { get; set; }
         public string Articulo { get; set; }
