@@ -7,7 +7,7 @@ Proprietary and confidential
 
 using System;
 using TWCore.Data.Cache;
-using Agsw.Peninsular.Data.Entities;
+using Agsw.Peninsular.Data.Entities.QRY;
 // ReSharper disable UnusedMemberInSuper.Global
 // ReSharper disable UnusedMember.Global
 

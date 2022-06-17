@@ -147,4 +147,41 @@ namespace Agsw.Peninsular.Models.Enums
 		Assigned = 2,
 		Completed = 3
 	}
+
+
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum RequirementsExtensionSelection
+	{
+		Single = 0,
+		Multiple = 1
+	}
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum RequirementsExtensionType
+	{
+		List = 0,
+		String = 1,
+		Integer = 2,
+		IntegerRange = 3,
+		Decimal = 4
+	}
+
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum InventoryStatus
+	{
+		Preparation = 0,
+		Ready = 1,
+		Assigned = 2,
+		Completed = 3
+	}
+
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum InventoryOrigin
+	{
+		Movex = 0,
+		Device = 1
+	}
 }

@@ -1,5 +1,6 @@
 ﻿using Picking.ViewModels;
 using Picking.Views;
+using Picking.Views.Inventories;
 using System;
 using System.Collections.Generic;
 using Xamarin.Forms;
@@ -19,7 +20,9 @@ namespace Picking
             Routing.RegisterRoute(nameof(PickingsDeliveriesPage), typeof(PickingsDeliveriesPage));
             Routing.RegisterRoute(nameof(PickingsDeliveriesLinesPage), typeof(PickingsDeliveriesLinesPage));
             Routing.RegisterRoute(nameof(PickingsTicketsPage), typeof(PickingsTicketsPage));
-            Routing.RegisterRoute(nameof(TicketsPage), typeof(TicketsPage));
+			Routing.RegisterRoute(nameof(InventoriesWorkPage), typeof(InventoriesWorkPage));
+			Routing.RegisterRoute(nameof(InventoriesReadPage), typeof(InventoriesReadPage));
+			Routing.RegisterRoute(nameof(TicketsPage), typeof(TicketsPage));
             Routing.RegisterRoute(nameof(TestPage), typeof(TestPage));
         }
 

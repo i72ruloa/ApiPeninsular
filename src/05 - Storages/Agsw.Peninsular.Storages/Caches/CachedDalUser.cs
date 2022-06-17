@@ -8,8 +8,8 @@ Proprietary and confidential
 using System;
 using System.Linq;
 using TWCore.Data.Cache;
-using Agsw.Peninsular.Data.Entities;
-using Agsw.Peninsular.Data.Interfaces;
+using Agsw.Peninsular.Data.Entities.QRY;
+using Agsw.Peninsular.Data.Interfaces.QRY;
 
 namespace Agsw.Peninsular.Storages.Caches
 {

@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Picking.Views.Inventories.InventoriesWorkPage"
+             Title="{Binding Inventario}"
+             xmlns:local="clr-namespace:Picking.ViewModels"  
+             xmlns:model="clr-namespace:Picking.Models"  
+             x:Name="BrowsePickingsPage">
+    
+    <ContentPage.Content>
+        <StackLayout>
+            <Grid Margin="20,10,20,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="1"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="60"/>
+                    <ColumnDefinition Width="60"/>
+                    <ColumnDefinition Width="60"/>
+                </Grid.ColumnDefinitions>
+                <Label Grid.Row="0" Grid.Column="0" Text="Medida" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="1" Text="Artículos" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="2" Text="Peso" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="3" Text="Leidos" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="4" Text="Sin leer" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="5" Text="Nuevos" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
+                <Line Grid.Row="1" Grid.Column="0" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
+                <Line Grid.Row="1" Grid.Column="1" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
+                <Line Grid.Row="1" Grid.Column="2" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
+                <Line Grid.Row="1" Grid.Column="3" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
+                <Line Grid.Row="1" Grid.Column="4" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
+                <Line Grid.Row="1" Grid.Column="5" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
+            </Grid>
+
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="70"/>
+                    <RowDefinition Height="70"/>
+                </Grid.RowDefinitions>
+                <RefreshView x:DataType="local:InventoriesWorkViewModel" Grid.Row="0" Command="{Binding LoadItemsCommand}" IsRefreshing="{Binding IsBusy, Mode=TwoWay}">
+                    <CollectionView x:Name="ItemsListView"
+                        ItemsSource="{Binding Items}"
+                        SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <StackLayout Padding="10" x:DataType="model:Inventories.Group">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="70"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="60"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Label Grid.Column="0" Text="{Binding Medida}" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="18" />
+                                        <Label Grid.Column="1" Text="{Binding Cantida}" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="18" />
+                                        <Label Grid.Column="2" Text="{Binding Kilos}" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="18" />
+                                        <Label Grid.Column="3" Text="{Binding Leidos}" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="18" />
+                                        <Label Grid.Column="4" Text="{Binding SinLeer}" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="18" />
+                                        <Label Grid.Column="5" Text="{Binding Nuevos}" LineBreakMode="NoWrap" HorizontalTextAlignment="End" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="18" />
+                                    </Grid>
+                                    <StackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer 
+                                        NumberOfTapsRequired="1"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type local:InventoriesWorkViewModel}}, Path=ItemTapped}"		
+                                        CommandParameter="{Binding .}">
+                                        </TapGestureRecognizer>
+                                    </StackLayout.GestureRecognizers>
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+                <Button Grid.Row="1" Text="Cerrar" Command="{Binding Close}" />
+                <Button Grid.Row="2" Text="Eliminar" Command="{Binding Delete}" />
+            </Grid>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

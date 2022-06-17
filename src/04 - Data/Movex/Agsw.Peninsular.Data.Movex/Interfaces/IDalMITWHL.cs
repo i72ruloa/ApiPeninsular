@@ -6,12 +6,14 @@ Proprietary and confidential
 */
 
 using System;
+using System.Collections.Generic;
 using Agsw.Peninsular.Data.Movex.Entities;
 
 namespace Agsw.Peninsular.Data.Movex.Interfaces
 {
 	public interface IDalMITWHL
 	{
+		List<MITWHL> GetByCono(decimal cono);
 		MITWHL GetByConoWhlo(decimal cono, string whlo);
 	}
 }

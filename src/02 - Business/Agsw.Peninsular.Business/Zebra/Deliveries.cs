@@ -36,7 +36,7 @@ namespace Agsw.Peninsular.Business.Zebra
 		#endregion
 
 		/// <summary>
-		/// BatchOrders
+		/// Deliveries
 		/// </summary>
 		public Deliveries()
 		{

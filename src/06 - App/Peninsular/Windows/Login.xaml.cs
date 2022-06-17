@@ -9,8 +9,8 @@ using System;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
-using Agsw.Peninsular.Models.Zebra.Login;
-using Peninsular.Api.Client.Api;
+using Agsw.Peninsular.Models.QueryAnalyzer.Security;
+using Peninsular.Api.Client.Api.QueryAnalyzer;
 
 namespace Peninsular.Windows
 {
@@ -44,13 +44,13 @@ namespace Peninsular.Windows
 			this.Cursor = Cursors.Wait;
 			BtLogin.Cursor = Cursors.Wait;
 			var settings = Settings.GetInstance();
-			var zebraLoginApi = new ZebraLoginApi();
-			var loginRQ = new LoginRQ { Account = TbAccount.Text, Password = TbPassword.Password };
-			var loginRS = zebraLoginApi.Post(loginRQ);
+			var loginApi = new LoginApi();
+			var loginRQ = new LoginRQ { Account = TbAccount.Text, Password = TbPassword.Password, DeviceId = settings.DeviceId, Description = "" };
+			var loginRS = loginApi.Post(loginRQ);
 			if (loginRS.Status == "Ok" && loginRS.Response.Status == Agsw.Peninsular.Models.Enums.ResponseStatus.Success)
 			{
 				_user = loginRS.Response.User;
-				settings.UserId = loginRS.Response.User.Id;
+				settings.UserId = loginRS.Response.User.UserId;
 				settings.User = TbAccount.Text;
 				if (CbRemember.IsChecked.Value)
 					settings.Password = TbPassword.Password;
