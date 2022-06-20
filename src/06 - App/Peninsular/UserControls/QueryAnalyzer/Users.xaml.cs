@@ -162,6 +162,7 @@ namespace Peninsular.UserControls.QueryAnalyzer
 				Admin = false,
 				Status = UserStatus.Enabled
 			};
+			TbAuthorization.Visibility = Visibility.Collapsed;
 			UserLoad();
 			UserDisplayPanel(2);
 		}
@@ -368,6 +369,7 @@ namespace Peninsular.UserControls.QueryAnalyzer
 			AuthorizationSave(_user.UserId);
 			_isUserNew = false;
 			_isUserChanged = true;
+			TbAuthorization.Visibility = Visibility.Visible;
 			this.Cursor = Cursors.Arrow;
 		}
 

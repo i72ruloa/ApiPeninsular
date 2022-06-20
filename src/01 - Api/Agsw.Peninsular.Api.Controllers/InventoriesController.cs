@@ -83,6 +83,21 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
+		/// Post Inventory Get By Date request
+		/// </summary>
+		/// <param name="inventoryGetByDateRQ">Inventory Get By Date Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory Get By Date api response</returns>
+		[HttpPost("inventories/getbydate")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<InventoryGetAllRS>), 200)]
+		public InventoryGetByDateRS InventoryByDateAll([FromBody] InventoryGetByDateRQ inventoryGetByDateRQ, CancellationToken cancellationToken)
+		{
+			return _inventories.InventoryGetByDateAsync(inventoryGetByDateRQ).WaitAndResults();
+		}
+
+		/// <summary>
 		/// Post Inventory Get Available request
 		/// </summary>
 		/// <param name="inventoryGetAvailableRQ">Inventory Get Available Api request model</param>

@@ -35,6 +35,7 @@ namespace Peninsular.UserControls.Inventories
 
 		private void UserControl_Loaded(object sender, RoutedEventArgs e)
 		{
+			DpInventoryDate.SelectedDate = DateTime.Today;
 			InventoryDisplayPanel(1);
 			LvInventoriesRefresh();
 		}
@@ -56,13 +57,13 @@ namespace Peninsular.UserControls.Inventories
 		{
 			this.Cursor = Cursors.Wait;
 			var settings = Settings.GetInstance();
-			var inventoryGetAllApi = new InventoryGetAllApi();
-			var inventoryGetAllRQ = new InventoryGetAllRQ { };
-			var inventoryGetAllRS = inventoryGetAllApi.Post(inventoryGetAllRQ);
-			if (inventoryGetAllRS.Status == "Ok" && inventoryGetAllRS.Response.Status == ResponseStatus.Success)
+			var inventoryGetByDateApi = new InventoryGetByDateApi();
+			var inventoryGetByDateRQ = new InventoryGetByDateRQ { Date = DpInventoryDate.SelectedDate.Value };
+			var inventoryGetByDateRS = inventoryGetByDateApi.Post(inventoryGetByDateRQ);
+			if (inventoryGetByDateRS.Status == "Ok" && inventoryGetByDateRS.Response.Status == ResponseStatus.Success)
 			{
 				var items = new List<InventoryItem>();
-				foreach (var item in inventoryGetAllRS.Response.Inventories)
+				foreach (var item in inventoryGetByDateRS.Response.Inventories)
 				{
 					items.Add(new InventoryItem
 					{
@@ -232,6 +233,10 @@ namespace Peninsular.UserControls.Inventories
 				MainOpacity(1d);
 			}
 			this.Cursor = Cursors.Wait;
+		}
+		private void DpInventoryDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+		{
+			LvInventoriesRefresh();
 		}
 
 		private void InventoryDisplayPanel(int panel)

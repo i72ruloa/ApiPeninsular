@@ -428,7 +428,7 @@ namespace Peninsular
 
 				var tab = new ActionTabItem { Name = name, Header = header, Content = userControl };
 				if (name != "Home")
-					tab.Icon = @"C:\Avant-Garde Software\Desarrollos\Peninsular\PeninsularApi\src\06 - App\Peninsular\Assets\Icons\close.png";
+					tab.Icon = System.IO.Path.Combine(Environment.CurrentDirectory + "\\Assets\\Icons", "close.png");
 				Tabs.Add(tab);
 				return tab;
 			}

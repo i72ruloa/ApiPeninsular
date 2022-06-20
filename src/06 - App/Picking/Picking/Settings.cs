@@ -58,7 +58,11 @@ namespace Picking
 					if (!Directory.Exists(zebra.ExternalStorageDirectory))
 						Directory.CreateDirectory(zebra.ExternalStorageDirectory);
 
-					File.WriteAllBytes(file, ObjectToByteArray(_instance));
+					if (File.Exists(file))
+						File.Delete(file);
+
+					var obj =  ObjectToByteArray(_instance);
+					File.WriteAllBytes(file, obj);
 				}
 		}
 

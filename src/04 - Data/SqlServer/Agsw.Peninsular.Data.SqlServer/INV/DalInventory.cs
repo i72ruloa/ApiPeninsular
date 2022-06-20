@@ -22,6 +22,9 @@ namespace Agsw.Peninsular.Data.SqlServer.INV
 		public IEnumerable<Inventory> GetAll()
 			=> Data.SelectElements("sp_INV_INVENTORIES_GetAll", FillEntity);
 
+		public IEnumerable<Inventory> GetByDate(DateTime date)
+			=> Data.SelectElements("sp_INV_INVENTORIES_GetByDate", new { Date = date }, FillEntity);
+
 		public IEnumerable<Inventory> GetAvailable()
 			=> Data.SelectElements("sp_INV_INVENTORIES_GetAvailable", FillEntity);
 
@@ -50,6 +53,9 @@ namespace Agsw.Peninsular.Data.SqlServer.INV
 		#region Async Methods
 		public Task<IEnumerable<Inventory>> GetAllAsync()
 			=> DataAsync.SelectElementsAsync("sp_INV_INVENTORIES_GetAll", FillEntity);
+
+		public Task<IEnumerable<Inventory>> GetByDateAsync(DateTime date)
+			=> DataAsync.SelectElementsAsync("sp_INV_INVENTORIES_GetByDate", new { Date = date }, FillEntity);
 
 		public Task<IEnumerable<Inventory>> GetAvailableAsync()
 			=> DataAsync.SelectElementsAsync("sp_INV_INVENTORIES_GetAvailable", FillEntity);

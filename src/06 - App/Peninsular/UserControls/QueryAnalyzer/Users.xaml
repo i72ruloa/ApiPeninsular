@@ -192,7 +192,7 @@
                             </Border>
                         </Grid>
                     </TabItem>-->
-                    <TabItem Header="Autorizaciones" Width="100">
+                    <TabItem x:Name="TbAuthorization" Header="Autorizaciones" Width="100">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="4.5*"/>

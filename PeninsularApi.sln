@@ -177,6 +177,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Picking", "src\06 - App\Pic
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Picking.Android", "src\06 - App\Picking\Picking.Android\Picking.Android.csproj", "{1346A35C-5A99-4195-9669-215859AF800A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Picking.Android2", "src\06 - App\Picking\Picking.Android2\Picking.Android2.csproj", "{6D548BA6-7BF2-4655-868A-602598614F76}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -319,6 +321,15 @@ Global
 		{1346A35C-5A99-4195-9669-215859AF800A}.TeamCity|Any CPU.ActiveCfg = Debug|Any CPU
 		{1346A35C-5A99-4195-9669-215859AF800A}.TeamCity|Any CPU.Build.0 = Debug|Any CPU
 		{1346A35C-5A99-4195-9669-215859AF800A}.TeamCity|Any CPU.Deploy.0 = Debug|Any CPU
+		{6D548BA6-7BF2-4655-868A-602598614F76}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D548BA6-7BF2-4655-868A-602598614F76}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D548BA6-7BF2-4655-868A-602598614F76}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{6D548BA6-7BF2-4655-868A-602598614F76}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D548BA6-7BF2-4655-868A-602598614F76}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D548BA6-7BF2-4655-868A-602598614F76}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{6D548BA6-7BF2-4655-868A-602598614F76}.TeamCity|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D548BA6-7BF2-4655-868A-602598614F76}.TeamCity|Any CPU.Build.0 = Debug|Any CPU
+		{6D548BA6-7BF2-4655-868A-602598614F76}.TeamCity|Any CPU.Deploy.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -359,6 +370,7 @@ Global
 		{81826465-BDF1-421C-9693-E6D82D149F60} = {B6752E15-9B40-4B4B-AF5B-3692F2A19663}
 		{B7AC3502-2FA9-44D3-A1A0-67A4B67314B5} = {8DD77A72-C01A-4496-910C-02F40C77AA09}
 		{1346A35C-5A99-4195-9669-215859AF800A} = {8DD77A72-C01A-4496-910C-02F40C77AA09}
+		{6D548BA6-7BF2-4655-868A-602598614F76} = {8DD77A72-C01A-4496-910C-02F40C77AA09}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {FE108C5E-D492-4F80-93A8-4118D2C26C41}
