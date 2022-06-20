@@ -3,6 +3,7 @@ using Android.App;
 using Android.Content.PM;
 using Android.Runtime;
 using Android.OS;
+using Android;
 
 namespace Picking.Droid
 {
@@ -19,7 +20,7 @@ namespace Picking.Droid
 
             var zebra = Zebra.GetInstance();
 			zebra.ExternalStorageDirectory = Android.OS.Environment.ExternalStorageDirectory.Path;
-        }
+		}
         protected override void OnDestroy()
         {
             base.OnDestroy();
@@ -37,7 +38,7 @@ namespace Picking.Droid
         {
             Xamarin.Essentials.Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 
-            base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+			base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
         }
-    }
+	}
 }

@@ -8,6 +8,7 @@ Proprietary and confidential
 using System;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
+using Xamarin.Forms;
 
 namespace Picking
 {
@@ -34,7 +35,7 @@ namespace Picking
 		private static void CreateInstance()
 		{
 			var zebra = Zebra.GetInstance();
-			var file  = Path.Combine(zebra.ExternalStorageDirectory, "Settings.bin");
+			var file = Path.Combine(zebra.ExternalStorageDirectory, "Settings.bin");
 			if (!Directory.Exists(zebra.ExternalStorageDirectory))
 				Directory.CreateDirectory(zebra.ExternalStorageDirectory);
 
@@ -53,18 +54,23 @@ namespace Picking
 			lock (_padlock)
 				if (_instance != null)
 				{
-					var zebra = Zebra.GetInstance();
-					var file = Path.Combine(zebra.ExternalStorageDirectory, "Settings.bin");
-					if (!Directory.Exists(zebra.ExternalStorageDirectory))
-						Directory.CreateDirectory(zebra.ExternalStorageDirectory);
+					try
+					{
+						var zebra = Zebra.GetInstance();
+						var file = Path.Combine(zebra.ExternalStorageDirectory, "Settings.bin");
 
-					if (File.Exists(file))
-						File.Delete(file);
+						if (!Directory.Exists(zebra.ExternalStorageDirectory))
+							Directory.CreateDirectory(zebra.ExternalStorageDirectory);
 
-					var obj =  ObjectToByteArray(_instance);
-					File.WriteAllBytes(file, obj);
+						File.WriteAllBytes(file, ObjectToByteArray(_instance));
+					}
+					catch (Exception ex)
+					{
+						Shell.Current.DisplayAlert("Error", ex.Message, "Ok");
+					}
 				}
 		}
+
 
 		// Convert an object to a byte array
 		private static byte[] ObjectToByteArray(Settings obj)
