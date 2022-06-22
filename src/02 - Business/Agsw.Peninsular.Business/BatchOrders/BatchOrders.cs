@@ -39,7 +39,7 @@ namespace Agsw.Peninsular.Business.BatchOrders
 		private IDalMITMPR _dalMITMPR;
 		private IDalOXCNTR _dalOXCNTR;
 		private IDalOXHEAD _dalOXHEAD;
-		private IDalOOLINE _dalOXLINE;
+		private IDalOXLINE _dalOXLINE;
 		private IDalOSYTXH _dalOSYTXH;
 		private IDalOSYTXL _dalOSYTXL;
 		private IDalHEDGIN _dalHEDGIN;

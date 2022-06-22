@@ -14,7 +14,7 @@ using Agsw.Peninsular.Data.Movex.Interfaces;
 
 namespace Agsw.Peninsular.Data.Movex.Db2
 {
-	public class DalOXLINE : IDalOOLINE
+	public class DalOXLINE : IDalOXLINE
 	{
 		private readonly MovexSettings Settings = Core.GetSettings<MovexSettings>();
 

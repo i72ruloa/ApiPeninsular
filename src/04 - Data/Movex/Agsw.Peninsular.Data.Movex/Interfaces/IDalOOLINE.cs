@@ -13,7 +13,7 @@ namespace Agsw.Peninsular.Data.Movex.Interfaces
 {
 	public interface IDalOOLINE
 	{
-		List<OXLINE> GetByCono(decimal cono, string orno, decimal ponr, decimal posx);
-		int Insert(OXLINE entity);
+		List<OOLINE> GetByConoOrno(decimal cono, string orno);
+		OOLINE GetByConoOrnoPonrPosx(decimal cono, string orno, decimal ponr, decimal posx);
 	}
 }
