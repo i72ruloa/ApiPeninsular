@@ -92,6 +92,7 @@
                             <ListView.View>
                                 <GridView>
                                     <GridViewColumn Width="80" DisplayMemberBinding="{Binding Id_Entry}" Header="Id" />
+                                    <GridViewColumn Width="50" DisplayMemberBinding="{Binding Id_Company}" Header="Cmp" />
                                     <GridViewColumn Width="360" DisplayMemberBinding="{Binding Name_Transporter}" Header="Transportista" />
                                     <GridViewColumn Width="120" DisplayMemberBinding="{Binding Nif}" Header="Nif" />
                                     <GridViewColumn Width="140" DisplayMemberBinding="{Binding Plate_1}" Header="Matrícula 1" />
