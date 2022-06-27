@@ -221,6 +221,31 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 
 			return rows;
 		}
+
+		public int UpdateUcos(decimal cono, string orno, decimal ponr)
+		{
+			var rows = new List<OOLINE>();
+			var connection = new OdbcConnection(Settings.ConnectionString);
+
+			connection.Open();
+
+			var command = new OdbcCommand
+			{
+				Connection = connection,
+				CommandType = System.Data.CommandType.Text,
+				CommandText = @"UPDATE MVXBDTA.OOLINE SET OBUCOS = 0 
+                                WHERE OBCONO = ? AND OBORNO = ? AND OBPONR = ? "
+			};
+
+			command.Parameters.AddWithValue("@Cono", cono);
+			command.Parameters.AddWithValue("@Orno", orno);
+			command.Parameters.AddWithValue("@ponr", ponr);
+
+			var response = command.ExecuteNonQuery();
+			connection.Close();
+			return response;
+
+		}
 		public OOLINE GetByConoOrnoPonrPosx(decimal cono, string orno, decimal ponr, decimal posx)
 		{
 			var rows = new List<OOLINE>();
@@ -423,5 +448,6 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 
 			return rows.FirstOrDefault();
 		}
+
 	}
 }
