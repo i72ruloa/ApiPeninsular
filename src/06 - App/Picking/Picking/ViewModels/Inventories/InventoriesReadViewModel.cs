@@ -64,85 +64,85 @@ namespace Picking.ViewModels
 
 			ItemTapped = new Command<Models.Inventories.Item>(OnItemSelected);
 
-			_isLive = true;
-			var zebra = Zebra.GetInstance();
-			zebra.Data = string.Empty;
+			//_isLive = true;
+			//var zebra = Zebra.GetInstance();
+			//zebra.Data = string.Empty;
 
-			Device.StartTimer(new TimeSpan(0, 0, 0, 0, 100), () =>
-			{
-				Device.BeginInvokeOnMainThread(async () =>
-				{
-					zebra = Zebra.GetInstance();
-					if (zebra.Enabled)
-					{
-						if (!string.IsNullOrEmpty(zebra.Data))
-						{
-							var result = RetrieveScan(zebra.Data.Split((char)0x1d).ToList());
-							if (string.IsNullOrEmpty(result.Item1))
-								result = RetrieveScan(zebra.Data.Split('|').ToList());
+			//Device.StartTimer(new TimeSpan(0, 0, 0, 0, 100), () =>
+			//{
+			//	Device.BeginInvokeOnMainThread(async () =>
+			//	{
+			//		zebra = Zebra.GetInstance();
+			//		if (zebra.Enabled)
+			//		{
+			//			if (!string.IsNullOrEmpty(zebra.Data))
+			//			{
+			//				var result = RetrieveScan(zebra.Data.Split((char)0x1d).ToList());
+			//				if (string.IsNullOrEmpty(result.Item1))
+			//					result = RetrieveScan(zebra.Data.Split('|').ToList());
 
-							if (CheckTicket(result.Item1, result.Item2))
-								await ExecuteLoadItemsCommand();
-							else
-							{
-								zebra.Enabled = false;
-								var response = await Shell.Current.DisplayAlert("Aviso", $"El ticket {result.Item1} no pertenece a este inventario. ¿Desea agregarlo?", "Si", "No");
-								if (response)
-								{
-									var inventoryGetTicketApi = new InventoryGetTicketApi();
-									var inventoryGetTicketRQ = new InventoryGetTicketRQ
-									{
-										Warehouse=_inventory.Warehouse,
-										Ticket = result.Item1
-									};
-									var inventoryGetTicketRS = inventoryGetTicketApi.Post(inventoryGetTicketRQ);
-									if (inventoryGetTicketRS.Status == "Ok" && inventoryGetTicketRS.Response.Status == ResponseStatus.Success)
-									{
-										var group = _inventory.Groups.FirstOrDefault(i => i.Medida == inventoryGetTicketRS.Response.Medida.ToString("###,###,##0.00"));
-										if (group != null)
-										{ 
-											group.Articulos.Add(new Models.Inventories.Item
-											{
-												Ori = "D",
-												Ticket = inventoryGetTicketRS.Response.Ticket,
-												Origin = Models.Inventories.InventoryOrigin.Device,
-												Articulo = inventoryGetTicketRS.Response.Articulo,
-												ArticuloDescripcion = inventoryGetTicketRS.Response.ArticuloDescripcion,
-												Medida = inventoryGetTicketRS.Response.Medida,
-												AleacionI = inventoryGetTicketRS.Response.AleacionI,
-												AleacionE = inventoryGetTicketRS.Response.AleacionE,
-												Kilos = inventoryGetTicketRS.Response.Kilos,
-												Colada = inventoryGetTicketRS.Response.Colada,
-												Pedido = inventoryGetTicketRS.Response.Colada,
-												Linea = inventoryGetTicketRS.Response.Linea,
-												Fecha = inventoryGetTicketRS.Response.Fecha,
-												Cliente = inventoryGetTicketRS.Response.Cliente,
-												ClienteNombre = inventoryGetTicketRS.Response.ClienteNombre,
-												ClienteFinal = inventoryGetTicketRS.Response.ClienteFinal,
-												ClienteFinalNombre = inventoryGetTicketRS.Response.ClienteFinalNombre,
-												Read = DateTime.Now,
-												Scanned = true
-											});
+			//				if (CheckTicket(result.Item1, result.Item2))
+			//					await ExecuteLoadItemsCommand();
+			//				else
+			//				{
+			//					zebra.Enabled = false;
+			//					var response = await Shell.Current.DisplayAlert("Aviso", $"El ticket {result.Item1} no pertenece a este inventario. ¿Desea agregarlo?", "Si", "No");
+			//					if (response)
+			//					{
+			//						var inventoryGetTicketApi = new InventoryGetTicketApi();
+			//						var inventoryGetTicketRQ = new InventoryGetTicketRQ
+			//						{
+			//							Warehouse=_inventory.Warehouse,
+			//							Ticket = result.Item1
+			//						};
+			//						var inventoryGetTicketRS = inventoryGetTicketApi.Post(inventoryGetTicketRQ);
+			//						if (inventoryGetTicketRS.Status == "Ok" && inventoryGetTicketRS.Response.Status == ResponseStatus.Success)
+			//						{
+			//							var group = _inventory.Groups.FirstOrDefault(i => i.Medida == inventoryGetTicketRS.Response.Medida.ToString("###,###,##0.00"));
+			//							if (group != null)
+			//							{ 
+			//								group.Articulos.Add(new Models.Inventories.Item
+			//								{
+			//									Ori = "D",
+			//									Ticket = inventoryGetTicketRS.Response.Ticket,
+			//									Origin = Models.Inventories.InventoryOrigin.Device,
+			//									Articulo = inventoryGetTicketRS.Response.Articulo,
+			//									ArticuloDescripcion = inventoryGetTicketRS.Response.ArticuloDescripcion,
+			//									Medida = inventoryGetTicketRS.Response.Medida,
+			//									AleacionI = inventoryGetTicketRS.Response.AleacionI,
+			//									AleacionE = inventoryGetTicketRS.Response.AleacionE,
+			//									Kilos = inventoryGetTicketRS.Response.Kilos,
+			//									Colada = inventoryGetTicketRS.Response.Colada,
+			//									Pedido = inventoryGetTicketRS.Response.Colada,
+			//									Linea = inventoryGetTicketRS.Response.Linea,
+			//									Fecha = inventoryGetTicketRS.Response.Fecha,
+			//									Cliente = inventoryGetTicketRS.Response.Cliente,
+			//									ClienteNombre = inventoryGetTicketRS.Response.ClienteNombre,
+			//									ClienteFinal = inventoryGetTicketRS.Response.ClienteFinal,
+			//									ClienteFinalNombre = inventoryGetTicketRS.Response.ClienteFinalNombre,
+			//									Read = DateTime.Now,
+			//									Scanned = true
+			//								});
 
-											await ExecuteLoadItemsCommand();
-										}
-										else
-											await Shell.Current.DisplayAlert("Error", $"El ticket {result.Item1} no tiene la medida {inventoryGetTicketRS.Response.Medida.ToString("###,###,##0.00")}.", "Ok");
-									}
-									else
-									{
-										await Shell.Current.DisplayAlert("Error", $"El ticket {result.Item1} no existe en este almacén.", "Ok");
-									}
-								}
-								zebra.Enabled = true;
-							}
+			//								await ExecuteLoadItemsCommand();
+			//							}
+			//							else
+			//								await Shell.Current.DisplayAlert("Error", $"El ticket {result.Item1} no tiene la medida {inventoryGetTicketRS.Response.Medida.ToString("###,###,##0.00")}.", "Ok");
+			//						}
+			//						else
+			//						{
+			//							await Shell.Current.DisplayAlert("Error", $"El ticket {result.Item1} no existe en este almacén.", "Ok");
+			//						}
+			//					}
+			//					zebra.Enabled = true;
+			//				}
 
-							zebra.Data = string.Empty;
-						}
-					}
-				});
-				return _isLive;
-			});
+			//				zebra.Data = string.Empty;
+			//			}
+			//		}
+			//	});
+			//	return _isLive;
+			//});
 		}
 
 		private Tuple<string, int> RetrieveScan(List<string> scanTexts)
@@ -233,14 +233,14 @@ namespace Picking.ViewModels
 		{
 			IsBusy = true;
 			SelectedItem = null;
-			var zebra = Zebra.GetInstance();
-			zebra.Enabled = true;
+			//var zebra = Zebra.GetInstance();
+			//zebra.Enabled = true;
 		}
 		public void OnDisappearing()
 		{
-			var zebra = Zebra.GetInstance();
-			zebra.Enabled = false;
-			_isLive = false;
+			//var zebra = Zebra.GetInstance();
+			//zebra.Enabled = false;
+			//_isLive = false;
 		}
 
 		public async void OnShow(string status)
