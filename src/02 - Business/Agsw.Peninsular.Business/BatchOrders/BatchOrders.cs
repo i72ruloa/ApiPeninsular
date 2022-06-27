@@ -397,6 +397,14 @@ namespace Agsw.Peninsular.Business.BatchOrders
 									//}
 									#endregion
 
+						#region Modificar campo ucos para quitar error en contabilizacion.
+
+						foreach(var line in batchOrdersRQ.Lines)
+							{
+							//Limpiar campo precio coste.
+							}
+
+						#endregion
 
 
 								}

@@ -89,6 +89,7 @@ namespace Peninsular.UserControls
 						Date = picking.Timestamp.ToString("dd/MM/yyyy"),
 						Id = picking.Id,
 						Id_Entry = picking.Id_Entry,
+						Id_Company = picking.Id_Company,
 						Transporter = $"{picking.Id_Transporter} - {picking.Name_Transporter}",
 						Nif = picking.Nif,
 						Plate1 = picking.Plate_1,
@@ -483,6 +484,7 @@ namespace Peninsular.UserControls
 			public string Date { get; set; }
 			public Guid Id { get; set; }
 			public int Id_Entry { get; set; }
+			public int Id_Company { get; set; }
 			public string Transporter { get; set; }
 			public string Nif { get; set; }
 			public string Plate1 { get; set; }
@@ -570,6 +572,7 @@ namespace Peninsular.UserControls
 			LbDeliveryIdEntry.Content = picking.Id_Entry.ToString();
 			LbDeliveryTransporter.Content = picking.Transporter;
 			LbDeliveryNif.Content = picking.Nif;
+			LbDeliveryNif.Content = picking.Id_Company;
 			LbDeliveryPlate.Content = picking.Plate1;
 			if (!string.IsNullOrEmpty(picking.Plate2))
 				LbDeliveryPlate.Content += $" - {picking.Plate2}";
