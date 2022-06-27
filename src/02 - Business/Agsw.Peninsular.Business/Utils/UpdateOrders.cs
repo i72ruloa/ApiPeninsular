@@ -99,7 +99,7 @@ namespace Agsw.Peninsular.Business.Utils
 
 					#region Modificar campo ucos para quitar error en contabilizacion.
 
-					for (int i = 1; i < numline+1; i++)
+					for (var i = 1; i < numline+1; i++)
 					{
 						_dalOOLINE.UpdateUcos(UpdateRQ.Company, UpdateRQ.OrderNumber, i);
 						//Limpiar campo precio coste.
@@ -117,6 +117,7 @@ namespace Agsw.Peninsular.Business.Utils
 
 				finally
 				{
+					updateOrderRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Order's lines update" });
 					updateOrderRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 					watch.Tap("Response Time");
 				}
