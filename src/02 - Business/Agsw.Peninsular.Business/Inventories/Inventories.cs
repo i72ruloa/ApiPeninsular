@@ -592,27 +592,31 @@ namespace Agsw.Peninsular.Business.Inventories
 						}
 						else
 						{
-							await _dalInventoryItem.InsertAsync(new InventoryItem
+							var inventoryItem = await _dalInventoryItem.GetByInventoryIdTicketAsync(inventory.InventoryId, item.Ticket).ConfigureAwait(false);
+							if (inventoryItem == null)
 							{
-								Inventory = inventory,
-								Ticket = item.Ticket,
-								Origin = item.Origin,
-								Articulo = item.Articulo,
-								ArticuloDescripcion = item.ArticuloDescripcion,
-								Medida = item.Medida,
-								AleacionI = item.AleacionI,
-								AleacionE = item.AleacionE,
-								Kilos = item.Kilos,
-								Colada = item.Colada,
-								Pedido = item.Pedido,
-								Linea = item.Linea,
-								Fecha = item.Fecha,
-								Cliente = item.Cliente,
-								ClienteNombre = item.ClienteNombre,
-								ClienteFinal = item.ClienteFinal,
-								ClienteFinalNombre = item.ClienteFinalNombre,
-								Read = item.Read
-							}).ConfigureAwait(false);
+								await _dalInventoryItem.InsertAsync(new InventoryItem
+								{
+									Inventory = inventory,
+									Ticket = item.Ticket,
+									Origin = item.Origin,
+									Articulo = item.Articulo,
+									ArticuloDescripcion = item.ArticuloDescripcion,
+									Medida = item.Medida,
+									AleacionI = item.AleacionI,
+									AleacionE = item.AleacionE,
+									Kilos = item.Kilos,
+									Colada = item.Colada,
+									Pedido = item.Pedido,
+									Linea = item.Linea,
+									Fecha = item.Fecha,
+									Cliente = item.Cliente,
+									ClienteNombre = item.ClienteNombre,
+									ClienteFinal = item.ClienteFinal,
+									ClienteFinalNombre = item.ClienteFinalNombre,
+									Read = item.Read
+								}).ConfigureAwait(false);
+							}
 						}
 					}
 
