@@ -403,7 +403,7 @@ namespace Agsw.Peninsular.Business.BatchOrders
 									foreach (var line in batchOrdersRQ.Lines)
 									{
 										Core.Log.InfoBasic("Modificando linea: ", line.Number);
-										_dalOOLINE.UpdateUcos(batchOrdersRQ.Company, batchOrdersRS.OrderNumber, line.Number + 1);
+										_dalOOLINE.UpdateUcos(batchOrdersRQ.Company, batchOrdersRS.OrderNumber, line.Number * 10);
 																		
 									}
 
