@@ -45,6 +45,7 @@ namespace Agsw.Peninsular.Business.BatchOrders
 		private IDalHEDGIN _dalHEDGIN;
 		private IDalTRAHED _dalTRAHED;
 		private IDalOOLINM _dalOOLINM;
+		private IDalOOLINE _dalOOLINE;
 
 		private readonly OrdersSettings Settings = Core.GetSettings<OrdersSettings>();
 
@@ -397,14 +398,16 @@ namespace Agsw.Peninsular.Business.BatchOrders
 									//}
 									#endregion
 
-						#region Modificar campo ucos para quitar error en contabilizacion.
+									#region Modificar campo ucos para quitar error en contabilizacion.
+									Core.Log.InfoBasic("Modificando lineas: ", batchOrdersRQ.Lines.Count);
+									foreach (var line in batchOrdersRQ.Lines)
+									{
+										Core.Log.InfoBasic("Modificando linea: ", line.Number);
+										_dalOOLINE.UpdateUcos(batchOrdersRQ.Company, batchOrdersRS.OrderNumber, line.Number + 1);
+																		
+									}
 
-						foreach(var line in batchOrdersRQ.Lines)
-							{
-							//Limpiar campo precio coste.
-							}
-
-						#endregion
+									#endregion
 
 
 								}
