@@ -399,10 +399,10 @@ namespace Agsw.Peninsular.Business.BatchOrders
 									#endregion
 
 									#region Modificar campo ucos para quitar error en contabilizacion.
-									Core.Log.InfoBasic("Modificando lineas: ", batchOrdersRQ.Lines.Count);
+									Core.Log.InfoBasic("Modificando lineas: ", batchOrdersRQ.Lines.Count.ToString());
 									foreach (var line in batchOrdersRQ.Lines)
 									{
-										Core.Log.InfoBasic("Modificando linea: ", line.Number);
+										Core.Log.InfoBasic("Modificando linea: ", line.Number.ToString());
 										_dalOOLINE.UpdateUcos(batchOrdersRQ.Company, batchOrdersRS.OrderNumber, line.Number * 10);
 																		
 									}
