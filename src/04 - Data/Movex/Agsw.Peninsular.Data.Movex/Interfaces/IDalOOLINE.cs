@@ -15,7 +15,6 @@ namespace Agsw.Peninsular.Data.Movex.Interfaces
 	{
 		List<OOLINE> GetByConoOrno(decimal cono, string orno);
 		OOLINE GetByConoOrnoPonrPosx(decimal cono, string orno, decimal ponr, decimal posx);
-
 		int UpdateUcos(decimal cono, string orno, decimal ponr);
 	}
 }

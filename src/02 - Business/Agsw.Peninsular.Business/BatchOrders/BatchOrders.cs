@@ -70,6 +70,7 @@ namespace Agsw.Peninsular.Business.BatchOrders
 			_dalHEDGIN = new DalHEDGIN();
 			_dalTRAHED = new DalTRAHED();
 			_dalOOLINM = new DalOOLINM();
+			_dalOOLINE = new DalOOLINE();
 		}
 
 		/// <inheritdoc />
@@ -146,6 +147,16 @@ namespace Agsw.Peninsular.Business.BatchOrders
 					var ootype = _dalOOTYPE.GetByConoOrtp(batchOrdersRQ.Company, batchOrdersRQ.OrderType);
 					if (ootype == null)
 						errorMessages.Add($"El tipo de pedido {batchOrdersRQ.OrderType} no existe en la compañía {batchOrdersRQ.Company.ToString().PadLeft(3, '0')}.");
+					#endregion
+
+					#region Comprueba que el pedido de cliente no existe
+					var pdduplica = _dalOXLINE.GetCustomerNumber(batchOrdersRQ.Company, batchOrdersRQ.Facility, batchOrdersRQ.CustomerOrder);
+					if (pdduplica > 0)
+					{
+						errorMessages.Add($"Pedido {batchOrdersRQ.OrderType} esta duplicado el númrto del pedido cliente {batchOrdersRQ.CustomerOrder}.");
+						Core.Log.InfoBasic($"Pedido {batchOrdersRQ.OrderType} esta duplicado el númrto del pedido cliente {batchOrdersRQ.CustomerOrder}.");
+					}
+					
 					#endregion
 
 					#region Comprueba que los artículos existen
@@ -271,7 +282,7 @@ namespace Agsw.Peninsular.Business.BatchOrders
 
 					#region Inserta registros de líneas
 					foreach (var line in batchOrdersRQ.Lines)
-					{
+					{ 
 						#region Inserta registros de texto
 						var id = decimal.Zero;
 						if (!string.IsNullOrWhiteSpace(line.Remarks))
@@ -394,22 +405,15 @@ namespace Agsw.Peninsular.Business.BatchOrders
 											OMCHNO = 1M,
 											OMCHID = batchOrdersRQ.User
 										});
+										//Modificar campo ucos para quitar error en contabilizacion.
+										//Logs.Log.Warning($"Unit of measurement {mitmas.MMPUUN} for item {line.Item.Trim()} does not exist for line {line.LineNumber}");
+										Core.Log.InfoBasic($"OOline a modificar: {batchOrdersRS.OrderNumber} linea {line.Number}");
+										var result = _dalOOLINE.UpdateUcos(batchOrdersRQ.Company, batchOrdersRS.OrderNumber, line.Number);
+										Core.Log.InfoBasic($"Registros modificados:{result}");
 									}
 									//}
 									#endregion
-
-									#region Modificar campo ucos para quitar error en contabilizacion.
-									Core.Log.InfoBasic("Modificando lineas: ", batchOrdersRQ.Lines.Count.ToString());
-									foreach (var line in batchOrdersRQ.Lines)
-									{
-										Core.Log.InfoBasic("Modificando linea: ", line.Number.ToString());
-										_dalOOLINE.UpdateUcos(batchOrdersRQ.Company, batchOrdersRS.OrderNumber, line.Number * 10);
-																		
-									}
-
-									#endregion
-
-
+							
 								}
 							}
 							else

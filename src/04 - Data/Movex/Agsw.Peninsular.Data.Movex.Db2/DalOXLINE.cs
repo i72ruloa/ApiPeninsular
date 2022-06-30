@@ -410,5 +410,29 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 			connection.Close();
 			return response;
 		}
+
+		#region Comprobar posible Duplicidad de pedidos de cliente 
+		public int GetCustomerNumber(decimal cono , string faci , string cuor)
+		{
+			var connection = new OdbcConnection(Settings.ConnectionString);
+			connection.Open();
+
+			var command = new OdbcCommand
+			{
+				Connection = connection,
+				CommandType = System.Data.CommandType.Text,
+				CommandText = @"SELECT  * FROM MVXBDTA.OXLINE WHERE
+				OBCONO=? AND OBCUOR = ? AND OBFACI = ?)"
+			};
+
+			command.Parameters.AddWithValue("@OBCONO", cono);
+			command.Parameters.AddWithValue("@OBCUOR", faci);
+			command.Parameters.AddWithValue("@OBFACI", cuor);
+
+			var response = command.ExecuteNonQuery();
+			connection.Close();
+			return response;
+		}
+		#endregion
 	}
 }

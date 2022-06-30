@@ -15,5 +15,6 @@ namespace Agsw.Peninsular.Data.Movex.Interfaces
 	{
 		List<OXLINE> GetByCono(decimal cono, string orno, decimal ponr, decimal posx);
 		int Insert(OXLINE entity);
+		int GetCustomerNumber(decimal cono, string faci, string cuor);
 	}
 }
