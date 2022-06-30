@@ -421,13 +421,14 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 			{
 				Connection = connection,
 				CommandType = System.Data.CommandType.Text,
-				CommandText = @"SELECT  * FROM MVXBDTA.OXLINE WHERE
-				OBCONO=? AND OBCUOR = ? AND OBFACI = ?)"
+				CommandText = @"SELECT * FROM MVXBDTA.OXLINE WHERE
+				OBCONO = ? AND OBCUOR = ? AND OBFACI = ? "
 			};
 
-			command.Parameters.AddWithValue("@OBCONO", cono);
-			command.Parameters.AddWithValue("@OBCUOR", faci);
-			command.Parameters.AddWithValue("@OBFACI", cuor);
+
+			command.Parameters.AddWithValue("@Cono", cono);
+			command.Parameters.AddWithValue("@Cuor", cuor);
+			command.Parameters.AddWithValue("@Faci", faci);
 
 			var response = command.ExecuteNonQuery();
 			connection.Close();
