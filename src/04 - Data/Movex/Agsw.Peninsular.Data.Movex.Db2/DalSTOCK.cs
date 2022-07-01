@@ -109,33 +109,29 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 			{
 				Connection = connection,
 				CommandType = System.Data.CommandType.Text,
-				CommandText = @"SELECT MILOMA.LMBANO             AS TICKET,
-									   MILOMA.LMITNO             AS ARTICULO,
-									   MITMAS.MMITDS             AS DES_ARTICULO,
-									   MITMAS.MMCFI2             AS MEDIDA,
-									   MITMAS.MMITTY             AS ALEACION_I,
-									   MITITR.ITSRWR             AS ALEACION_E,
-									   MITTRA.MTTRQT             AS KILOS,
-									   MILOMA.LMBREF             AS COLADA,
-									   MILOMA.LMRORN             AS PEDIDO,
-									   MILOMA.LMRORL / 100       AS LINEA,
-									   MILOMA.LMRGDT             AS FECHA,
-									   MILOMA.LMSUNO             AS CLIENTE,
-									   OCUSMA.OKCUNM             AS CLIENTE_NOMBRE,
-									   OCUSMA.OKCFC6             AS CLIENTE_FINAL,
-									   OCUSM1.OKCUNM             AS CLIENTE_FINAL_NOMBRE
-								FROM MVXBDTA.MILOMA90 MILOMA
-									 LEFT JOIN MVXBDTA.MITMAS00 MITMAS ON MITMAS.MMCONO = MILOMA.LMCONO AND MITMAS.MMITNO = MILOMA.LMITNO
-									 LEFT JOIN MVXBDTA.OCUSMA00 OCUSMA ON OCUSMA.OKCONO = MILOMA.LMCONO AND OCUSMA.OKCUNO = MILOMA.LMSUNO
-									 LEFT JOIN PDLBDTA.MITTRAY1 MITTRA ON MITTRA.MTCONO = MILOMA.LMCONO AND MITTRA.MTITNO = MILOMA.LMITNO AND MITTRA.MTBANO = MILOMA.LMBANO
-									 LEFT JOIN MVXBDTA.OCUSMA00 OCUSM1 ON OCUSM1.OKCONO = OCUSMA.OKCONO AND OCUSMA.OKCFC6 = OCUSM1.OKCUNO
-									 LEFT JOIN MVXBDTA.MITITR00 MITITR ON MITITR.ITCONO = MITMAS.MMCONO AND MITITR.ITITRF = MITMAS.MMITRF
-								WHERE MILOMA.LMCONO = ?
+				CommandText = @"SELECT MITTRA.MTBANO  AS TICKET,
+                                MITTRA.MTITNO             AS ARTICULO,
+                                MITMAS.MMITDS             AS DES_ARTICULO,
+                                MITMAS.MMCFI2             AS MEDIDA,
+                                MITMAS.MMITTY             AS ALEACION_I,
+                                MITITR.ITSRWR             AS ALEACION_E,
+                                MITTRA.MTTRQT             AS KILOS,
+                                MITTRA.MTBREF             AS COLADA,
+                                MITTRA.MTRORN             AS PEDIDO,
+                                0.0                       AS LINEA,
+                                MITTRA.MTRGDT             AS FECHA,
+                                ''                        AS CLIENTE,
+                                ''                        AS CLIENTE_NOMBRE,
+                                ''                        AS CLIENTE_FINAL,
+                                ''                        AS CLIENTE_FINAL_NOMBRE
+                               FROM PDLBDTA.MITTRAY1 MITTRA
+                               LEFT JOIN MVXBDTA.MITMAS00 MITMAS ON MITMAS.MMCONO = MITTRA.MTCONO AND MITMAS.MMITNO = MITTRA.MTITNO
+                               LEFT JOIN MVXBDTA.MITITR00 MITITR ON MITITR.ITCONO = MITMAS.MMCONO AND MITITR.ITITRF = MITMAS.MMITRF
+								WHERE MITTRA.MTCONO = ?
 								  AND MITTRA.MTWHLO = ?
 								  AND MITMAS.MMSALE = 1
 								  AND MITMAS.MMITCL IN ('GE', 'ARTIC')
-								  AND MILOMA.LMRORC IN (0 ,3)
-								  AND MILOMA.LMBANO = ?"
+								  AND MITTRA.MTBANO = ?"
 			};
 
 			command.CommandTimeout = 120000;

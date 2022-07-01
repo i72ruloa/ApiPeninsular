@@ -179,8 +179,8 @@ namespace Picking.ViewModels
 				}
 			}
 
-			//return Tuple.Create("971414", 5000);
-			return Tuple.Create(ticket, quantity);
+			return Tuple.Create("981349", 1021);
+			//return Tuple.Create(ticket, quantity);
 		}
 		private bool CheckTicket(string ticket, int weight)
 		{
@@ -281,17 +281,17 @@ namespace Picking.ViewModels
 		}
 		private async void OnDeleteClicked(object obj)
 		{
-			var response = await Shell.Current.DisplayAlert("Aviso", "¿Desea eliminar el inventario?", "Si", "No");
-			if (response)
-			{
-				var inventory = Inventories.GetInventory(int.Parse(itemId));
-				inventory.Status = Models.Inventories.Status.Delete;
-				Inventories.SaveInstance();
-				await Shell.Current.Navigation.PopAsync();
-			}
+			//var response = await Shell.Current.DisplayAlert("Aviso", "¿Desea eliminar el inventario?", "Si", "No");
+			//if (response)
+			//{
+			//	var inventory = Inventories.GetInventory(int.Parse(itemId));
+			//	inventory.Status = Models.Inventories.Status.Delete;
+			//	Inventories.SaveInstance();
+			//	await Shell.Current.Navigation.PopAsync();
+			//}
 
-			//var zebra = Zebra.GetInstance();
-			//zebra.Data = "S981482|Q5000";
+			var zebra = Zebra.GetInstance();
+			zebra.Data = "S981482|Q5000";
 		}
 
 		async Task ExecuteLoadItemsCommand()
