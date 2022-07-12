@@ -51,6 +51,8 @@
     <EmbeddedResource Include="banner.bnn" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\04 - Data\SqlServer\Agsw.ErpPeninsular.Data.SqlServer\Agsw.ErpPeninsular.Data.SqlServer.csproj" />
+    <ProjectReference Include="..\..\04 - Data\SqlServer\Agsw.ErpPeninsular.Data\Agsw.ErpPeninsular.Data.csproj" />
     <ProjectReference Include="..\..\05 - Storages\Agsw.Peninsular.Storages\Agsw.Peninsular.Storages.csproj" />
     <ProjectReference Include="..\Agsw.Peninsular.Api.Common.Server\Agsw.Peninsular.Api.Common.Server.csproj" />
     <ProjectReference Include="..\Agsw.Peninsular.Api.Common\Agsw.Peninsular.Api.Common.csproj" />

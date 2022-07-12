@@ -72,6 +72,11 @@ namespace Agsw.Peninsular.Data.Movex.Entities
 		public string BANO { get; set; }
 
 		/// <summary>
+		/// Colada
+		/// </summary>
+		public string COLA { get; set; }
+
+		/// <summary>
 		/// Allocated quantity
 		/// </summary>
 		public decimal ALQT { get; set; }

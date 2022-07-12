@@ -30,9 +30,10 @@
 			<!--Counters Settings-->
 			<Item Key="Core.Counters.Storage.Console.Enabled" Value="false" />
 			<Item Key="Core.Counters.Storage.Messages.Enabled" Value="true" />
-      
-      <Item Key="BackendDbDal.ConnectionString" Value="Data Source=192.168.200.20;Initial Catalog=peninsular_backend;User Id=rm_app;Password=Q18hqwIjedkGZ5FkEjeb;Pooling=True" />
-      <Item Key="RawMaterialsDbDal.ConnectionString" Value="Data Source=srv-sql.pdl.local;Initial Catalog=raw_materials;User Id=rm_app;Password=Q18hqwIjedkGZ5FkEjeb;Pooling=True" />
+
+			<Item Key="BackendDbDal.ConnectionString" Value="Data Source=192.168.200.20;Initial Catalog=peninsular_backend;User Id=rm_app;Password=Q18hqwIjedkGZ5FkEjeb;Pooling=True" />
+			<Item Key="RawMaterialsDbDal.ConnectionString" Value="Data Source=srv-sql.pdl.local;Initial Catalog=raw_materials;User Id=rm_app;Password=Q18hqwIjedkGZ5FkEjeb;Pooling=True" />
+			<Item Key="ErpPeninsularDbDal.ConnectionString" Value="Data Source=srv-sql.pdl.local;Initial Catalog=erp_peninsular_test;User Id=rm_app;Password=Q18hqwIjedkGZ5FkEjeb;Pooling=True" />
 			<Item Key="Movex.ConnectionString" Value="DSN=PDLBDTA;Uid=MCALR;Pwd=JOSELUIS" />
 			<Item Key="Orders.BachOrdersWait" Value="true" />
 			<Item Key="Orders.Users" Value="ALVARO;MANUEL;MCALR" />

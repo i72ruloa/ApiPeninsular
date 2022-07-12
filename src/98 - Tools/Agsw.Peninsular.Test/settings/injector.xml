@@ -41,6 +41,7 @@
 			<Interface Type="TWCore.Data.IDalRegister, TWCore.Data">
 				<Class Name="Backend" Type="Agsw.Peninsular.Data.SqlServer.BackendDbDalRegister, Agsw.Peninsular.Data.SqlServer" />
 				<Class Name="RawMaterials" Type="Agsw.RawMaterials.Data.SqlServer.RawMaterialsDbDalRegister, Agsw.RawMaterials.Data.SqlServer" />
+				<Class Name="ErpPeninsular" Type="Agsw.ErpPeninsular.Data.SqlServer.ErpPeninsularDbDalRegister, Agsw.ErpPeninsular.Data.SqlServer" />
 			</Interface>
 
 			<Interface Type="Agsw.Peninsular.Storages.IStorage, Agsw.Peninsular.Storages">

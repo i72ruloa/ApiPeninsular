@@ -98,12 +98,17 @@
                             </StackPanel>
 
                             <StackPanel Grid.Row="1" x:Name="PanelIntegerRange" Orientation="Horizontal" Visibility="Collapsed">
-                                <vsc:TextBoxNumeric x:Name="TbConfigurationMin" Width="200" materialDesign:HintAssist.Hint="Desde" TabIndex="1" Margin="40 0 40 0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
-                                <vsc:TextBoxNumeric x:Name="TbConfigurationMax" Width="200" materialDesign:HintAssist.Hint="Hasta" TabIndex="2" Margin="40 0 40 0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
+                                <vsc:TextBoxNumeric x:Name="TbConfigurationIntegerFrom" Width="200" materialDesign:HintAssist.Hint="Desde" TabIndex="1" Margin="40 0 40 0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
+                                <vsc:TextBoxNumeric x:Name="TbConfigurationIntegerTo" Width="200" materialDesign:HintAssist.Hint="Hasta" TabIndex="2" Margin="40 0 40 0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
                             </StackPanel>
 
                             <StackPanel Grid.Row="1" x:Name="PanelDecimal" Orientation="Vertical" Visibility="Collapsed">
                                 <vsc:TextBoxNumeric x:Name="TbConfigurationDecimal" Width="200" materialDesign:HintAssist.Hint="Valor" TabIndex="1" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" x:Name="PanelDecimalRange" Orientation="Horizontal" Visibility="Collapsed">
+                                <vsc:TextBoxNumeric x:Name="TbConfigurationDecimalFrom" Width="200" materialDesign:HintAssist.Hint="Desde" TabIndex="1" Margin="40 0 40 0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
+                                <vsc:TextBoxNumeric x:Name="TbConfigurationDecimalTo" Width="200" materialDesign:HintAssist.Hint="Hasta" TabIndex="2" Margin="40 0 40 0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="16" KeyDown="RequirementPanel2_KeyDown"/>
                             </StackPanel>
 
                             <StackPanel Grid.Row="1" x:Name="PanelMultiple" Margin="37 0 0 30" Orientation="Horizontal" Visibility="Visible">

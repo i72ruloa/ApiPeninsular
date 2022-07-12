@@ -32,8 +32,9 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 			{
 				Connection = connection,
 				CommandType = System.Data.CommandType.Text,
-				CommandText = @"SELECT MQCONO, OADIVI, OACUNO, OKCUNM, MQRIDN, OBORNO, OBPONR, MQITNO, MMFUDS, MMCFI2, MQWHLO, MQWHSL, MQBANO, MQALQT
+				CommandText = @"SELECT MQCONO, OADIVI, OACUNO, OKCUNM, MQRIDN, OBPONR, MQITNO, MMFUDS, MMCFI2, MQWHLO, MQWHSL, MQBANO, LMBREF, MQALQT
 								FROM MVXBDTA.MITALO
+                                     LEFT OUTER JOIN MVXBDTA.MILOMA ON LMCONO = MQCONO AND LMITNO = MQITNO AND LMBANO = MQBANO
                                      LEFT OUTER JOIN MVXBDTA.OOLINE ON OBCONO = MQCONO AND OBORNO = MQRIDN AND OBPONR * 100 = MQRIDL
                                      LEFT OUTER JOIN MVXBDTA.OOHEAD ON OACONO = MQCONO AND OAORNO = MQRIDN
                                      LEFT OUTER JOIN MVXBDTA.OCUSMA ON OKCONO = MQCONO AND OKCUNO = OACUNO
@@ -66,7 +67,8 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 					WHLO = reader.IsDBNull(9) == false ? reader.GetString(9).Trim() : null,
 					WHSL = reader.IsDBNull(10) == false ? reader.GetString(10).Trim() : null,
 					BANO = reader.IsDBNull(11) == false ? reader.GetString(11).Trim() : null,
-					ALQT = reader.IsDBNull(12) == false ? reader.GetDecimal(12) : decimal.Zero
+					COLA = reader.IsDBNull(12) == false ? reader.GetString(12).Trim() : null,
+					ALQT = reader.IsDBNull(13) == false ? reader.GetDecimal(13) : decimal.Zero
 				});
 			}
 

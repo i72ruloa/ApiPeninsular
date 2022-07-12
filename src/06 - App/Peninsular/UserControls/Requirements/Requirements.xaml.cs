@@ -93,9 +93,10 @@ namespace Peninsular.UserControls.Requirements
 										values = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
 										break;
 									case RequirementsExtensionType.IntegerRange:
+									case RequirementsExtensionType.DecimalRange:
 										value1 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
 										value2 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value2);
-										values = value1 + "-" + value2;
+										values = value1 + " - " + value2;
 										break;
 								}
 							}
@@ -275,10 +276,90 @@ namespace Peninsular.UserControls.Requirements
 						}
 						break;
 					case RequirementsExtensionType.Integer:
+						if (TbConfigurationInteger.TextBoxValue < _requirement.Extension.IntegerFromMin ||
+							TbConfigurationInteger.TextBoxValue > _requirement.Extension.IntegerFromMax)
+						{
+							TbRequirement.IsSelected = true;
+							MainOpacity(0.5d);
+							Message.ShowWindow($"En valor no está en el rango >= {_requirement.Extension.IntegerFromMin} y <= {_requirement.Extension.IntegerFromMax}.", Message.MessageType.Ok);
+							MainOpacity(1d);
+							TbConfigurationString.Focus();
+							return false;
+						}
 						break;
 					case RequirementsExtensionType.IntegerRange:
+						if (TbConfigurationIntegerFrom.TextBoxValue < _requirement.Extension.IntegerFromMin ||
+							TbConfigurationIntegerFrom.TextBoxValue > _requirement.Extension.IntegerFromMax)
+						{
+							TbRequirement.IsSelected = true;
+							MainOpacity(0.5d);
+							Message.ShowWindow($"En valor desde no está en el rango >= {_requirement.Extension.IntegerFromMin} y <= {_requirement.Extension.IntegerFromMax}.", Message.MessageType.Ok);
+							MainOpacity(1d);
+							TbConfigurationString.Focus();
+							return false;
+						}
+						if (TbConfigurationIntegerTo.TextBoxValue < _requirement.Extension.IntegerToMin ||
+							TbConfigurationIntegerTo.TextBoxValue > _requirement.Extension.IntegerToMax)
+						{
+							TbRequirement.IsSelected = true;
+							MainOpacity(0.5d);
+							Message.ShowWindow($"En valor hasta no está en el rango >= {_requirement.Extension.IntegerToMin} y <= {_requirement.Extension.IntegerToMax}.", Message.MessageType.Ok);
+							MainOpacity(1d);
+							TbConfigurationString.Focus();
+							return false;
+						}
+						if (TbConfigurationIntegerFrom.TextBoxValue > TbConfigurationIntegerTo.TextBoxValue)
+						{
+							TbRequirement.IsSelected = true;
+							MainOpacity(0.5d);
+							Message.ShowWindow("En valor desde no puede ser superior al valor hasta.", Message.MessageType.Ok);
+							MainOpacity(1d);
+							TbConfigurationString.Focus();
+							return false;
+						}
 						break;
 					case RequirementsExtensionType.Decimal:
+						if (TbConfigurationDecimal.TextBoxValue < _requirement.Extension.DecimalFromMin ||
+							TbConfigurationDecimal.TextBoxValue > _requirement.Extension.DecimalFromMax)
+						{
+							TbRequirement.IsSelected = true;
+							MainOpacity(0.5d);
+							Message.ShowWindow($"En valor no está en el rango >= {Math.Round(_requirement.Extension.DecimalFromMin, _requirement.Extension.DecimalPlaces)} y <= {Math.Round(_requirement.Extension.DecimalFromMax, _requirement.Extension.DecimalPlaces)}.", Message.MessageType.Ok);
+							MainOpacity(1d);
+							TbConfigurationString.Focus();
+							return false;
+						}
+						break;
+					case RequirementsExtensionType.DecimalRange:
+						if (TbConfigurationDecimalFrom.TextBoxValue < _requirement.Extension.DecimalFromMin ||
+							TbConfigurationDecimalFrom.TextBoxValue > _requirement.Extension.DecimalFromMax)
+						{
+							TbRequirement.IsSelected = true;
+							MainOpacity(0.5d);
+							Message.ShowWindow($"En valor desde no está en el rango >= {_requirement.Extension.DecimalFromMin} y <= {_requirement.Extension.DecimalFromMax}.", Message.MessageType.Ok);
+							MainOpacity(1d);
+							TbConfigurationString.Focus();
+							return false;
+						}
+						if (TbConfigurationDecimalTo.TextBoxValue < _requirement.Extension.DecimalToMin ||
+							TbConfigurationDecimalTo.TextBoxValue > _requirement.Extension.DecimalToMax)
+						{
+							TbRequirement.IsSelected = true;
+							MainOpacity(0.5d);
+							Message.ShowWindow($"En valor hasta no está en el rango >= {_requirement.Extension.DecimalToMin} y <= {_requirement.Extension.DecimalToMax}.", Message.MessageType.Ok);
+							MainOpacity(1d);
+							TbConfigurationString.Focus();
+							return false;
+						}
+						if (TbConfigurationDecimalFrom.TextBoxValue > TbConfigurationDecimalTo.TextBoxValue)
+						{
+							TbRequirement.IsSelected = true;
+							MainOpacity(0.5d);
+							Message.ShowWindow("En valor desde no puede ser superior al valor hasta.", Message.MessageType.Ok);
+							MainOpacity(1d);
+							TbConfigurationString.Focus();
+							return false;
+						}
 						break;
 				}
 			}
@@ -300,7 +381,8 @@ namespace Peninsular.UserControls.Requirements
 			PanelString.Visibility = Visibility.Collapsed;
 			PanelInteger.Visibility = Visibility.Collapsed;
 			PanelIntegerRange.Visibility = Visibility.Collapsed;
-			PanelDecimal.Visibility = Visibility.Collapsed;
+			PanelDecimalRange.Visibility = Visibility.Collapsed;
+			PanelMultiple.Visibility = Visibility.Collapsed;
 			PanelMultiple.Visibility = Visibility.Collapsed;
 
 			switch (_requirement.Extension.Selection)
@@ -331,13 +413,13 @@ namespace Peninsular.UserControls.Requirements
 						case RequirementsExtensionType.IntegerRange:
 							if (_requirement.Values.Count > 0)
 							{
-								TbConfigurationMin.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value1);
-								TbConfigurationMax.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value2);
+								TbConfigurationIntegerFrom.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value1);
+								TbConfigurationIntegerTo.TextBoxValue = Convert.ToInt32(_requirement.Values[0].Value2);
 							}
 							else
 							{
-								TbConfigurationMin.TextBoxValue = Convert.ToInt32(_requirement.Extension.DefaultValue1);
-								TbConfigurationMax.TextBoxValue = Convert.ToInt32(_requirement.Extension.DefaultValue2);
+								TbConfigurationIntegerFrom.TextBoxValue = Convert.ToInt32(_requirement.Extension.DefaultValue1);
+								TbConfigurationIntegerTo.TextBoxValue = Convert.ToInt32(_requirement.Extension.DefaultValue2);
 							}
 							PanelIntegerRange.Visibility = Visibility.Visible;
 							break;
@@ -348,6 +430,19 @@ namespace Peninsular.UserControls.Requirements
 							else
 								TbConfigurationDecimal.TextBoxValue = Convert.ToDecimal(_requirement.Extension.DefaultValue1);
 							PanelDecimal.Visibility = Visibility.Visible;
+							break;
+						case RequirementsExtensionType.DecimalRange:
+							if (_requirement.Values.Count > 0)
+							{
+								TbConfigurationDecimalFrom.TextBoxValue = Convert.ToDecimal(_requirement.Values[0].Value1);
+								TbConfigurationDecimalTo.TextBoxValue = Convert.ToDecimal(_requirement.Values[0].Value2);
+							}
+							else
+							{
+								TbConfigurationDecimalFrom.TextBoxValue = Convert.ToDecimal(_requirement.Extension.DefaultValue1);
+								TbConfigurationDecimalTo.TextBoxValue = Convert.ToDecimal(_requirement.Extension.DefaultValue2);
+							}
+							PanelDecimalRange.Visibility = Visibility.Visible;
 							break;
 					}
 					break;
@@ -390,8 +485,8 @@ namespace Peninsular.UserControls.Requirements
 						_requirement.Values.Add(new RequirementValue
 						{
 							Index = 0,
-							Value1 = TbConfigurationMin.TextBoxValue.ToString(),
-							Value2 = TbConfigurationMax.TextBoxValue.ToString()
+							Value1 = TbConfigurationIntegerFrom.TextBoxValue.ToString(),
+							Value2 = TbConfigurationIntegerTo.TextBoxValue.ToString()
 						});
 						break;
 					case RequirementsExtensionType.Decimal:
@@ -399,6 +494,14 @@ namespace Peninsular.UserControls.Requirements
 						{
 							Index = 0,
 							Value1 = TbConfigurationDecimal.TextBoxValue.ToString()
+						});
+						break;
+					case RequirementsExtensionType.DecimalRange:
+						_requirement.Values.Add(new RequirementValue
+						{
+							Index = 0,
+							Value1 = TbConfigurationDecimalFrom.TextBoxValue.ToString(),
+							Value2 = TbConfigurationDecimalTo.TextBoxValue.ToString()
 						});
 						break;
 				}
@@ -575,22 +678,23 @@ namespace Peninsular.UserControls.Requirements
 				case RequirementsExtensionType.IntegerRange:
 					return Convert.ToInt32(value).ToString("###,###,##0");
 				case RequirementsExtensionType.Decimal:
+				case RequirementsExtensionType.DecimalRange:
 					switch (decimalPlaces)
 					{
 						case 0:
-							return Convert.ToInt32(value).ToString("###,###,##0");
+							return Convert.ToDecimal(value).ToString("###,###,##0");
 						case 1:
-							return Convert.ToInt32(value).ToString("###,###,##0,0");
+							return Convert.ToDecimal(value).ToString("###,###,##0.0");
 						case 2:
-							return Convert.ToInt32(value).ToString("###,###,##0,00");
+							return Convert.ToDecimal(value).ToString("###,###,##0.00");
 						case 3:
-							return Convert.ToInt32(value).ToString("###,###,##0,000");
+							return Convert.ToDecimal(value).ToString("###,###,##0.000");
 						case 4:
-							return Convert.ToInt32(value).ToString("###,###,##0,0000");
+							return Convert.ToDecimal(value).ToString("###,###,##0.0000");
 						case 5:
-							return Convert.ToInt32(value).ToString("###,###,##0,00000");
+							return Convert.ToDecimal(value).ToString("###,###,##0.00000");
 						case 6:
-							return Convert.ToInt32(value).ToString("###,###,##0,000000");
+							return Convert.ToDecimal(value).ToString("###,###,##0.000000");
 					}
 					return value;
 			}

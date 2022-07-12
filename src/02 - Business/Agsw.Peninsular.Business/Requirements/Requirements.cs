@@ -169,8 +169,10 @@ namespace Agsw.Peninsular.Business.Requirements
 						IntegerFromMax = extension.IntegerFromMax,
 						IntegerToMin = extension.IntegerToMin,
 						IntegerToMax = extension.IntegerToMax,
-						DecimalMin = extension.DecimalMin,
-						DecimalMax = extension.DecimalMax,
+						DecimalFromMin = extension.DecimalFromMin,
+						DecimalFromMax = extension.DecimalFromMax,
+						DecimalToMin = extension.DecimalToMin,
+						DecimalToMax = extension.DecimalToMax,
 						DecimalPlaces = extension.DecimalPlaces,
 						DefaultValue1 = extension.DefaultValue1,
 						DefaultValue2 = extension.DefaultValue2
@@ -307,6 +309,7 @@ namespace Agsw.Peninsular.Business.Requirements
 				{
 					foreach (var configuration in await _dalConfiguration.GetByCustomerAsync(requirementRetrieveRQ.Customer).ConfigureAwait(false))
 					{
+						if (configuration.Order == null) configuration.Order = String.Empty;
 						if ((configuration.Item.Articulo == requirementRetrieveRQ.Item || string.IsNullOrWhiteSpace(configuration.Item.Articulo)) &&
 							(configuration.Transport == requirementRetrieveRQ.Transport || configuration.Transport == "Todos los transportes") &&
 							(requirementRetrieveRQ.Order == configuration.Order))
@@ -423,8 +426,10 @@ namespace Agsw.Peninsular.Business.Requirements
 					IntegerFromMax = configuration.Extension.IntegerFromMax,
 					IntegerToMin = configuration.Extension.IntegerToMin,
 					IntegerToMax = configuration.Extension.IntegerToMax,
-					DecimalMin = configuration.Extension.DecimalMin,
-					DecimalMax = configuration.Extension.DecimalMax,
+					DecimalFromMin = configuration.Extension.DecimalFromMin,
+					DecimalFromMax = configuration.Extension.DecimalFromMax,
+					DecimalToMin = configuration.Extension.DecimalToMin,
+					DecimalToMax = configuration.Extension.DecimalToMax,
 					DecimalPlaces = configuration.Extension.DecimalPlaces,
 					DefaultValue1 = configuration.Extension.DefaultValue1,
 					DefaultValue2 = configuration.Extension.DefaultValue2

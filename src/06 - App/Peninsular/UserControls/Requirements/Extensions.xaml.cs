@@ -51,6 +51,7 @@ namespace Peninsular.UserControls.Requirements
 			CbExtensionType.Items.Add("Entero");
 			CbExtensionType.Items.Add("Rango de enteros");
 			CbExtensionType.Items.Add("Número decimal");
+			CbExtensionType.Items.Add("Rango de números decimales");
 
 			ExtensionDisplayPanel(1);
 		}
@@ -113,6 +114,9 @@ namespace Peninsular.UserControls.Requirements
 							break;
 						case RequirementsExtensionType.Decimal:
 							type = "Número decimal";
+							break;
+						case RequirementsExtensionType.DecimalRange:
+							type = "Rango de números decimales";
 							break;
 					}
 					items.Add(new ExtensionItem
@@ -180,8 +184,10 @@ namespace Peninsular.UserControls.Requirements
 				IntegerFromMax = 0,
 				IntegerToMin = 0,
 				IntegerToMax = 0,
-				DecimalMin = decimal.Zero,
-				DecimalMax = decimal.Zero,
+				DecimalFromMin = decimal.Zero,
+				DecimalFromMax = decimal.Zero,
+				DecimalToMin = decimal.Zero,
+				DecimalToMax = decimal.Zero,
 				DecimalPlaces = 2,
 				DefaultValue1 = string.Empty,
 				DefaultValue2 = string.Empty
@@ -325,14 +331,32 @@ namespace Peninsular.UserControls.Requirements
 				TbExtensionIntegerToDefaultValue.TextBoxValue = 0;
 
 			// Decimal
-			TbExtensionDecimalMin.TextBoxValue = _extension.DecimalMin;
-			TbExtensionDecimalMax.TextBoxValue = _extension.DecimalMax;
+			TbExtensionDecimalMin.TextBoxValue = _extension.DecimalFromMin;
+			TbExtensionDecimalMax.TextBoxValue = _extension.DecimalFromMax;
 			TbExtensionDecimalPlaces.TextBoxValue = _extension.DecimalPlaces;
 			if (IsDecimal(_extension.DefaultValue1))
 				TbExtensionDecimalDefaultValue.TextBoxValue = decimal.Parse(_extension.DefaultValue1);
 			else
 				TbExtensionDecimalDefaultValue.TextBoxValue = 0;
 			TbExtensionDecimalPlaces_LostFocus(TbExtensionDecimalPlaces, new RoutedEventArgs());
+
+
+			// Decimal Range
+			TbExtensionDecimalFromMin.TextBoxValue = _extension.DecimalFromMin;
+			TbExtensionDecimalFromMax.TextBoxValue = _extension.DecimalFromMax;
+			TbExtensionDecimalToMin.TextBoxValue = _extension.DecimalToMin;
+			TbExtensionDecimalToMax.TextBoxValue = _extension.DecimalToMax;
+			TbExtensionDecimalRangePlaces.TextBoxValue = _extension.DecimalPlaces;
+			if (IsDecimal(_extension.DefaultValue1))
+				TbExtensionDecimalFromDefaultValue.TextBoxValue = int.Parse(_extension.DefaultValue1);
+			else
+				TbExtensionDecimalFromDefaultValue.TextBoxValue = 0;
+			if (IsDecimal(_extension.DefaultValue2))
+				TbExtensionDecimalToDefaultValue.TextBoxValue = int.Parse(_extension.DefaultValue2);
+			else
+				TbExtensionDecimalToDefaultValue.TextBoxValue = 0;
+			TbExtensionDecimalRangePlaces_LostFocus(TbExtensionDecimalPlaces, new RoutedEventArgs());
+
 		}
 		private void ExtensionRestore()
 		{
@@ -346,8 +370,10 @@ namespace Peninsular.UserControls.Requirements
 			_extension.IntegerFromMax = 0;
 			_extension.IntegerToMin = 0;
 			_extension.IntegerToMax = 0;
-			_extension.DecimalMin = 0;
-			_extension.DecimalMax = 0;
+			_extension.DecimalFromMin = 0;
+			_extension.DecimalFromMax = 0;
+			_extension.DecimalToMin = 0;
+			_extension.DecimalToMax = 0;
 			_extension.DefaultValue1 = String.Empty;
 			_extension.DefaultValue2 = String.Empty;
 
@@ -369,14 +395,24 @@ namespace Peninsular.UserControls.Requirements
 					_extension.IntegerFromMin = decimal.ToInt32(TbExtensionIntegerFromMin.TextBoxValue);
 					_extension.IntegerFromMax = decimal.ToInt32(TbExtensionIntegerFromMax.TextBoxValue);
 					_extension.IntegerToMin = decimal.ToInt32(TbExtensionIntegerToMin.TextBoxValue);
-					_extension.IntegerToMax = decimal.ToInt32(TbExtensionIntegerToMin.TextBoxValue);
+					_extension.IntegerToMax = decimal.ToInt32(TbExtensionIntegerToMax.TextBoxValue);
 					_extension.DefaultValue1 = TbExtensionIntegerFromDefaultValue.TextBoxValue.ToString();
 					_extension.DefaultValue2 = TbExtensionIntegerToDefaultValue.TextBoxValue.ToString();
 					break;
 				case RequirementsExtensionType.Decimal:
-					_extension.DecimalMin = TbExtensionDecimalMin.TextBoxValue;
-					_extension.DecimalMax = TbExtensionDecimalMax.TextBoxValue;
+					_extension.DecimalPlaces = decimal.ToInt32(TbExtensionDecimalPlaces.TextBoxValue);
+					_extension.DecimalFromMin = TbExtensionDecimalMin.TextBoxValue;
+					_extension.DecimalFromMax = TbExtensionDecimalMax.TextBoxValue;
 					_extension.DefaultValue1 = TbExtensionDecimalDefaultValue.TextBoxValue.ToString();
+					break;
+				case RequirementsExtensionType.DecimalRange:
+					_extension.DecimalPlaces = decimal.ToInt32(TbExtensionDecimalRangePlaces.TextBoxValue);
+					_extension.DecimalFromMin = TbExtensionDecimalFromMin.TextBoxValue;
+					_extension.DecimalFromMax = TbExtensionDecimalFromMax.TextBoxValue;
+					_extension.DecimalToMin = TbExtensionDecimalToMin.TextBoxValue;
+					_extension.DecimalToMax = TbExtensionDecimalToMax.TextBoxValue;
+					_extension.DefaultValue1 = TbExtensionDecimalFromDefaultValue.TextBoxValue.ToString();
+					_extension.DefaultValue2 = TbExtensionDecimalToDefaultValue.TextBoxValue.ToString();
 					break;
 			}
 		}
@@ -401,8 +437,10 @@ namespace Peninsular.UserControls.Requirements
 					IntegerFromMax = _extension.IntegerFromMax,
 					IntegerToMin = _extension.IntegerToMin,
 					IntegerToMax = _extension.IntegerToMax,
-					DecimalMin = _extension.DecimalMin,
-					DecimalMax = _extension.DecimalMax,
+					DecimalFromMin = _extension.DecimalFromMin,
+					DecimalFromMax = _extension.DecimalFromMax,
+					DecimalToMin = _extension.DecimalToMin,
+					DecimalToMax = _extension.DecimalToMax,
 					DecimalPlaces = _extension.DecimalPlaces,
 					DefaultValue1 = _extension.DefaultValue1,
 					DefaultValue2 = _extension.DefaultValue2
@@ -432,8 +470,10 @@ namespace Peninsular.UserControls.Requirements
 					IntegerFromMax = _extension.IntegerFromMax,
 					IntegerToMin = _extension.IntegerToMin,
 					IntegerToMax = _extension.IntegerToMax,
-					DecimalMin = _extension.DecimalMin,
-					DecimalMax = _extension.DecimalMax,
+					DecimalFromMin = _extension.DecimalFromMin,
+					DecimalFromMax = _extension.DecimalFromMax,
+					DecimalToMin = _extension.DecimalToMin,
+					DecimalToMax = _extension.DecimalToMax,
 					DecimalPlaces = _extension.DecimalPlaces,
 					DefaultValue1 = _extension.DefaultValue1,
 					DefaultValue2 = _extension.DefaultValue2
@@ -507,6 +547,7 @@ namespace Peninsular.UserControls.Requirements
 			PanelInteger.Visibility = Visibility.Collapsed;
 			PanelIntegerRange.Visibility = Visibility.Collapsed;
 			PanelDecimal.Visibility = Visibility.Collapsed;
+			PanelDecimalRange.Visibility = Visibility.Collapsed;
 
 			switch (CbExtensionType.SelectedIndex)
 			{
@@ -525,6 +566,9 @@ namespace Peninsular.UserControls.Requirements
 				case 4:
 					PanelDecimal.Visibility = Visibility.Visible;
 					break;
+				case 5:
+					PanelDecimalRange.Visibility = Visibility.Visible;
+					break;
 			}
 			Buttons.ApplyEnabled.SetValue(ExtensionPanel1, true);
 		}
@@ -533,6 +577,15 @@ namespace Peninsular.UserControls.Requirements
 			TbExtensionDecimalMin.TextBoxDecimalPlace = Convert.ToInt32(TbExtensionDecimalPlaces.TextBoxValue);
 			TbExtensionDecimalMax.TextBoxDecimalPlace = Convert.ToInt32(TbExtensionDecimalPlaces.TextBoxValue);
 			TbExtensionDecimalDefaultValue.TextBoxDecimalPlace = Convert.ToInt32(TbExtensionDecimalPlaces.TextBoxValue);
+		}
+		private void TbExtensionDecimalRangePlaces_LostFocus(object sender, RoutedEventArgs e)
+		{
+			TbExtensionDecimalFromMin.TextBoxDecimalPlace = Convert.ToInt32(TbExtensionDecimalRangePlaces.TextBoxValue);
+			TbExtensionDecimalFromMax.TextBoxDecimalPlace = Convert.ToInt32(TbExtensionDecimalRangePlaces.TextBoxValue);
+			TbExtensionDecimalToMin.TextBoxDecimalPlace = Convert.ToInt32(TbExtensionDecimalRangePlaces.TextBoxValue);
+			TbExtensionDecimalToMax.TextBoxDecimalPlace = Convert.ToInt32(TbExtensionDecimalRangePlaces.TextBoxValue);
+			TbExtensionDecimalFromDefaultValue.TextBoxDecimalPlace = Convert.ToInt32(TbExtensionDecimalRangePlaces.TextBoxValue);
+			TbExtensionDecimalToDefaultValue.TextBoxDecimalPlace = Convert.ToInt32(TbExtensionDecimalRangePlaces.TextBoxValue);
 		}
 
 		private bool IsInteger(string text)

@@ -34,6 +34,7 @@
 			<Item Key="Core.Status.Transport.Http.Port" Value="28903" />
 			<Item Key="BackendDbDal.ConnectionString" Value="Data Source=AGSERVER;Initial Catalog=PENINSULAR_BACKEND;User Id=sa;Password=genesis;Pooling=True" />
 			<Item Key="RawMaterialsDbDal.ConnectionString" Value="Data Source=.;Initial Catalog=raw_materials;User Id=sa;Password=genesis;Pooling=True" />
+			<Item Key="ErpPeninsularDbDal.ConnectionString" Value="Data Source=srv-sql.pdl.local;Initial Catalog=erp_peninsular_test;User Id=rm_app;Password=Q18hqwIjedkGZ5FkEjeb;Pooling=True" />
 			<Item Key="Movex.ConnectionString" Value="DSN=MVXBDTA;Uid=USPC;Pwd=USPC" />
 		</Items>
 	</AppSettings>

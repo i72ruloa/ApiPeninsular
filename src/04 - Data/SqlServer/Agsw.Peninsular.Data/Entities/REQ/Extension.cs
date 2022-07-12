@@ -22,9 +22,11 @@ namespace Agsw.Peninsular.Data.Entities.REQ
         public int IntegerFromMax { get; set; }
         public int IntegerToMin { get; set; }
         public int IntegerToMax { get; set; }
-        public decimal DecimalMin { get; set; }
-        public decimal DecimalMax { get; set; }
-        public int DecimalPlaces { get; set; }
+		public decimal DecimalFromMin { get; set; }
+		public decimal DecimalFromMax { get; set; }
+		public decimal DecimalToMin { get; set; }
+		public decimal DecimalToMax { get; set; }
+		public int DecimalPlaces { get; set; }
         public string DefaultValue1 { get; set; }
         public string DefaultValue2 { get; set; }
     }

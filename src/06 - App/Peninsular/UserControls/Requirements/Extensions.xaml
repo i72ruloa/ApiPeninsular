@@ -97,6 +97,19 @@
                                     <vsc:TextBoxNumeric x:Name="TbExtensionDecimalDefaultValue" Width="200" materialDesign:HintAssist.Hint="Valor por defecto" TabIndex="7" Margin="40 8 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="ExtensionPanel2_KeyDown"/>
                                 </StackPanel>
                             </StackPanel>
+                            <StackPanel Grid.Row="1" x:Name="PanelDecimalRange" Orientation="Vertical" VerticalAlignment="Top" Visibility="Collapsed">
+                                <vsc:TextBoxNumeric x:Name="TbExtensionDecimalRangePlaces" Width="200" materialDesign:HintAssist.Hint="Número de decimales" TextBoxMinimum="0" TextBoxMaximum="6" TabIndex="4" Margin="40 8 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="ExtensionPanel2_KeyDown" LostFocus="TbExtensionDecimalRangePlaces_LostFocus"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                                    <vsc:TextBoxNumeric x:Name="TbExtensionDecimalFromMin" Width="200" materialDesign:HintAssist.Hint="Valor mínimo desde" TabIndex="4" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="ExtensionPanel2_KeyDown"/>
+                                    <vsc:TextBoxNumeric x:Name="TbExtensionDecimalFromMax" Width="200" materialDesign:HintAssist.Hint="Valor máximo desde" TabIndex="5" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="ExtensionPanel2_KeyDown"/>
+                                    <vsc:TextBoxNumeric x:Name="TbExtensionDecimalFromDefaultValue" Width="200" materialDesign:HintAssist.Hint="Valor por defecto desde" TabIndex="6" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="ExtensionPanel2_KeyDown"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                                    <vsc:TextBoxNumeric x:Name="TbExtensionDecimalToMin" Width="200" materialDesign:HintAssist.Hint="Valor mínimo hasta" TabIndex="4" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="ExtensionPanel2_KeyDown"/>
+                                    <vsc:TextBoxNumeric x:Name="TbExtensionDecimalToMax" Width="200" materialDesign:HintAssist.Hint="Valor máximo hasta" TabIndex="5" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="ExtensionPanel2_KeyDown"/>
+                                    <vsc:TextBoxNumeric x:Name="TbExtensionDecimalToDefaultValue" Width="200" materialDesign:HintAssist.Hint="Valor por defecto hasta" TabIndex="6" Margin="40 0 40 0" HorizontalAlignment="Left" FontSize="16" KeyDown="ExtensionPanel2_KeyDown"/>
+                                </StackPanel>
+                            </StackPanel>
                         </Grid>
                     </TabItem>
                 </TabControl>

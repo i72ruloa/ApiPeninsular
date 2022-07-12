@@ -21,6 +21,7 @@ using Agsw.Peninsular.Data.Movex.Entities;
 using Agsw.Peninsular.Data.Movex.Interfaces;
 using Agsw.Peninsular.Data.Movex.Db2;
 using Agsw.Peninsular.Data.Interfaces.REQ;
+using Agsw.ErpPeninsular.Data.Interfaces;
 
 // ReSharper disable UnusedParameter.Local
 // ReSharper disable ClassNeverInstantiated.Global
@@ -41,6 +42,22 @@ namespace Agsw.Peninsular.Data.Backend.Test
 			//RawMaterialsRegister.Register();
 			//var _dalZebraUser = Core.Injector.New<IDalZebraUser>();
 			//var zebraUser = _dalZebraUser.GetByAccount("MMM");
+
+
+
+
+			var erpPeninsularRegister = Core.Injector.New<IDalRegister>("ErpPeninsular");
+			erpPeninsularRegister.Register();
+			var _dalColada = Core.Injector.New<IDalColada>();
+			var aleaciones = _dalColada.GetByColada("22F2157");
+
+
+
+
+
+
+
+
 
 			//var _dalList = Core.Injector.New<IDalList>();
 			//var _dalListValue = Core.Injector.New<IDalListValue>();

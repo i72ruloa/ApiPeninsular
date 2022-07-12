@@ -164,7 +164,8 @@ namespace Agsw.Peninsular.Models.Enums
 		String = 1,
 		Integer = 2,
 		IntegerRange = 3,
-		Decimal = 4
+		Decimal = 4,
+		DecimalRange = 5
 	}
 
 	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
@@ -183,5 +184,15 @@ namespace Agsw.Peninsular.Models.Enums
 	{
 		Movex = 0,
 		Device = 1
+	}
+
+	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[JsonConverter(typeof(JsonStringEnumConverter))]
+	public enum PickingStatus
+	{
+		Preparation = 0,
+		Ready = 1,
+		Assigned = 2,
+		Completed = 3
 	}
 }

@@ -184,9 +184,10 @@ namespace Peninsular.UserControls.Requirements
 									values = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
 									break;
 								case RequirementsExtensionType.IntegerRange:
+								case RequirementsExtensionType.DecimalRange:
 									value1 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
 									value2 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value2);
-									values = value1 + "-" + value2;
+									values = value1 + " - " + value2;
 									break;
 							}
 						}
@@ -242,22 +243,23 @@ namespace Peninsular.UserControls.Requirements
 				case RequirementsExtensionType.IntegerRange:
 					return Convert.ToInt32(value).ToString("###,###,##0");
 				case RequirementsExtensionType.Decimal:
+				case RequirementsExtensionType.DecimalRange:
 					switch (decimalPlaces)
 					{
 						case 0:
-							return Convert.ToInt32(value).ToString("###,###,##0");
+							return Convert.ToDecimal(value).ToString("###,###,##0");
 						case 1:
-							return Convert.ToInt32(value).ToString("###,###,##0,0");
+							return Convert.ToDecimal(value).ToString("###,###,##0.0");
 						case 2:
-							return Convert.ToInt32(value).ToString("###,###,##0,00");
+							return Convert.ToDecimal(value).ToString("###,###,##0.00");
 						case 3:
-							return Convert.ToInt32(value).ToString("###,###,##0,000");
+							return Convert.ToDecimal(value).ToString("###,###,##0.000");
 						case 4:
-							return Convert.ToInt32(value).ToString("###,###,##0,0000");
+							return Convert.ToDecimal(value).ToString("###,###,##0.0000");
 						case 5:
-							return Convert.ToInt32(value).ToString("###,###,##0,00000");
+							return Convert.ToDecimal(value).ToString("###,###,##0.00000");
 						case 6:
-							return Convert.ToInt32(value).ToString("###,###,##0,000000");
+							return Convert.ToDecimal(value).ToString("###,###,##0.000000");
 					}
 					return value;
 			}

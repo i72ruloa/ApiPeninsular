@@ -76,8 +76,10 @@ namespace Agsw.Peninsular.Data.SqlServer.REQ
 				["@IntegerFromMax"] = entity.IntegerFromMax,
 				["@IntegerToMin"] = entity.IntegerToMin,
 				["@IntegerToMax"] = entity.IntegerToMax,
-				["@DecimalMin"] = entity.DecimalMin,
-				["@DecimalMax"] = entity.DecimalMax,
+				["@DecimalFromMin"] = entity.DecimalFromMin,
+				["@DecimalFromMax"] = entity.DecimalFromMax,
+				["@DecimalToMin"] = entity.DecimalToMin,
+				["@DecimalToMax"] = entity.DecimalToMax,
 				["@DecimalPlaces"] = entity.DecimalPlaces,
 				["@DefaultValue1"] = entity.DefaultValue1,
 				["@DefaultValue2"] = entity.DefaultValue2

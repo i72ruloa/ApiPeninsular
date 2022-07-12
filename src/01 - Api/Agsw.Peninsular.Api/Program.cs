@@ -48,6 +48,9 @@ namespace Agsw.Peninsular.Api
 			var rawMaterialsRegister = Core.Injector.New<IDalRegister>("RawMaterials");
 			rawMaterialsRegister.Register();
 
+			var erpPeninsularRegister = Core.Injector.New<IDalRegister>("ErpPeninsular");
+			erpPeninsularRegister.Register();
+
 			//var storage = Core.Injector.New<IStorage>();
 			//Core.Log.Storages.Add(new NotepadLogStorage());
 

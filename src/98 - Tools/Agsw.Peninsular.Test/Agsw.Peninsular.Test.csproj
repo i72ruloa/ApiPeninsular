@@ -21,6 +21,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\04 - Data\Movex\Agsw.Peninsular.Data.Movex.Db2\Agsw.Peninsular.Data.Movex.Db2.csproj" />
     <ProjectReference Include="..\..\04 - Data\Movex\Agsw.Peninsular.Data.Movex\Agsw.Peninsular.Data.Movex.csproj" />
+    <ProjectReference Include="..\..\04 - Data\SqlServer\Agsw.ErpPeninsular.Data.SqlServer\Agsw.ErpPeninsular.Data.SqlServer.csproj" />
+    <ProjectReference Include="..\..\04 - Data\SqlServer\Agsw.ErpPeninsular.Data\Agsw.ErpPeninsular.Data.csproj" />
     <ProjectReference Include="..\..\04 - Data\SqlServer\Agsw.Peninsular.Data.SqlServer\Agsw.Peninsular.Data.SqlServer.csproj" />
     <ProjectReference Include="..\..\04 - Data\SqlServer\Agsw.Peninsular.Data\Agsw.Peninsular.Data.csproj" />
     <ProjectReference Include="..\..\04 - Data\SqlServer\Agsw.Raw_materials.Data.SqlServer\Agsw.RawMaterials.Data.SqlServer.csproj" />

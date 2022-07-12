@@ -46,11 +46,17 @@ namespace Agsw.Peninsular.Models.Requirements
 		[XmlAttribute, DataMember(Name = "integerToMax", EmitDefaultValue = false)]
 		public int IntegerToMax { get; set; }
 
-		[XmlAttribute, DataMember(Name = "decimalMin", EmitDefaultValue = false)]
-		public decimal DecimalMin { get; set; }
+		[XmlAttribute, DataMember(Name = "decimalFromMin", EmitDefaultValue = false)]
+		public decimal DecimalFromMin { get; set; }
 
-		[XmlAttribute, DataMember(Name = "decimalMax", EmitDefaultValue = false)]
-		public decimal DecimalMax { get; set; }
+		[XmlAttribute, DataMember(Name = "decimalFromMax", EmitDefaultValue = false)]
+		public decimal DecimalFromMax { get; set; }
+
+		[XmlAttribute, DataMember(Name = "decimalToMin", EmitDefaultValue = false)]
+		public decimal DecimalToMin { get; set; }
+
+		[XmlAttribute, DataMember(Name = "decimalToMax", EmitDefaultValue = false)]
+		public decimal DecimalToMax { get; set; }
 
 		[XmlAttribute, DataMember(Name = "decimalPlaces", EmitDefaultValue = false)]
 		public int DecimalPlaces { get; set; }
