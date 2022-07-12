@@ -432,6 +432,8 @@ namespace Peninsular.UserControls.Requirements
 							PanelDecimal.Visibility = Visibility.Visible;
 							break;
 						case RequirementsExtensionType.DecimalRange:
+							TbConfigurationDecimalFrom.TextBoxDecimalPlace = _requirement.Extension.DecimalPlaces;
+							TbConfigurationDecimalTo.TextBoxDecimalPlace = _requirement.Extension.DecimalPlaces;
 							if (_requirement.Values.Count > 0)
 							{
 								TbConfigurationDecimalFrom.TextBoxValue = Convert.ToDecimal(_requirement.Values[0].Value1);

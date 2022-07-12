@@ -88,7 +88,7 @@
 		<Controller Name="RequirementsController" Verbs="POST" AuthorizationRequired="true" />
 		<Controller Name="InventoriesController" Verbs="POST" AuthorizationRequired="true" />
 		<Controller Name="PickingsController" Verbs="POST" AuthorizationRequired="true" />
-    <Controller Name="UtilsOrdersController" Verbs="POST" AuthorizationRequired="true" />
+        <Controller Name="UtilsOrdersController" Verbs="POST" AuthorizationRequired="true" />
 		<Controller Name="QueryAnalyzerSecurityController" Verbs="POST" AuthorizationRequired="true" />
 		<Controller Name="QueryAnalyzerUsersController" Verbs="POST" AuthorizationRequired="true" />
 		<Controller Name="MastersController" Verbs="POST" AuthorizationRequired="true" />
