@@ -1,0 +1,650 @@
+﻿/*
+Copyright (C) Avant-Garde Software, S.L. - All Rights Reserved
+
+Unauthorized copying of this file, via any medium is strictly prohibited
+Proprietary and confidential
+*/
+
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using TWCore;
+using TWCore.Diagnostics.Log;
+using Agsw.Peninsular.Models.Enums;
+using Agsw.Peninsular.Models;
+using Agsw.Peninsular.Data.Entities.PKG;
+using Agsw.Peninsular.Data.Interfaces.PKG;
+using Agsw.Peninsular.Models.Pickings;
+using Agsw.Peninsular.Data.Movex.Interfaces;
+using Agsw.Peninsular.Data.Movex.Db2;
+using Agsw.Peninsular.Business.QueryAnalyzer;
+using Agsw.Peninsular.Data.Interfaces.QRY;
+// ReSharper disable UnusedMember.Global
+
+namespace Agsw.Peninsular.Business.Pickings
+{
+	/// <inheritdoc />
+	/// <summary>
+	/// Business Pickings
+	/// </summary>
+	public class Pickings
+	{
+		#region Field
+		private readonly IDalUser _dalUser = Core.Injector.New<IDalUser>();
+		private readonly IDalPicking2 _dalPicking = Core.Injector.New<IDalPicking2>();
+		//private readonly IDalPickingItem _dalPickingItem = Core.Injector.New<IDalPickingItem>();
+		#endregion
+
+		/// <summary>
+		/// Pickings
+		/// </summary>
+		public Pickings()
+		{
+		}
+
+		#region Pickings
+		/// <inheritdoc />
+		/// <summary>
+		/// Picking New
+		/// </summary>
+		public async Task<PickingNewRS> PickingNewAsync(PickingNewRQ pickingNewRQ)
+		{
+			var pickingNewRS = new PickingNewRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Picking New request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Retrieve the user
+					var userId = Token.Retrieve(pickingNewRQ.UserId);
+					var user = await _dalUser.GetByUserIdAsync(userId).ConfigureAwait(false);
+					if (user == null)
+					{
+						Core.Log.Verbose($"UserId  [{pickingNewRQ.UserId}] does not exist.");
+						pickingNewRS.Status = ResponseStatus.Warning;
+						pickingNewRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"UserId  [{pickingNewRQ.UserId}] does not exist." });
+						pickingNewRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+						return pickingNewRS;
+					}
+					#endregion
+
+					var pickingId = await _dalPicking.GetNextPickingIdAsync().ConfigureAwait(false);
+					var picking = new Picking2
+					{
+						PickingId = pickingId,
+						Warehouse = pickingNewRQ.Warehouse,
+						User = string.IsNullOrWhiteSpace(user.LastName) ? user.FirstName : $"{user.FirstName} {user.LastName}",
+						CreatedDate = DateTime.Now,
+						ClosedDate = DateTime.MinValue,
+						Device = null,
+						Status = PickingStatus.Preparation
+					};
+					var ret = await _dalPicking.InsertAsync(picking).ConfigureAwait(false);
+					if (ret == 0)
+					{
+						pickingNewRS.Status = ResponseStatus.Error;
+						pickingNewRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = "Error when creating the picking." });
+						Core.Log.Warning("Error when creating the picking.");
+						return pickingNewRS;
+					}
+
+					pickingNewRS.PickingId = picking.PickingId;
+					pickingNewRS.Warehouse = picking.Warehouse;
+					pickingNewRS.User = picking.User;
+					pickingNewRS.CreatedDate = picking.CreatedDate;
+					pickingNewRS.ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue;
+					pickingNewRS.Device = picking.Device;
+					pickingNewRS.PickingStatus = picking.Status;
+
+					pickingNewRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingNewRS.Status = ResponseStatus.Error;
+					pickingNewRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingNewRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingNewRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Picking Get All
+		/// </summary>
+		public async Task<PickingGetAllRS> PickingGetAllAsync(PickingGetAllRQ pickingGetAllRQ)
+		{
+			var pickingGetAllRS = new PickingGetAllRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Pickings = new List<Models.Pickings.Picking>()
+			};
+
+			using (var watch = Watch.Create("Picking Get All request process", LogLevel.Stats))
+			{
+				try
+				{
+					foreach (var picking in await _dalPicking.GetAllAsync().ConfigureAwait(false))
+					{
+						pickingGetAllRS.Pickings.Add(new Models.Pickings.Picking
+						{
+							PickingId = picking.PickingId,
+							Warehouse = picking.Warehouse,
+							User = picking.User,
+							CreatedDate = picking.CreatedDate,
+							ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue,
+							Device = picking.Device,
+							Status = picking.Status
+						});
+					}
+
+					pickingGetAllRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingGetAllRS.Status = ResponseStatus.Error;
+					pickingGetAllRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingGetAllRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingGetAllRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Picking Get By Date
+		/// </summary>
+		public async Task<PickingGetByDateRS> PickingGetByDateAsync(PickingGetByDateRQ pickingGetByDateRQ)
+		{
+			var pickingGetAllRS = new PickingGetByDateRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Pickings = new List<Models.Pickings.Picking>()
+			};
+
+			using (var watch = Watch.Create("Picking Get By Date request process", LogLevel.Stats))
+			{
+				try
+				{
+					foreach (var picking in await _dalPicking.GetByDateAsync(pickingGetByDateRQ.Date).ConfigureAwait(false))
+					{
+						pickingGetAllRS.Pickings.Add(new Models.Pickings.Picking
+						{
+							PickingId = picking.PickingId,
+							Warehouse = picking.Warehouse,
+							User = picking.User,
+							CreatedDate = picking.CreatedDate,
+							ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue,
+							Device = picking.Device,
+							Status = picking.Status
+						});
+					}
+
+					pickingGetAllRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingGetAllRS.Status = ResponseStatus.Error;
+					pickingGetAllRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingGetAllRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingGetAllRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Picking Get Available
+		/// </summary>
+		public async Task<PickingGetAvailableRS> PickingGetAvailableAsync(PickingGetAvailableRQ pickingGetAvailableRQ)
+		{
+			var pickingGetAvailableRS = new PickingGetAvailableRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Pickings = new List<Models.Pickings.Picking>()
+			};
+
+			using (var watch = Watch.Create("Picking Get Available request process", LogLevel.Stats))
+			{
+				try
+				{
+					foreach (var picking in await _dalPicking.GetAvailableAsync().ConfigureAwait(false))
+					{
+						pickingGetAvailableRS.Pickings.Add(new Models.Pickings.Picking
+						{
+							PickingId = picking.PickingId,
+							Warehouse = picking.Warehouse,
+							User = picking.User,
+							CreatedDate = picking.CreatedDate,
+							ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue,
+							Device = picking.Device,
+							Status = picking.Status
+						});
+					}
+
+					pickingGetAvailableRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingGetAvailableRS.Status = ResponseStatus.Error;
+					pickingGetAvailableRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingGetAvailableRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingGetAvailableRS;
+		}
+
+		///// <inheritdoc />
+		///// <summary>
+		///// Picking Get By PickingId
+		///// </summary>
+		//public async Task<PickingGetByPickingIdRS> PickingGetByPickingIdAsync(PickingGetByPickingIdRQ pickingGetByPickingIdRQ)
+		//{
+		//	var pickingGetByPickingIdRS = new PickingGetByPickingIdRS
+		//	{
+		//		Status = ResponseStatus.Success,
+		//		ResponseTime = 0,
+		//		Messages = new List<Message>()
+		//	};
+
+		//	using (var watch = Watch.Create("Picking Get request process", LogLevel.Stats))
+		//	{
+		//		try
+		//		{
+		//			var picking = await _dalPicking.GetByPickingIdAsync(pickingGetByPickingIdRQ.PickingId).ConfigureAwait(false);
+		//			if (picking == null)
+		//			{
+		//				pickingGetByPickingIdRS.Status = ResponseStatus.Error;
+		//				pickingGetByPickingIdRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"picking {pickingGetByPickingIdRQ.PickingId} does not exist." });
+		//				Core.Log.Warning($"picking {pickingGetByPickingIdRQ.PickingId} does not exist.");
+		//				return pickingGetByPickingIdRS;
+		//			}
+
+		//			pickingGetByPickingIdRS.Picking = new Models.Pickings.Picking
+		//			{
+		//				PickingId = picking.PickingId,
+		//				Warehouse = picking.Warehouse,
+		//				User = picking.User,
+		//				CreatedDate = picking.CreatedDate,
+		//				ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue,
+		//				Device = picking.Device,
+		//				Status = picking.Status,
+		//				Items = new List<Item>()
+		//			};
+
+		//			foreach (var pickingItem in await _dalPickingItem.GetByPickingIdAsync(pickingGetByPickingIdRQ.PickingId).ConfigureAwait(false))
+		//			{
+		//				pickingGetByPickingIdRS.Picking.Items.Add(new Item
+		//				{
+		//					Ticket = pickingItem.Ticket,
+		//					Origin = pickingItem.Origin,
+		//					Articulo = pickingItem.Articulo,
+		//					ArticuloDescripcion = pickingItem.ArticuloDescripcion,
+		//					Medida = pickingItem.Medida,
+		//					AleacionI = pickingItem.AleacionI,
+		//					AleacionE = pickingItem.AleacionE,
+		//					Kilos = pickingItem.Kilos,
+		//					Colada = pickingItem.Colada,
+		//					Pedido = pickingItem.Pedido,
+		//					Linea = pickingItem.Linea,
+		//					Fecha = pickingItem.Fecha,
+		//					Cliente = pickingItem.Cliente,
+		//					ClienteNombre = pickingItem.ClienteNombre,
+		//					ClienteFinal = pickingItem.ClienteFinal,
+		//					ClienteFinalNombre = pickingItem.ClienteFinalNombre,
+		//					Read = pickingItem.Read
+		//				});
+		//			}
+
+		//			pickingGetByPickingIdRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+		//		}
+		//		catch (Exception ex)
+		//		{
+		//			pickingGetByPickingIdRS.Status = ResponseStatus.Error;
+		//			pickingGetByPickingIdRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+		//			Core.Log.Write(ex);
+		//		}
+		//		finally
+		//		{
+		//			pickingGetByPickingIdRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+		//			watch.Tap("Response Time");
+		//		}
+		//	}
+
+		//	return pickingGetByPickingIdRS;
+		//}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Picking Upd Status
+		/// </summary>
+		public async Task<PickingUpdStatusRS> PickingUpdStatusAsync(PickingUpdStatusRQ pickingUpdStatusRQ)
+		{
+			var pickingUpdStatusRS = new PickingUpdStatusRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Picking Upd Status request process", LogLevel.Stats))
+			{
+				try
+				{
+					var ret = await _dalPicking.UpdateStatusAsync(pickingUpdStatusRQ.PickingId, pickingUpdStatusRQ.Status).ConfigureAwait(false);
+					if (ret == 0)
+					{
+						pickingUpdStatusRS.Status = ResponseStatus.Error;
+						pickingUpdStatusRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = "Error updating picking status." });
+						Core.Log.Warning("Error updating picking status.");
+						return pickingUpdStatusRS;
+					}
+
+					pickingUpdStatusRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingUpdStatusRS.Status = ResponseStatus.Error;
+					pickingUpdStatusRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingUpdStatusRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingUpdStatusRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Pickings Upd Device
+		/// </summary>
+		public async Task<PickingUpdDeviceRS> PickingUpdDeviceAsync(PickingUpdDeviceRQ pickingUpdDeviceRQ)
+		{
+			var pickingUpdDeviceRS = new PickingUpdDeviceRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Pickings Upd Device request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Upd Device Picking
+					var ret = await _dalPicking.UpdateDeviceAsync(pickingUpdDeviceRQ.PickingId, pickingUpdDeviceRQ.Device).ConfigureAwait(false);
+
+					if (ret == 0)
+					{
+						Core.Log.Verbose($"The device of inventpry {pickingUpdDeviceRQ.PickingId} has not been changed.");
+						pickingUpdDeviceRS.Status = ResponseStatus.Error;
+						pickingUpdDeviceRS.Messages.Add(new Message { Category = MessageCategory.Warning, Text = $"The device of picking {pickingUpdDeviceRQ.PickingId} has not been changed." });
+						pickingUpdDeviceRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					}
+					else
+						pickingUpdDeviceRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+					#endregion
+
+				}
+				catch (Exception ex)
+				{
+					pickingUpdDeviceRS.Status = ResponseStatus.Error;
+					pickingUpdDeviceRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingUpdDeviceRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingUpdDeviceRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Picking Del
+		/// </summary>
+		public async Task<PickingDelRS> PickingDelAsync(PickingDelRQ pickingDelRQ)
+		{
+			var pickingDelRS = new PickingDelRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Picking Del request process", LogLevel.Stats))
+			{
+				try
+				{
+					var ret = await _dalPicking.DeleteAsync(pickingDelRQ.PickingId).ConfigureAwait(false);
+					if (ret == 0)
+					{
+						pickingDelRS.Status = ResponseStatus.Error;
+						pickingDelRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = "Error deleting picking." });
+						Core.Log.Warning("Error deleting picking.");
+						return pickingDelRS;
+					}
+
+					pickingDelRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingDelRS.Status = ResponseStatus.Error;
+					pickingDelRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingDelRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingDelRS;
+		}
+
+		///// <inheritdoc />
+		///// <summary>
+		///// Picking Close
+		///// </summary>
+		//public async Task<PickingCloseRS> PickingCloseAsync(PickingCloseRQ pickingCloseRQ)
+		//{
+		//	var pickingCloseRS = new PickingCloseRS
+		//	{
+		//		Status = ResponseStatus.Success,
+		//		ResponseTime = 0,
+		//		Messages = new List<Message>()
+		//	};
+
+		//	using (var watch = Watch.Create("Picking Close request process", LogLevel.Stats))
+		//	{
+		//		try
+		//		{
+		//			var picking = await _dalPicking.GetByPickingIdAsync(pickingCloseRQ.PickingId).ConfigureAwait(false);
+		//			if (picking == null)
+		//			{
+		//				pickingCloseRS.Status = ResponseStatus.Error;
+		//				pickingCloseRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"picking {pickingCloseRQ.PickingId} does not exist." });
+		//				Core.Log.Warning($"picking {pickingCloseRQ.PickingId} does not exist.");
+		//				return pickingCloseRS;
+		//			}
+
+		//			foreach (var item in pickingCloseRQ.Items)
+		//			{
+		//				if (item.Origin == PickingOrigin.Movex)
+		//				{
+		//					if (item.Read != DateTime.MinValue)
+		//					{
+		//						var articulo = await _dalPickingItem.GetByPickingIdTicketAsync(pickingCloseRQ.PickingId, item.Ticket).ConfigureAwait(false);
+		//						if (articulo != null)
+		//						{
+		//							articulo.Read = item.Read;
+		//							await _dalPickingItem.UpdateAsync(articulo).ConfigureAwait(false);
+		//						}
+		//						else
+		//						{
+		//							pickingCloseRS.Status = ResponseStatus.Error;
+		//							pickingCloseRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"Ticket {item.Ticket} for picking {pickingCloseRQ.PickingId} does not exist." });
+		//							Core.Log.Warning($"Ticket {item.Ticket} for picking {pickingCloseRQ.PickingId} does not exist.");
+		//							return pickingCloseRS;
+		//						}
+		//					}
+		//				}
+		//				else
+		//				{
+		//					var pickingItem = await _dalPickingItem.GetByPickingIdTicketAsync(picking.PickingId, item.Ticket).ConfigureAwait(false);
+		//					if (pickingItem == null)
+		//					{
+		//						await _dalPickingItem.InsertAsync(new PickingItem
+		//						{
+		//							Picking = picking,
+		//							Ticket = item.Ticket,
+		//							Origin = item.Origin,
+		//							Articulo = item.Articulo,
+		//							ArticuloDescripcion = item.ArticuloDescripcion,
+		//							Medida = item.Medida,
+		//							AleacionI = item.AleacionI,
+		//							AleacionE = item.AleacionE,
+		//							Kilos = item.Kilos,
+		//							Colada = item.Colada,
+		//							Pedido = item.Pedido,
+		//							Linea = item.Linea,
+		//							Fecha = item.Fecha,
+		//							Cliente = item.Cliente,
+		//							ClienteNombre = item.ClienteNombre,
+		//							ClienteFinal = item.ClienteFinal,
+		//							ClienteFinalNombre = item.ClienteFinalNombre,
+		//							Read = item.Read
+		//						}).ConfigureAwait(false);
+		//					}
+		//				}
+		//			}
+
+		//			picking.ClosedDate = DateTime.Now;
+		//			picking.Status = PickingStatus.Completed;
+		//			await _dalPicking.UpdateAsync(picking).ConfigureAwait(false);
+
+		//			pickingCloseRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+		//		}
+		//		catch (Exception ex)
+		//		{
+		//			pickingCloseRS.Status = ResponseStatus.Error;
+		//			pickingCloseRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+		//			Core.Log.Write(ex);
+		//		}
+		//		finally
+		//		{
+		//			pickingCloseRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+		//			watch.Tap("Response Time");
+		//		}
+		//	}
+
+		//	return pickingCloseRS;
+		//}
+
+		///// <inheritdoc />
+		///// <summary>
+		///// Picking Get Ticket
+		///// </summary>
+		//public async Task<PickingGetTicketRS> PickingGetTicketAsync(PickingGetTicketRQ pickingGetTicketRQ)
+		//{
+		//	var pickingGetTicketRS = new PickingGetTicketRS
+		//	{
+		//		Status = ResponseStatus.Success,
+		//		ResponseTime = 0,
+		//		Messages = new List<Message>()
+		//	};
+
+		//	using (var watch = Watch.Create("Picking Ticket request process", LogLevel.Stats))
+		//	{
+		//		try
+		//		{
+		//			var ticket = _dalSTOCK.GetByConoWhloBano(1M, pickingGetTicketRQ.Warehouse, pickingGetTicketRQ.Ticket);
+		//			if (ticket == null)
+		//			{
+		//				pickingGetTicketRS.Status = ResponseStatus.Error;
+		//				pickingGetTicketRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"Ticket {pickingGetTicketRQ.Ticket} for warehouse {pickingGetTicketRQ.Warehouse} does not exist." });
+		//				Core.Log.Warning($"Ticket {pickingGetTicketRQ.Ticket} for warehouse {pickingGetTicketRQ.Warehouse} does not exist.");
+		//				return pickingGetTicketRS;
+		//			}
+
+		//			var fecha = ticket.FECHA.ToString();
+		//			pickingGetTicketRS.Ticket = ticket.TICKET;
+		//			pickingGetTicketRS.Ticket = ticket.TICKET;
+		//			pickingGetTicketRS.Articulo = ticket.ARTICULO;
+		//			pickingGetTicketRS.ArticuloDescripcion = ticket.DES_ARTICULO;
+		//			pickingGetTicketRS.Medida = ticket.MEDIDA;
+		//			pickingGetTicketRS.AleacionI = ticket.ALEACION_I;
+		//			pickingGetTicketRS.AleacionE = ticket.ALEACION_I;
+		//			pickingGetTicketRS.Kilos = ticket.KILOS;
+		//			pickingGetTicketRS.Colada = ticket.COLADA;
+		//			pickingGetTicketRS.Pedido = ticket.PEDIDO;
+		//			pickingGetTicketRS.Linea = decimal.ToInt32(ticket.LINEA);
+		//			pickingGetTicketRS.Fecha = DateTime.Parse($"{fecha.Substring(6, 2)}/{fecha.Substring(4, 2)}/{fecha.Substring(0, 4)}");
+		//			pickingGetTicketRS.Cliente = ticket.CLIENTE;
+		//			pickingGetTicketRS.ClienteNombre = ticket.CLIENTE_NOMBRE;
+		//			pickingGetTicketRS.ClienteFinal = ticket.CLIENTE_FINAL;
+		//			pickingGetTicketRS.ClienteFinalNombre = ticket.CLIENTE_FINAL_NOMBRE;
+
+		//			pickingGetTicketRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+		//		}
+		//		catch (Exception ex)
+		//		{
+		//			pickingGetTicketRS.Status = ResponseStatus.Error;
+		//			pickingGetTicketRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+		//			Core.Log.Write(ex);
+		//		}
+		//		finally
+		//		{
+		//			pickingGetTicketRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+		//			watch.Tap("Response Time");
+		//		}
+		//	}
+
+		//	return pickingGetTicketRS;
+		//}
+		#endregion
+	}
+}

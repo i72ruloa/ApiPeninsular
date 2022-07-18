@@ -15,12 +15,12 @@ using System.IO;
 using System.Windows.Media.Imaging;
 using Agsw.Peninsular.Models.QueryAnalyzer.Security;
 
-namespace Peninsular.UserControls
+namespace Peninsular.UserControls.Pickings
 {
 	/// <summary>
-	/// Lógica de interacción para Pickings.xaml
+	/// Lógica de interacción para PickingCheck.xaml
 	/// </summary>
-	public partial class Pickings : UserControl
+	public partial class PickingCheck : UserControl
 	{
 		public delegate void EventHandler(Object sender, object e);
 		public event EventHandler EhOpacity;
@@ -28,7 +28,7 @@ namespace Peninsular.UserControls
 		private List<string> _picturesFile;
 		private List<byte[]> _picturesBytes;
 		private int _picturesIndex;
-		public Pickings(User user)
+		public PickingCheck(User user)
 		{
 			InitializeComponent();
 			_user = user;

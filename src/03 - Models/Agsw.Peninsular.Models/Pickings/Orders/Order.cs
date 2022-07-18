@@ -12,8 +12,8 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.Pickings.Orders
 {
-    [XmlRoot("Order", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
-    [DataContract, Serializable]
+	[XmlRoot("Order", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
+	[DataContract, Serializable]
 	public class Order
 	{
 		[XmlAttribute, DataMember(Name = "pedido", EmitDefaultValue = false)]

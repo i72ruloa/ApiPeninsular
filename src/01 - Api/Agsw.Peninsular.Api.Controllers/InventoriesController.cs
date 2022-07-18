@@ -91,7 +91,7 @@ namespace Agsw.Peninsular.Api.Controllers
 		[HttpPost("inventories/getbydate")]
 		[ApiExplorerSettings(GroupName = "v1")]
 		[FormatFilter]
-		[ProducesResponseType(typeof(ApiResponse<InventoryGetAllRS>), 200)]
+		[ProducesResponseType(typeof(ApiResponse<InventoryGetByDateRS>), 200)]
 		public InventoryGetByDateRS InventoryByDateAll([FromBody] InventoryGetByDateRQ inventoryGetByDateRQ, CancellationToken cancellationToken)
 		{
 			return _inventories.InventoryGetByDateAsync(inventoryGetByDateRQ).WaitAndResults();

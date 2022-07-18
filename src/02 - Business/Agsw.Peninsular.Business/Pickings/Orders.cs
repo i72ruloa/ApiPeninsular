@@ -63,9 +63,11 @@ namespace Agsw.Peninsular.Business.Pickings
 				{
 					#region Mapping fields
 					Customer customer = null;
+					Picking picking = null;
 					Order order = null;
 					var key1 = string.Empty;
 					var key2 = string.Empty;
+					var key3 = string.Empty;
 
 					foreach (var ord in _dalPICKING.GetByConoWhlo(orderGetByConoWhloRQ.Cono, orderGetByConoWhloRQ.Whlo))
 					{
@@ -76,20 +78,32 @@ namespace Agsw.Peninsular.Business.Pickings
 							{
 								Cliente = ord.CUNO,
 								Nombre = ord.CUNM,
-								Pedidos = new List<Order>()
+								Pickings = new List<Picking>()
 							};
 							orderGetByConoWhloRS.Clientes.Add(customer);
 						}
 
-						if (key2 != $"{ord.CONO}|{ord.DIVI}|{ord.CUNO}|{ord.ORNO}")
+						if (key2 != $"{ord.CONO}|{ord.DIVI}|{ord.CUNO}|{ord.RIDI}|{ord.PLSX}")
 						{
-							key2 = $"{ord.CONO}|{ord.DIVI}|{ord.CUNO}|{ord.ORNO}";
+							key2 = $"{ord.CONO}|{ord.DIVI}|{ord.CUNO}|{ord.RIDI}|{ord.PLSX}";
+							picking = new Picking
+							{
+								Index = ord.RIDI,
+								Suffix = ord.PLSX,
+								Pedidos = new List<Order>()
+							};
+							customer.Pickings.Add(picking);
+						}
+
+						if (key3 != $"{ord.CONO}|{ord.DIVI}|{ord.CUNO}|{ord.RIDI}|{ord.PLSX}|{ord.ORNO}")
+						{
+							key3 = $"{ord.CONO}|{ord.DIVI}|{ord.CUNO}|{ord.RIDI}|{ord.PLSX}|{ord.ORNO}";
 							order = new Order
 							{
 								Pedido = ord.ORNO,
 								Lineas = new List<OrderLine>()
 							};
-							customer.Pedidos.Add(order);
+							picking.Pedidos.Add(order);
 						}
 
 						order.Lineas.Add(new OrderLine

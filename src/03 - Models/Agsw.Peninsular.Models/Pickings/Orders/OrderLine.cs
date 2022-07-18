@@ -11,8 +11,8 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.Pickings.Orders
 {
-    [XmlRoot("OrderLine", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
-    [DataContract, Serializable]
+	[XmlRoot("OrderLine", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
+	[DataContract, Serializable]
 	public class OrderLine
 	{
 		[XmlAttribute, DataMember(Name = "linea", EmitDefaultValue = false)]

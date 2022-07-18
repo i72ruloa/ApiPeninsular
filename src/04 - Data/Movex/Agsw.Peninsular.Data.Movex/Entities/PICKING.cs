@@ -37,6 +37,16 @@ namespace Agsw.Peninsular.Data.Movex.Entities
 		public string ORNO { get; set; }
 
 		/// <summary>
+		/// Order index
+		/// </summary>
+		public decimal RIDI { get; set; }
+
+		/// <summary>
+		/// Picking list suffix
+		/// </summary>
+		public decimal PLSX { get; set; }
+
+		/// <summary>
 		/// Order line
 		/// </summary>
 		public decimal PONR { get; set; }

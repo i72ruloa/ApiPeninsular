@@ -11,8 +11,8 @@ using System.Xml.Serialization;
 
 namespace Agsw.Peninsular.Models.Pickings.Orders
 {
-	[XmlRoot("OrderGetByConoWhloRQ", Namespace = "http://agsw.es/peninsular/models/zebra/deliveries")]
-    [DataContract, Serializable]
+	[XmlRoot("OrderGetByConoWhloRQ", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
+	[DataContract, Serializable]
 	public class OrderGetByConoWhloRQ
 	{
 		[XmlAttribute, DataMember(Name = "cono", EmitDefaultValue = false)]
