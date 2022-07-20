@@ -19,6 +19,7 @@ using Agsw.Peninsular.Data.Movex.Interfaces;
 using Agsw.Peninsular.Data.Movex.Db2;
 using Agsw.Peninsular.Business.QueryAnalyzer;
 using Agsw.Peninsular.Data.Interfaces.QRY;
+using System.Linq;
 // ReSharper disable UnusedMember.Global
 
 namespace Agsw.Peninsular.Business.Pickings
@@ -35,6 +36,8 @@ namespace Agsw.Peninsular.Business.Pickings
 		private readonly IDalUser _dalUser = Core.Injector.New<IDalUser>();
 		private readonly IDalPicking2 _dalPicking = Core.Injector.New<IDalPicking2>();
 		private readonly IDalPicking2Item _dalPickingItem = Core.Injector.New<IDalPicking2Item>();
+		private readonly IDalPicking2ItemRequirement _dalPickingItemRequirement = Core.Injector.New<IDalPicking2ItemRequirement>();
+		private readonly Requirements.Requirements _requirements = new Requirements.Requirements();
 		#endregion
 
 		#region Ctor
@@ -333,7 +336,7 @@ namespace Agsw.Peninsular.Business.Pickings
 							pickingGetByPickingIdRS.Picking.Clientes.Add(customer);
 						}
 
-						customer.Pedidos.Add(new Order
+						var order = new Order
 						{
 							Pedido = pickingItem.Pedido,
 							Linea = pickingItem.Linea,
@@ -344,8 +347,19 @@ namespace Agsw.Peninsular.Business.Pickings
 							Ubicacion = pickingItem.Ubicacion,
 							Ticket = pickingItem.Ticket,
 							Colada = pickingItem.Colada,
-							Kilos = pickingItem.Kilos
-						});
+							Kilos = pickingItem.Kilos,
+							Requerimientos = new List<Requirement>()
+						};
+						customer.Pedidos.Add(order);
+
+						foreach (var pickingItemRequirement in await _dalPickingItemRequirement.GetByPickingIdTicketAsync(pickingGetByPickingIdRQ.PickingId, order.Ticket).ConfigureAwait(false))
+						{
+							order.Requerimientos.Add(new Requirement
+							{
+								Name = pickingItemRequirement.Requirement,
+								Value = pickingItemRequirement.Value
+							});
+						}
 					}
 
 					pickingGetByPickingIdRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
@@ -828,6 +842,91 @@ namespace Agsw.Peninsular.Business.Pickings
 								Colada = pedido.Colada,
 								Kilos = pedido.Kilos
 							}).ConfigureAwait(false);
+
+
+							var requirementRetrieveRS = await _requirements.RequirementRetrieveAsync(new Models.Requirements.RequirementRetrieveRQ
+							{
+								Customer = Convert.ToInt32(cliente.Cliente),
+								Item = pedido.Articulo,
+								Transport = "Transporte normal",
+								Order = pedido.Pedido
+							}).ConfigureAwait(false);
+							if (requirementRetrieveRS.Requirements == null || requirementRetrieveRS.Requirements.Count == 0)
+							{
+								requirementRetrieveRS = await _requirements.RequirementRetrieveAsync(new Models.Requirements.RequirementRetrieveRQ
+								{
+									Customer = Convert.ToInt32(cliente.Cliente),
+									Item = pedido.Articulo,
+									Transport = "Transporte normal",
+									Order = String.Empty
+								}).ConfigureAwait(false);
+							}
+
+							if (requirementRetrieveRS.Requirements != null && requirementRetrieveRS.Requirements.Count > 0)
+							{
+								foreach (var item in requirementRetrieveRS.Requirements)
+								{
+									var values = string.Empty;
+
+									foreach (var val in item.Values)
+									{
+										string value1;
+										string value2;
+
+										if (string.IsNullOrEmpty(values))
+										{
+											switch (item.Extension.Type)
+											{
+												case RequirementsExtensionType.List:
+													var listValue = item.ListValues.FirstOrDefault(i => i.ValueId == new Guid(val.Value1));
+													if (listValue != null)
+														values = listValue.Reference;
+													break;
+												case RequirementsExtensionType.String:
+												case RequirementsExtensionType.Integer:
+												case RequirementsExtensionType.Decimal:
+													values = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+													break;
+												case RequirementsExtensionType.IntegerRange:
+												case RequirementsExtensionType.DecimalRange:
+													value1 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+													value2 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value2);
+													values = value1 + " - " + value2;
+													break;
+											}
+										}
+										else
+										{
+											switch (item.Extension.Type)
+											{
+												case RequirementsExtensionType.List:
+													var listValue = item.ListValues.FirstOrDefault(i => i.ValueId == new Guid(val.Value1));
+													if (listValue != null)
+														values += ", " + listValue.Reference;
+													break;
+												case RequirementsExtensionType.String:
+												case RequirementsExtensionType.Integer:
+												case RequirementsExtensionType.Decimal:
+													values += ", " + FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+													break;
+												case RequirementsExtensionType.IntegerRange:
+													value1 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value1);
+													value2 = FormatValue(item.Extension.Type, item.Extension.DecimalPlaces, val.Value2);
+													values += ", " + value1 + "-" + value2;
+													break;
+											}
+										}
+									}
+
+									await _dalPickingItemRequirement.InsertAsync(new Picking2ItemRequirement
+									{
+										Picking = new Data.Entities.PKG.Picking { PickingId = orderAddRQ.PickingId },
+										Ticket = pedido.Ticket,
+										Requirement = item.Extension.Name,
+										Value = values
+									}).ConfigureAwait(false);
+								}
+							}
 						}
 					}
 
@@ -848,6 +947,41 @@ namespace Agsw.Peninsular.Business.Pickings
 
 			return orderAddRS;
 		}
+
+		private string FormatValue(RequirementsExtensionType type, int decimalPlaces, string value)
+		{
+			switch (type)
+			{
+				case RequirementsExtensionType.String:
+					return value;
+				case RequirementsExtensionType.Integer:
+					return Convert.ToInt32(value).ToString("###,###,##0");
+				case RequirementsExtensionType.IntegerRange:
+					return Convert.ToInt32(value).ToString("###,###,##0");
+				case RequirementsExtensionType.Decimal:
+				case RequirementsExtensionType.DecimalRange:
+					switch (decimalPlaces)
+					{
+						case 0:
+							return Convert.ToDecimal(value).ToString("###,###,##0");
+						case 1:
+							return Convert.ToDecimal(value).ToString("###,###,##0.0");
+						case 2:
+							return Convert.ToDecimal(value).ToString("###,###,##0.00");
+						case 3:
+							return Convert.ToDecimal(value).ToString("###,###,##0.000");
+						case 4:
+							return Convert.ToDecimal(value).ToString("###,###,##0.0000");
+						case 5:
+							return Convert.ToDecimal(value).ToString("###,###,##0.00000");
+						case 6:
+							return Convert.ToDecimal(value).ToString("###,###,##0.000000");
+					}
+					return value;
+			}
+			return value;
+		}
+
 		#endregion
 	}
 }

@@ -110,7 +110,7 @@
                             <ListView x:Name="LvOrders" Grid.Row="3" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
                                       ScrollViewer.HorizontalScrollBarVisibility="Auto" 
                                       ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                                      SelectionChanged="LvOrders_SelectionChanged">
+                                      MouseDoubleClick="LvOrders_MouseDoubleClick">
                                 <ListView.Resources>
                                     <Style TargetType="{x:Type GridViewColumnHeader}">
                                         <Setter Property="Height" Value="36"/>

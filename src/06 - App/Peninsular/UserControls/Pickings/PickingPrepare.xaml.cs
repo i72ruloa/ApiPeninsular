@@ -371,7 +371,8 @@ namespace Peninsular.UserControls.Pickings
 						Ticket = order.Ticket,
 						Colada = order.Colada,
 						Kilos = order.Kilos.ToString("###,###,##0"),
-						Requerimientos = "No"
+						Requerimientos = order.Requerimientos.Count == 0 ? "No" : "Si",
+						Order = order
 					});
 				}
 				LvOrders.ItemsSource = orderList;
@@ -392,9 +393,15 @@ namespace Peninsular.UserControls.Pickings
 
 
 
-		private void LvOrders_SelectionChanged(object sender, SelectionChangedEventArgs e)
+		private void LvOrders_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
-
+			if (LvOrders.SelectedItems.Count > 0)
+			{
+				var order = (OrderItem)LvOrders.SelectedItem;
+				MainOpacity(0.5d);
+				Windows.Requirements.ShowWindow(order.Order.Requerimientos);
+				MainOpacity(1d);
+			}
 		}
 
 		private void Button_Click(object sender, RoutedEventArgs e)
@@ -426,7 +433,9 @@ namespace Peninsular.UserControls.Pickings
 			public string Colada { get; set; }
 			public string Kilos { get; set; }
 			public string Requerimientos { get; set; }
+			public Order Order { get; set; }
 		}
 		#endregion
+
 	}
 }

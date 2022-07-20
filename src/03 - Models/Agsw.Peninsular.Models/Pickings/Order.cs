@@ -6,6 +6,7 @@ Proprietary and confidential
 */
 
 using System;
+using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
@@ -44,5 +45,8 @@ namespace Agsw.Peninsular.Models.Pickings
 
 		[XmlAttribute, DataMember(Name = "kilos", EmitDefaultValue = false)]
 		public decimal Kilos { get; set; }
+
+		[XmlArray("Requerimientos"), XmlArrayItem("Requerimiento"), DataMember(Name = "requerimientos", EmitDefaultValue = false)]
+		public List<Requirement> Requerimientos { get; set; }
 	}
 }
