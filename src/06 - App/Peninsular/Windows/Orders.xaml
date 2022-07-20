@@ -1,0 +1,88 @@
+﻿<Window x:Class="Peninsular.Windows.Orders"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Peninsular.Windows"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Pedidos"  Height="700" Width="1200" WindowStartupLocation="CenterOwner" WindowStyle="None" ShowInTaskbar="False" ResizeMode="NoResize"
+        BorderBrush="{DynamicResource PrimaryBlueColor}" BorderThickness="2" Loaded="Window_Loaded">
+    <Border Background="{DynamicResource SecundaryBackgroundColor}" Height="700" Width="1200" VerticalAlignment="Stretch">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="60"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" HorizontalAlignment="Right">
+                <Button x:Name="BtClose" Width="26" Height="26" Margin="0 1.5 5 0" materialDesign:ShadowAssist.ShadowDepth="Depth1" Padding="0" Click="BtCancel_Click">
+                    <materialDesign:PackIcon Kind="WindowClose"/>
+                </Button>
+            </StackPanel>
+            <StackPanel Grid.Row="0" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top">
+                <TextBlock Text="Pedidos" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 10 0 0" Foreground="Gray" FontSize="20" FontWeight="DemiBold"/>
+            </StackPanel>
+
+            <Grid  Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="5"/>
+                    <RowDefinition Height="200"/>
+                </Grid.RowDefinitions>
+                <ListView x:Name="LvCustomers" Grid.Row="0" Cursor="Hand" Margin="5 0 5 0" FontSize="14"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                          ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                          SelectionChanged="LvCustomers_SelectionChanged" 
+                          MouseDoubleClick="LvCustomers_MouseDoubleClick">
+                    <ListView.Resources>
+                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                            <Setter Property="Height" Value="36"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Left" />
+                            <Setter Property="Padding" Value="14 0 0 0"/>
+                        </Style>
+                    </ListView.Resources>
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Width="100" DisplayMemberBinding="{Binding Division}" Header="División" />
+                            <GridViewColumn Width="520" DisplayMemberBinding="{Binding Customer}" Header="Cliente" />
+                            <GridViewColumn Width="160" DisplayMemberBinding="{Binding Index}" Header="Entrega" />
+                            <GridViewColumn Width="160" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+                <GridSplitter Grid.Row="1" Height="5" HorizontalAlignment="Stretch" />
+                <ListView x:Name="LvOrders" Grid.Row="2" Cursor="Hand" Margin="5 0 5 0" FontSize="14"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                          ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <ListView.Resources>
+                        <Style TargetType="{x:Type GridViewColumnHeader}">
+                            <Setter Property="Height" Value="36"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Left" />
+                            <Setter Property="Padding" Value="14 0 0 0"/>
+                        </Style>
+                    </ListView.Resources>
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Width="80" DisplayMemberBinding="{Binding Pedido}" Header="Pedido" />
+                            <GridViewColumn Width="60" DisplayMemberBinding="{Binding Linea}" Header="Línea" />
+                            <GridViewColumn Width="100" DisplayMemberBinding="{Binding Articulo}" Header="Articulo" />
+                            <GridViewColumn Width="400" DisplayMemberBinding="{Binding ArticuloDescripcion}" Header="Descripción" />
+                            <GridViewColumn Width="80" DisplayMemberBinding="{Binding Medida}" Header="Medida" />
+                            <GridViewColumn Width="80" DisplayMemberBinding="{Binding Almacen}" Header="Almacén" />
+                            <GridViewColumn Width="110" DisplayMemberBinding="{Binding Ubicacion}" Header="Ubicación" />
+                            <GridViewColumn Width="80" DisplayMemberBinding="{Binding Ticket}" Header="Ticket" />
+                            <GridViewColumn Width="80" DisplayMemberBinding="{Binding Colada}" Header="Colada" />
+                            <GridViewColumn Width="80" DisplayMemberBinding="{Binding Kilos}" Header="Kilos" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Grid>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <Button x:Name="BtCancel" TabIndex="90" Content="Cancelar" Margin="0 8 10 0" Height="36" Width="110" FontSize="14" Click="BtCancel_Click"/>
+                <Button x:Name="BtSelect" TabIndex="91" Content="Seleccionar" Margin="0 8 20 0" Height="36" Width="110" FontSize="14" Click="BtSelect_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

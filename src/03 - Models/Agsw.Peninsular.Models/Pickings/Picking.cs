@@ -6,6 +6,7 @@ Proprietary and confidential
 */
 
 using System;
+using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 using Agsw.Peninsular.Models.Enums;
@@ -36,5 +37,11 @@ namespace Agsw.Peninsular.Models.Pickings
 
 		[XmlAttribute, DataMember(Name = "status", EmitDefaultValue = false)]
 		public PickingStatus Status { get; set; }
+
+		[XmlAttribute, DataMember(Name = "weight", EmitDefaultValue = false)]
+		public decimal Weight { get; set; }
+
+		[XmlArray("Clientes"), XmlArrayItem("Cliente"), DataMember(Name = "clientes", EmitDefaultValue = false)]
+		public List<Customer> Clientes { get; set; }
 	}
 }

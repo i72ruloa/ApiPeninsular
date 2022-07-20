@@ -7,13 +7,13 @@ Proprietary and confidential
 
 using System;
 using System.Runtime.Serialization;
-using Agsw.Peninsular.Models.Pickings.Orders;
+using Agsw.Peninsular.Models.Pickings;
 using Peninsular.Api.Client.Models.Api;
 
 namespace Peninsular.Api.Client.Models.Pickings
 {
 	/// <summary>
-	/// Api Inventory Get By Date response object
+	/// Api Order Get By Cono Whlo response object
 	/// </summary>
 	[DataContract]
     public class ApiOrderGetByConoWhloRS : ApiResponse

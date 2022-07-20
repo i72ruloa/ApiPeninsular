@@ -15,7 +15,7 @@ namespace Agsw.Peninsular.Models.Pickings
     [DataContract, Serializable]
 	public class PickingGetByPickingIdRS : Response
 	{
-		[XmlElement, DataMember(Name = "inventory", EmitDefaultValue = false)]
+		[XmlElement, DataMember(Name = "picking", EmitDefaultValue = false)]
 		public Picking Picking { get; set; }
 	}
 }

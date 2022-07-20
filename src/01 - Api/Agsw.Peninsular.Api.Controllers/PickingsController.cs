@@ -12,7 +12,6 @@ using Agsw.Peninsular.Api.Common.Server.Controllers;
 using Agsw.Peninsular.Api.Common.Server;
 using Agsw.Peninsular.Business.Pickings;
 using Agsw.Peninsular.Models.Pickings;
-using Agsw.Peninsular.Models.Pickings.Orders;
 
 namespace Agsw.Peninsular.Api.Controllers
 {
@@ -24,7 +23,6 @@ namespace Agsw.Peninsular.Api.Controllers
 	{
 		private static readonly PickingsControllerSettings Settings = Core.GetSettings<PickingsControllerSettings>();
 		private Pickings _pickings;
-		private Orders _orders;
 
 
 		#region Nested Types
@@ -50,7 +48,6 @@ namespace Agsw.Peninsular.Api.Controllers
 		public PickingsController(IApiRequest apiRequest) : base(apiRequest)
 		{
 			_pickings = new Pickings();
-			_orders = new Orders();
 		}
 		#endregion
 
@@ -116,20 +113,20 @@ namespace Agsw.Peninsular.Api.Controllers
 			return _pickings.PickingGetAvailableAsync(pickingGetAvailableRQ).WaitAndResults();
 		}
 
-		///// <summary>
-		///// Post Picking Get By PickingId request
-		///// </summary>
-		///// <param name="pickingGetByPickingIdRQ">Picking Get By PickingId Api request model</param>
-		///// <param name="cancellationToken">Cancellation token</param>
-		///// <returns>Picking Get By PickingId api response</returns>
-		//[HttpPost("pickings/getbypickingId")]
-		//[ApiExplorerSettings(GroupName = "v1")]
-		//[FormatFilter]
-		//[ProducesResponseType(typeof(ApiResponse<PickingGetByPickingIdRS>), 200)]
-		//public PickingGetByPickingIdRS PickingGetByPickingId([FromBody] PickingGetByPickingIdRQ pickingGetByPickingIdRQ, CancellationToken cancellationToken)
-		//{
-		//	return _pickings.PickingGetByPickingIdAsync(pickingGetByPickingIdRQ).WaitAndResults();
-		//}
+		/// <summary>
+		/// Post Picking Get By PickingId request
+		/// </summary>
+		/// <param name="pickingGetByPickingIdRQ">Picking Get By PickingId Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Picking Get By PickingId api response</returns>
+		[HttpPost("pickings/getbypickingId")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingGetByPickingIdRS>), 200)]
+		public PickingGetByPickingIdRS PickingGetByPickingId([FromBody] PickingGetByPickingIdRQ pickingGetByPickingIdRQ, CancellationToken cancellationToken)
+		{
+			return _pickings.PickingGetByPickingIdAsync(pickingGetByPickingIdRQ).WaitAndResults();
+		}
 
 		/// <summary>
 		/// Post Picking Upd Status request
@@ -207,24 +204,51 @@ namespace Agsw.Peninsular.Api.Controllers
 		//}
 
 
-
+		/// <summary>
+		/// Post Picking Customer Del request
+		/// </summary>
+		/// <param name="pickingCustomerDelRQ">Picking Customer Del Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Picking Customer Del api response</returns>
+		[HttpPost("pickings/customerdel")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingCustomerDelRS>), 200)]
+		public PickingCustomerDelRS PickingCustomerDel([FromBody] PickingCustomerDelRQ pickingCustomerDelRQ, CancellationToken cancellationToken)
+		{
+			return _pickings.PickingCustomerDelAsync(pickingCustomerDelRQ).WaitAndResults();
+		}
 
 
 		/// <summary>
-		/// Post Picking New request
+		/// Post Orders Get By Cono Whlo request
 		/// </summary>
-		/// <param name="orderGetByConoWhloRQ">Picking New Api request model</param>
+		/// <param name="orderGetByConoWhloRQ">Orders Get By Cono Whlo Api request model</param>
 		/// <param name="cancellationToken">Cancellation token</param>
-		/// <returns>Picking New api response</returns>
+		/// <returns>Orders Get By Cono Whlo api response</returns>
 		[HttpPost("pickings/ordersgetbyconowhlo")]
 		[ApiExplorerSettings(GroupName = "v1")]
 		[FormatFilter]
 		[ProducesResponseType(typeof(ApiResponse<OrderGetByConoWhloRS>), 200)]
 		public OrderGetByConoWhloRS OrdersGetByConoWhlo([FromBody] OrderGetByConoWhloRQ orderGetByConoWhloRQ, CancellationToken cancellationToken)
 		{
-			return _orders.OrdersGetByConoWhloAsync(orderGetByConoWhloRQ).WaitAndResults();
+			return _pickings.OrdersGetByConoWhloAsync(orderGetByConoWhloRQ).WaitAndResults();
 		}
 
+		/// <summary>
+		/// Post Orders Add request
+		/// </summary>
+		/// <param name="orderAddRQ">Orders Add Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Orders Add api response</returns>
+		[HttpPost("pickings/ordersadd")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<OrderAddRS>), 200)]
+		public OrderAddRS OrdersAdd([FromBody] OrderAddRQ orderAddRQ, CancellationToken cancellationToken)
+		{
+			return _pickings.OrderAddAsync(orderAddRQ).WaitAndResults();
+		}
 		#endregion
 	}
 }

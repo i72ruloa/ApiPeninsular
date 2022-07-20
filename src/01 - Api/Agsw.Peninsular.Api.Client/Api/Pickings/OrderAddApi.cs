@@ -10,28 +10,28 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Peninsular.Api.Client.Models.Pickings;
 using Agsw.Peninsular.Models.Pickings;
+using Peninsular.Api.Client.Models.Pickings;
 
 namespace Peninsular.Api.Client.Api.Pickings
 {
-    public class PickingGetByPickingIdApi : ApiBase
+	public class OrderAddApi : ApiBase
     {
-        private static readonly string Path = "/pickings/getbyinventoryId";
+        private static readonly string Path = "/pickings/ordersadd";
 
         /// <summary>
         /// Post
         /// </summary>
         /// <param name="request">Request object</param> 
         /// <returns>Response object</returns>            
-        public ApiPickingGetByPickingIdRS Post(PickingGetByPickingIdRQ request)
+        public ApiOrderAddRS Post(OrderAddRQ request)
         {
             var queryParams = new Dictionary<string, string>();
             var postBody = JsonSerializer.Serialize(request);
             var response = ApiClient.CallApi(Path, HttpMethod.Post, queryParams, postBody);
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
 			options.Converters.Add(new JsonStringEnumConverter());
-            return JsonSerializer.Deserialize<ApiPickingGetByPickingIdRS>(response, options);
+            return JsonSerializer.Deserialize<ApiOrderAddRS>(response, options);
         }
     }
 }

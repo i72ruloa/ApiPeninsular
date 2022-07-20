@@ -52,12 +52,94 @@
                                 <GridViewColumn Width="300" DisplayMemberBinding="{Binding User}" Header="Usuario" />
                                 <GridViewColumn Width="150" DisplayMemberBinding="{Binding CreatedDate}" Header="Fecha creado" />
                                 <GridViewColumn Width="150" DisplayMemberBinding="{Binding ClosedDate}" Header="Fecha cerrado" />
+                                <GridViewColumn Width="140" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
                                 <GridViewColumn Width="200" DisplayMemberBinding="{Binding Device}" Header="Dispositivo" />
                                 <GridViewColumn Width="200" DisplayMemberBinding="{Binding Status}" Header="Estado" />
                             </GridView>
                         </ListView.View>
                     </ListView>
                 </Border>
+            </Grid>
+
+            <Grid x:Name="PickingPanel2" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="55"/>
+                </Grid.RowDefinitions>
+                <TabControl Grid.Row="0" Margin="8">
+                    <TabItem x:Name="TbDeliveries" Header="Entregas" Width="100">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="50"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="5"/>
+                                <RowDefinition Height="300"/>
+                            </Grid.RowDefinitions>
+                            <ToolBar Grid.Row="0" Style="{StaticResource MaterialDesignToolBar}" Height="40" Margin="0 0 1 0">
+                                <Button x:Name="BtCustomerAdd" ToolTip="Añadir" Click="BtCustomerAdd_Click" Content="{materialDesign:PackIcon Kind=AddBold}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                                <Button x:Name="BtCustomerDelete" ToolTip="Eliminar" Click="BtCustomerDelete_Click" Content="{materialDesign:PackIcon Kind=Delete}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                                <Separator/>
+                                <Button x:Name="BtCustomerRefresh" ToolTip="Actualizar" Click="BtCustomerRefresh_Click" Content="{materialDesign:PackIcon Kind=Refresh}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
+                                <Separator/>
+                                <Label Content="Picking:"  Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                                <Label x:Name="LbPickingId" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                                <Label Content="Peso:" Margin="20 0 0 0" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14"/>
+                                <Label x:Name="LbPickingWeight" Content="XXXXXXXXXXXX" Foreground="{DynamicResource PrimaryBlackColor}" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+                            </ToolBar>
+                            <ListView x:Name="LvCustomers" Grid.Row="1" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                                      ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                                      SelectionChanged="LvCustomers_SelectionChanged">
+                                <ListView.Resources>
+                                    <Style TargetType="{x:Type GridViewColumnHeader}">
+                                        <Setter Property="Height" Value="36"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                        <Setter Property="Padding" Value="14 0 0 0"/>
+                                    </Style>
+                                </ListView.Resources>
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Width="100" DisplayMemberBinding="{Binding Division}" Header="División" />
+                                        <GridViewColumn Width="600" DisplayMemberBinding="{Binding Customer}" Header="Cliente" />
+                                        <GridViewColumn Width="140" DisplayMemberBinding="{Binding Index}" Header="Picking" />
+                                        <GridViewColumn Width="140" DisplayMemberBinding="{Binding Weight}" Header="Peso" />
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                            <GridSplitter Grid.Row="2" Height="5" HorizontalAlignment="Stretch" />
+                            <ListView x:Name="LvOrders" Grid.Row="3" Cursor="Hand" Margin="5 0 5 0" FontSize="14" SelectionMode="Single" 
+                                      ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                                      ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                                      SelectionChanged="LvOrders_SelectionChanged">
+                                <ListView.Resources>
+                                    <Style TargetType="{x:Type GridViewColumnHeader}">
+                                        <Setter Property="Height" Value="36"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                        <Setter Property="Padding" Value="14 0 0 0"/>
+                                    </Style>
+                                </ListView.Resources>
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Width="80" DisplayMemberBinding="{Binding Pedido}" Header="Pedido" />
+                                        <GridViewColumn Width="80" DisplayMemberBinding="{Binding Linea}" Header="Línea" />
+                                        <GridViewColumn Width="100" DisplayMemberBinding="{Binding Articulo}" Header="Código" />
+                                        <GridViewColumn Width="400" DisplayMemberBinding="{Binding ArticuloDescripcion}" Header="Artículo" />
+                                        <GridViewColumn Width="100" DisplayMemberBinding="{Binding Kilos}" Header="Peso" />
+                                        <GridViewColumn Width="100" DisplayMemberBinding="{Binding Ticket}" Header="Ticket" />
+                                        <GridViewColumn Width="100" DisplayMemberBinding="{Binding Colada}" Header="Colada" />
+                                        <GridViewColumn Width="120" DisplayMemberBinding="{Binding Requerimientos}" Header="Requerimientos" />
+                                        <GridViewColumn Width="140" DisplayMemberBinding="{Binding ReportTimestamp}" Header="Fecha hora reporte" />
+                                        <GridViewColumn Width="120" DisplayMemberBinding="{Binding ReportTicket}" Header="Ticket reportado" />
+                                        <GridViewColumn Width="120" DisplayMemberBinding="{Binding ReportWeight}" Header="Peso reportado" />
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+                <StackPanel Grid.Row="1" FlowDirection="RightToLeft" Orientation="Horizontal" >
+                    <Button Content="Volver" Height="36" Width="100" Margin="10 6 0 12" Click="Button_Click"/>
+                </StackPanel>
             </Grid>
 
         </Grid>

@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Pickings.Orders
+namespace Agsw.Peninsular.Models.Pickings
 {
 	[XmlRoot("OrderGetByConoWhloRS", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
 	[DataContract, Serializable]

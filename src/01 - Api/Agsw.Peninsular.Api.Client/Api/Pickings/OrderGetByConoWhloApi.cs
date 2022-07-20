@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Agsw.Peninsular.Models.Pickings.Orders;
+using Agsw.Peninsular.Models.Pickings;
 using Peninsular.Api.Client.Models.Pickings;
 
 namespace Peninsular.Api.Client.Api.Pickings

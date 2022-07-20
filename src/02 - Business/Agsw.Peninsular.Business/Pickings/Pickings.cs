@@ -29,18 +29,23 @@ namespace Agsw.Peninsular.Business.Pickings
 	/// </summary>
 	public class Pickings
 	{
+		private IDalPICKING _dalPICKING;
+
 		#region Field
 		private readonly IDalUser _dalUser = Core.Injector.New<IDalUser>();
 		private readonly IDalPicking2 _dalPicking = Core.Injector.New<IDalPicking2>();
-		//private readonly IDalPickingItem _dalPickingItem = Core.Injector.New<IDalPickingItem>();
+		private readonly IDalPicking2Item _dalPickingItem = Core.Injector.New<IDalPicking2Item>();
 		#endregion
 
+		#region Ctor
 		/// <summary>
 		/// Pickings
 		/// </summary>
 		public Pickings()
 		{
+			_dalPICKING = new DalPICKING();
 		}
+		#endregion
 
 		#region Pickings
 		/// <inheritdoc />
@@ -189,6 +194,7 @@ namespace Agsw.Peninsular.Business.Pickings
 				{
 					foreach (var picking in await _dalPicking.GetByDateAsync(pickingGetByDateRQ.Date).ConfigureAwait(false))
 					{
+						var weight = await _dalPickingItem.GetWeightByPickingIdAsync(picking.PickingId).ConfigureAwait(false);
 						pickingGetAllRS.Pickings.Add(new Models.Pickings.Picking
 						{
 							PickingId = picking.PickingId,
@@ -197,7 +203,8 @@ namespace Agsw.Peninsular.Business.Pickings
 							CreatedDate = picking.CreatedDate,
 							ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue,
 							Device = picking.Device,
-							Status = picking.Status
+							Status = picking.Status,
+							Weight = weight
 						});
 					}
 
@@ -269,85 +276,95 @@ namespace Agsw.Peninsular.Business.Pickings
 			return pickingGetAvailableRS;
 		}
 
-		///// <inheritdoc />
-		///// <summary>
-		///// Picking Get By PickingId
-		///// </summary>
-		//public async Task<PickingGetByPickingIdRS> PickingGetByPickingIdAsync(PickingGetByPickingIdRQ pickingGetByPickingIdRQ)
-		//{
-		//	var pickingGetByPickingIdRS = new PickingGetByPickingIdRS
-		//	{
-		//		Status = ResponseStatus.Success,
-		//		ResponseTime = 0,
-		//		Messages = new List<Message>()
-		//	};
+		/// <inheritdoc />
+		/// <summary>
+		/// Picking Get By PickingId
+		/// </summary>
+		public async Task<PickingGetByPickingIdRS> PickingGetByPickingIdAsync(PickingGetByPickingIdRQ pickingGetByPickingIdRQ)
+		{
+			var pickingGetByPickingIdRS = new PickingGetByPickingIdRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
 
-		//	using (var watch = Watch.Create("Picking Get request process", LogLevel.Stats))
-		//	{
-		//		try
-		//		{
-		//			var picking = await _dalPicking.GetByPickingIdAsync(pickingGetByPickingIdRQ.PickingId).ConfigureAwait(false);
-		//			if (picking == null)
-		//			{
-		//				pickingGetByPickingIdRS.Status = ResponseStatus.Error;
-		//				pickingGetByPickingIdRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"picking {pickingGetByPickingIdRQ.PickingId} does not exist." });
-		//				Core.Log.Warning($"picking {pickingGetByPickingIdRQ.PickingId} does not exist.");
-		//				return pickingGetByPickingIdRS;
-		//			}
+			using (var watch = Watch.Create("Picking Get request process", LogLevel.Stats))
+			{
+				try
+				{
+					var picking = await _dalPicking.GetByPickingIdAsync(pickingGetByPickingIdRQ.PickingId).ConfigureAwait(false);
+					if (picking == null)
+					{
+						pickingGetByPickingIdRS.Status = ResponseStatus.Error;
+						pickingGetByPickingIdRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = $"picking {pickingGetByPickingIdRQ.PickingId} does not exist." });
+						Core.Log.Warning($"picking {pickingGetByPickingIdRQ.PickingId} does not exist.");
+						return pickingGetByPickingIdRS;
+					}
 
-		//			pickingGetByPickingIdRS.Picking = new Models.Pickings.Picking
-		//			{
-		//				PickingId = picking.PickingId,
-		//				Warehouse = picking.Warehouse,
-		//				User = picking.User,
-		//				CreatedDate = picking.CreatedDate,
-		//				ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue,
-		//				Device = picking.Device,
-		//				Status = picking.Status,
-		//				Items = new List<Item>()
-		//			};
+					pickingGetByPickingIdRS.Picking = new Models.Pickings.Picking
+					{
+						PickingId = picking.PickingId,
+						Warehouse = picking.Warehouse,
+						User = picking.User,
+						CreatedDate = picking.CreatedDate,
+						ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue,
+						Device = picking.Device,
+						Status = picking.Status,
+						Clientes = new List<Customer>()
+					};
 
-		//			foreach (var pickingItem in await _dalPickingItem.GetByPickingIdAsync(pickingGetByPickingIdRQ.PickingId).ConfigureAwait(false))
-		//			{
-		//				pickingGetByPickingIdRS.Picking.Items.Add(new Item
-		//				{
-		//					Ticket = pickingItem.Ticket,
-		//					Origin = pickingItem.Origin,
-		//					Articulo = pickingItem.Articulo,
-		//					ArticuloDescripcion = pickingItem.ArticuloDescripcion,
-		//					Medida = pickingItem.Medida,
-		//					AleacionI = pickingItem.AleacionI,
-		//					AleacionE = pickingItem.AleacionE,
-		//					Kilos = pickingItem.Kilos,
-		//					Colada = pickingItem.Colada,
-		//					Pedido = pickingItem.Pedido,
-		//					Linea = pickingItem.Linea,
-		//					Fecha = pickingItem.Fecha,
-		//					Cliente = pickingItem.Cliente,
-		//					ClienteNombre = pickingItem.ClienteNombre,
-		//					ClienteFinal = pickingItem.ClienteFinal,
-		//					ClienteFinalNombre = pickingItem.ClienteFinalNombre,
-		//					Read = pickingItem.Read
-		//				});
-		//			}
+					Customer customer = null;
+					var key1 = string.Empty;
+					foreach (var pickingItem in await _dalPickingItem.GetByPickingIdAsync(pickingGetByPickingIdRQ.PickingId).ConfigureAwait(false))
+					{
+						if (key1 != $"{pickingItem.Division}|{pickingItem.Cliente}|{pickingItem.Index}|{pickingItem.Suffix}")
+						{
+							key1 = $"{pickingItem.Division}|{pickingItem.Cliente}|{pickingItem.Index}|{pickingItem.Suffix}";
+							customer = new Customer
+							{
+								Division = pickingItem.Division,
+								Cliente = pickingItem.Cliente,
+								Nombre = pickingItem.ClienteNombre,
+								Index = pickingItem.Index,
+								Suffix = pickingItem.Suffix,
+								Pedidos = new List<Order>()
+							};
+							pickingGetByPickingIdRS.Picking.Clientes.Add(customer);
+						}
 
-		//			pickingGetByPickingIdRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
-		//		}
-		//		catch (Exception ex)
-		//		{
-		//			pickingGetByPickingIdRS.Status = ResponseStatus.Error;
-		//			pickingGetByPickingIdRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
-		//			Core.Log.Write(ex);
-		//		}
-		//		finally
-		//		{
-		//			pickingGetByPickingIdRS.ResponseTime = watch.GlobalElapsedMilliseconds;
-		//			watch.Tap("Response Time");
-		//		}
-		//	}
+						customer.Pedidos.Add(new Order
+						{
+							Pedido = pickingItem.Pedido,
+							Linea = pickingItem.Linea,
+							Articulo = pickingItem.Articulo,
+							ArticuloDescripcion = pickingItem.ArticuloDescripcion,
+							Medida = pickingItem.Medida,
+							Almacen = pickingItem.Almacen,
+							Ubicacion = pickingItem.Ubicacion,
+							Ticket = pickingItem.Ticket,
+							Colada = pickingItem.Colada,
+							Kilos = pickingItem.Kilos
+						});
+					}
 
-		//	return pickingGetByPickingIdRS;
-		//}
+					pickingGetByPickingIdRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingGetByPickingIdRS.Status = ResponseStatus.Error;
+					pickingGetByPickingIdRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingGetByPickingIdRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingGetByPickingIdRS;
+		}
 
 		/// <inheritdoc />
 		/// <summary>
@@ -645,6 +662,192 @@ namespace Agsw.Peninsular.Business.Pickings
 
 		//	return pickingGetTicketRS;
 		//}
+		#endregion
+
+		#region Customer
+		/// <inheritdoc />
+		/// <summary>
+		/// Picking Customer Del
+		/// </summary>
+		public async Task<PickingCustomerDelRS> PickingCustomerDelAsync(PickingCustomerDelRQ pickingCustomerDelRQ)
+		{
+			var pickingCustomerDelRS = new PickingCustomerDelRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Picking Customer Del request process", LogLevel.Stats))
+			{
+				try
+				{
+					var ret = await _dalPickingItem.DeleteByCustomerIndexAsync(pickingCustomerDelRQ.PickingId, pickingCustomerDelRQ.Division, pickingCustomerDelRQ.Cliente, decimal.ToInt32(pickingCustomerDelRQ.Index), decimal.ToInt32(pickingCustomerDelRQ.Suffix)).ConfigureAwait(false);
+					if (ret == 0)
+					{
+						pickingCustomerDelRS.Status = ResponseStatus.Error;
+						pickingCustomerDelRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = "Error deleting picking customer." });
+						Core.Log.Warning("Error deleting picking customer.");
+						return pickingCustomerDelRS;
+					}
+
+					pickingCustomerDelRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingCustomerDelRS.Status = ResponseStatus.Error;
+					pickingCustomerDelRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingCustomerDelRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingCustomerDelRS;
+		}
+		#endregion
+
+		#region Orders
+		/// <inheritdoc />
+		/// <summary>
+		/// Orders Get By Cono Whlo
+		/// </summary>
+		public async Task<OrderGetByConoWhloRS> OrdersGetByConoWhloAsync(OrderGetByConoWhloRQ orderGetByConoWhloRQ)
+		{
+			var orderGetByConoWhloRS = new OrderGetByConoWhloRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Clientes = new List<Customer>()
+			};
+
+			using (var watch = Watch.Create("Orders Get By Cono Whlo request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Mapping fields
+					Customer customer = null;
+					var key1 = string.Empty;
+
+					foreach (var ord in _dalPICKING.GetByConoWhlo(1M, orderGetByConoWhloRQ.Whlo))
+					{
+						var ticket = await _dalPickingItem.GetByPickingIdTicketAsync(orderGetByConoWhloRQ.PickingId, ord.BANO).ConfigureAwait(false);
+						if (ticket == null)
+						{
+							if (key1 != $"{ord.CONO}|{ord.DIVI}|{ord.CUNO}|{ord.RIDI}|{ord.PLSX}")
+							{
+								key1 = $"{ord.CONO}|{ord.DIVI}|{ord.CUNO}|{ord.RIDI}|{ord.PLSX}";
+								customer = new Customer
+								{
+									Division = ord.DIVI,
+									Cliente = ord.CUNO,
+									Nombre = ord.CUNM,
+									Index = ord.RIDI,
+									Suffix = ord.PLSX,
+									Pedidos = new List<Order>()
+								};
+								orderGetByConoWhloRS.Clientes.Add(customer);
+							}
+
+							customer.Pedidos.Add(new Order
+							{
+								Pedido = ord.ORNO,
+								Linea = Convert.ToInt32(ord.PONR),
+								Articulo = ord.ITNO,
+								ArticuloDescripcion = ord.FUDS,
+								Medida = ord.MEDI,
+								Almacen = ord.WHLO,
+								Ubicacion = ord.WHSL,
+								Ticket = ord.BANO,
+								Colada = ord.COLA,
+								Kilos = ord.ALQT
+							});
+						}
+					}
+					#endregion
+
+					orderGetByConoWhloRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					orderGetByConoWhloRS.Status = ResponseStatus.Error;
+					orderGetByConoWhloRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					orderGetByConoWhloRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return orderGetByConoWhloRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Orders Add
+		/// </summary>
+		public async Task<OrderAddRS> OrderAddAsync(OrderAddRQ orderAddRQ)
+		{
+			var orderAddRS = new OrderAddRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>()
+			};
+
+			using (var watch = Watch.Create("Orders Add request process", LogLevel.Stats))
+			{
+				try
+				{
+					foreach (var cliente in orderAddRQ.Clientes)
+					{
+						foreach (var pedido in cliente.Pedidos)
+						{
+							await _dalPickingItem.InsertAsync(new Data.Entities.PKG.Picking2Item
+							{
+								Picking = new Data.Entities.PKG.Picking { PickingId = orderAddRQ.PickingId },
+								Ticket = pedido.Ticket,
+								Division = cliente.Division,
+								Cliente = cliente.Cliente,
+								ClienteNombre = cliente.Nombre,
+								Index = decimal.ToInt32(cliente.Index),
+								Suffix = decimal.ToInt32(cliente.Suffix),
+								Pedido = pedido.Pedido,
+								Linea = pedido.Linea,
+								Articulo = pedido.Articulo,
+								ArticuloDescripcion = pedido.ArticuloDescripcion,
+								Medida = pedido.Medida,
+								Almacen = pedido.Almacen,
+								Ubicacion = pedido.Ubicacion,
+								Colada = pedido.Colada,
+								Kilos = pedido.Kilos
+							}).ConfigureAwait(false);
+						}
+					}
+
+					orderAddRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					orderAddRS.Status = ResponseStatus.Error;
+					orderAddRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					orderAddRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return orderAddRS;
+		}
 		#endregion
 	}
 }

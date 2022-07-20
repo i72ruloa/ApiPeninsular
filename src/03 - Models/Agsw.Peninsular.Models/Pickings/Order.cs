@@ -9,12 +9,15 @@ using System;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Pickings.Orders
+namespace Agsw.Peninsular.Models.Pickings
 {
-	[XmlRoot("OrderLine", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
+	[XmlRoot("Order", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
 	[DataContract, Serializable]
-	public class OrderLine
+	public class Order
 	{
+		[XmlAttribute, DataMember(Name = "pedido", EmitDefaultValue = false)]
+		public string Pedido { get; set; }
+
 		[XmlAttribute, DataMember(Name = "linea", EmitDefaultValue = false)]
 		public int Linea { get; set; }
 
