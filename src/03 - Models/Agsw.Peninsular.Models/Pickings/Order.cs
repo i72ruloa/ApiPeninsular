@@ -6,15 +6,19 @@ Proprietary and confidential
 */
 
 using System;
+using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Pickings.Orders
+namespace Agsw.Peninsular.Models.Pickings
 {
-    [XmlRoot("OrderLine", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
-    [DataContract, Serializable]
-	public class OrderLine
+	[XmlRoot("Order", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
+	[DataContract, Serializable]
+	public class Order
 	{
+		[XmlAttribute, DataMember(Name = "pedido", EmitDefaultValue = false)]
+		public string Pedido { get; set; }
+
 		[XmlAttribute, DataMember(Name = "linea", EmitDefaultValue = false)]
 		public int Linea { get; set; }
 
@@ -41,5 +45,8 @@ namespace Agsw.Peninsular.Models.Pickings.Orders
 
 		[XmlAttribute, DataMember(Name = "kilos", EmitDefaultValue = false)]
 		public decimal Kilos { get; set; }
+
+		[XmlArray("Requerimientos"), XmlArrayItem("Requerimiento"), DataMember(Name = "requerimientos", EmitDefaultValue = false)]
+		public List<Requirement> Requerimientos { get; set; }
 	}
 }

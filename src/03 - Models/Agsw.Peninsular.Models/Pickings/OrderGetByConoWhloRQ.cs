@@ -9,14 +9,14 @@ using System;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Pickings.Orders
+namespace Agsw.Peninsular.Models.Pickings
 {
-	[XmlRoot("OrderGetByConoWhloRQ", Namespace = "http://agsw.es/peninsular/models/zebra/deliveries")]
-    [DataContract, Serializable]
+	[XmlRoot("OrderGetByConoWhloRQ", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
+	[DataContract, Serializable]
 	public class OrderGetByConoWhloRQ
 	{
-		[XmlAttribute, DataMember(Name = "cono", EmitDefaultValue = false)]
-		public decimal Cono { get; set; }
+		[XmlAttribute, DataMember(Name = "pickingId", EmitDefaultValue = false)]
+		public int PickingId { get; set; }
 
 		[XmlAttribute, DataMember(Name = "whlo", EmitDefaultValue = false)]
 		public string Whlo { get; set; }

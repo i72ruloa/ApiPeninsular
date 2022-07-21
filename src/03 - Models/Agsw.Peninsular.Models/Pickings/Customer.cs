@@ -10,17 +10,26 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace Agsw.Peninsular.Models.Pickings.Orders
+namespace Agsw.Peninsular.Models.Pickings
 {
-    [XmlRoot("Customer", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
-    [DataContract, Serializable]
+	[XmlRoot("Customer", Namespace = "http://agsw.es/peninsular/models/pickings/orders")]
+	[DataContract, Serializable]
 	public class Customer
 	{
+		[XmlAttribute, DataMember(Name = "division", EmitDefaultValue = false)]
+		public string Division { get; set; }
+
 		[XmlAttribute, DataMember(Name = "cliente", EmitDefaultValue = false)]
 		public string Cliente { get; set; }
 
 		[XmlAttribute, DataMember(Name = "nombre", EmitDefaultValue = false)]
 		public string Nombre { get; set; }
+
+		[XmlAttribute, DataMember(Name = "index", EmitDefaultValue = false)]
+		public decimal Index { get; set; }
+
+		[XmlAttribute, DataMember(Name = "suffix", EmitDefaultValue = false)]
+		public decimal Suffix { get; set; }
 
 		[XmlArray("Pedidos"), XmlArrayItem("Pedido"), DataMember(Name = "pedidos", EmitDefaultValue = false)]
 		public List<Order> Pedidos { get; set; }

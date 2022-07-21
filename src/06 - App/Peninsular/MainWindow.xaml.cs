@@ -212,7 +212,17 @@ namespace Peninsular
 
 		private void RbPickingPrepare_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
-
+			RbPickingPrepare.Cursor = Cursors.Wait;
+			var tabItem = Vmd.ExistTab("PickingPrepare");
+			if (tabItem == null)
+			{
+				var pickings = new UserControls.Pickings.PickingPrepare();
+				pickings.EhOpacity += Window_Opacity;
+				ActionTabs.SelectedItem = Vmd.Populate(false, "PickingPrepare", "Preparación", pickings);
+			}
+			else
+				ActionTabs.SelectedItem = tabItem;
+			RbPickingPrepare.Cursor = Cursors.Hand;
 		}
 		private void RbPickingCheck_MouseDoubleClick(object sender, MouseButtonEventArgs e)
 		{
@@ -220,7 +230,7 @@ namespace Peninsular
 			var tabItem = Vmd.ExistTab("PickingCheck");
 			if (tabItem == null)
 			{
-				var pickings = new Pickings(_user);
+				var pickings = new UserControls.Pickings.PickingCheck(_user);
 				pickings.EhOpacity += Window_Opacity;
 				ActionTabs.SelectedItem = Vmd.Populate(false, "PickingCheck", "Comprobación", pickings);
 			}

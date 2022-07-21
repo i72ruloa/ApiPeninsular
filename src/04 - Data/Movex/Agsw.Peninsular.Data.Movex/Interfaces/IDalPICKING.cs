@@ -14,6 +14,5 @@ namespace Agsw.Peninsular.Data.Movex.Interfaces
 	public interface IDalPICKING
 	{
 		List<PICKING> GetByConoWhlo(decimal cono, string whlo);
-		PICKING GetByConoWhloBano(decimal cono, string whlo, string bano);
 	}
 }
