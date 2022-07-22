@@ -123,8 +123,14 @@ namespace Picking.ViewModels
 				{
 					if (scanText.Substring(0, 1) == "S")
 						ticket = scanText.Substring(1);
+					if (scanText.Substring(0, 1) == "P")
+						reference = scanText.Substring(1);
+					if (scanText.Substring(0, 1) == "T")
+						colada = scanText.Substring(1);
+					if (scanText.Substring(0, 1) == "V")
+						provider = scanText.Substring(1);
 					if (scanText.Substring(0, 1) == "Q")
-						Int32.TryParse(scanText.Substring(1), out quantity);
+						int.TryParse(scanText.Substring(1), out quantity);
 
 					//if (!string.IsNullOrEmpty(ticket) && quantity != 0)
 					//	break;
