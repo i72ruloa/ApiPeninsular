@@ -162,7 +162,8 @@ namespace Picking.ViewModels
 						Whsl = dl.Whsl,
 						Bano = dl.Bano,
 						Bref = dl.Bref,
-						Trqt = dl.Trqt
+						Trqt = dl.Trqt,
+						Cuno = dl.Cuno
 					});
 				}
 

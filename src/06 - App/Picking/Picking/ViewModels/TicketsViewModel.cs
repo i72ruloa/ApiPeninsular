@@ -78,18 +78,28 @@ namespace Picking.ViewModels
 						if (!string.IsNullOrEmpty(zebra.Data))
 						{
 							var result = RetrieveScan(zebra.Data.Split((char)0x1d).ToList());
-							if (string.IsNullOrEmpty(result.Item1))
-								result = RetrieveScan(zebra.Data.Split('|').ToList());
 
-							if (CheckTicket(result.Item1, result.Item2))
-								await ExecuteLoadItemsCommand();
+							if (result.Item3 == false)
+							{
+
+								if (string.IsNullOrEmpty(result.Item1))
+									result = RetrieveScan(zebra.Data.Split('|').ToList());
+
+								if (CheckTicket(result.Item1, result.Item2))
+									await ExecuteLoadItemsCommand();
+								else
+								{
+									zebra.Enabled = false;
+									await Shell.Current.DisplayAlert("Aviso", $"El ticket {result.Item1} no pertenece a este picking.", "Ok");
+									zebra.Enabled = true;
+								}
+							}
 							else
 							{
 								zebra.Enabled = false;
-								await Shell.Current.DisplayAlert("Aviso", $"El ticket {result.Item1} no pertenece a este picking.", "Ok");
+								var response = await Shell.Current.DisplayAlert("Aviso", $"El ticket {result.Item1} no cumple el formato del QR. ¡CONTACTE CON CALIDAD!", "Entendido", "No entendido");
 								zebra.Enabled = true;
 							}
-
 							zebra.Data = string.Empty;
 						}
 					}
@@ -98,26 +108,51 @@ namespace Picking.ViewModels
 			});
 		}
 
-		private Tuple<string, int> RetrieveScan(List<string> scanTexts)
+		private Tuple<string, int , bool> RetrieveScan(List<string> scanTexts)
 		{
 			var ticket = string.Empty;
+			var _bano = string.Empty;
 			var quantity = 0;
+			var reference = string.Empty;
+			var provider = string.Empty;
+			var colada = string.Empty;
+			var errorQr = false;
 
 			foreach (var scanText in scanTexts)
 			{
 				if (!string.IsNullOrEmpty(scanText))
 				{
 					if (scanText.Substring(0, 1) == "S")
+					{
 						ticket = scanText.Substring(1);
+						_bano = scanText.Substring(1,6);
+					}
+					if (scanText.Substring(0, 1) == "P")
+						reference = scanText.Substring(1);
+					if (scanText.Substring(0, 1) == "T")
+						colada = scanText.Substring(1);
+					if (scanText.Substring(0, 1) == "V")
+						provider = scanText.Substring(1);
 					if (scanText.Substring(0, 1) == "Q")
-						Int32.TryParse(scanText.Substring(1), out quantity);
+						int.TryParse(scanText.Substring(1), out quantity);
 
-					if (!string.IsNullOrEmpty(ticket) && quantity != 0)
-						break;
+					//if (!string.IsNullOrEmpty(ticket) && quantity != 0)
+					//	break;
 				}
 			}
 
-			return Tuple.Create(ticket, quantity);
+			// Conrola que los ticket tienen una codigo QR correcto.
+			if (ticket == string.Empty || colada == string.Empty || provider == string.Empty || quantity == 0)
+				errorQr = true;
+			//Controlo referencia si cliente es Orkli
+			var result  = _tickets.Find(x => x.Bano == _bano);
+			if (result != null && result.Cuno == 2000074 && reference == string.Empty)
+			{
+				errorQr = true;
+			}
+
+			//return Tuple.Create("981349", 1021);
+			return Tuple.Create(ticket, quantity, errorQr);
 		}
 		private bool CheckTicket(string ticket, int weight)
 		{
