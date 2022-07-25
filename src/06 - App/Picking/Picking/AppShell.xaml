@@ -81,7 +81,10 @@
     <FlyoutItem Title="Inicio" Icon="icon_about.png">
         <ShellContent Route="AboutPage" ContentTemplate="{DataTemplate local:AboutPage}" />
     </FlyoutItem>
-    <FlyoutItem Title="Pickings" Icon="icon_feed.png">
+    <FlyoutItem Title="Pickings Preparación" Icon="icon_feed.png">
+        <ShellContent Route="Pickings2Page" ContentTemplate="{DataTemplate local:Pickings2Page}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Pickings Comprobación" Icon="icon_feed.png">
         <ShellContent Route="PickingsPage" ContentTemplate="{DataTemplate local:PickingsPage}" />
     </FlyoutItem>
     <FlyoutItem Title="Inventario" Icon="icon_feed.png">

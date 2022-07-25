@@ -16,13 +16,16 @@ namespace Picking
             Routing.RegisterRoute(nameof(NewItemPage), typeof(NewItemPage));
             Routing.RegisterRoute(nameof(ItemsPage), typeof(ItemsPage));
 
+            Routing.RegisterRoute(nameof(Pickings2CustomersPage), typeof(Pickings2CustomersPage));
+            Routing.RegisterRoute(nameof(Pickings2OrdersPage), typeof(Pickings2OrdersPage));
+            Routing.RegisterRoute(nameof(Pickings2RequirementsPage), typeof(Pickings2RequirementsPage));
             Routing.RegisterRoute(nameof(PickingsWorkPage), typeof(PickingsWorkPage));
             Routing.RegisterRoute(nameof(PickingsDeliveriesPage), typeof(PickingsDeliveriesPage));
             Routing.RegisterRoute(nameof(PickingsDeliveriesLinesPage), typeof(PickingsDeliveriesLinesPage));
             Routing.RegisterRoute(nameof(PickingsTicketsPage), typeof(PickingsTicketsPage));
-			Routing.RegisterRoute(nameof(InventoriesWorkPage), typeof(InventoriesWorkPage));
-			Routing.RegisterRoute(nameof(InventoriesReadPage), typeof(InventoriesReadPage));
-			Routing.RegisterRoute(nameof(TicketsPage), typeof(TicketsPage));
+            Routing.RegisterRoute(nameof(InventoriesWorkPage), typeof(InventoriesWorkPage));
+            Routing.RegisterRoute(nameof(InventoriesReadPage), typeof(InventoriesReadPage));
+            Routing.RegisterRoute(nameof(TicketsPage), typeof(TicketsPage));
             Routing.RegisterRoute(nameof(TestPage), typeof(TestPage));
         }
 

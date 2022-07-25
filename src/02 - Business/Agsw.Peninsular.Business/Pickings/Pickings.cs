@@ -249,6 +249,7 @@ namespace Agsw.Peninsular.Business.Pickings
 				{
 					foreach (var picking in await _dalPicking.GetAvailableAsync().ConfigureAwait(false))
 					{
+						var weight = await _dalPickingItem.GetWeightByPickingIdAsync(picking.PickingId).ConfigureAwait(false);
 						pickingGetAvailableRS.Pickings.Add(new Models.Pickings.Picking
 						{
 							PickingId = picking.PickingId,
@@ -257,7 +258,8 @@ namespace Agsw.Peninsular.Business.Pickings
 							CreatedDate = picking.CreatedDate,
 							ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue,
 							Device = picking.Device,
-							Status = picking.Status
+							Status = picking.Status,
+							Weight = weight
 						});
 					}
 
@@ -305,6 +307,8 @@ namespace Agsw.Peninsular.Business.Pickings
 						return pickingGetByPickingIdRS;
 					}
 
+					var weight = await _dalPickingItem.GetWeightByPickingIdAsync(picking.PickingId).ConfigureAwait(false);
+
 					pickingGetByPickingIdRS.Picking = new Models.Pickings.Picking
 					{
 						PickingId = picking.PickingId,
@@ -314,6 +318,7 @@ namespace Agsw.Peninsular.Business.Pickings
 						ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue,
 						Device = picking.Device,
 						Status = picking.Status,
+						Weight = weight,
 						Clientes = new List<Customer>()
 					};
 

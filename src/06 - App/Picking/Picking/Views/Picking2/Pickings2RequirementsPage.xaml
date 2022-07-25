@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Picking.Views.Pickings2RequirementsPage"
+             Title="{Binding Title}"
+             xmlns:local="clr-namespace:Picking.ViewModels"  
+             xmlns:model="clr-namespace:Picking.Models"  
+             x:Name="BrowsePickings2RequirementsPage">
+
+    <ContentPage.Content>
+        <StackLayout>
+            <StackLayout Orientation="Vertical" Padding="10,10,10,0">
+                <Label Text="{Binding Customer}" FontSize="17" FontAttributes="Bold"/>
+                <Label Text="{Binding Item}" FontSize="17" FontAttributes="Bold"/>
+            </StackLayout>
+
+            <Grid Margin="10,10,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="1"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Grid.Row="0" Grid.Column="0" Text="Requerimiento" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="1" Text="Valor" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="16" FontAttributes="Bold"/>
+                <Line Grid.Row="1" Grid.Column="0" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
+                <Line Grid.Row="1" Grid.Column="1" X1="0" Y1="0" X2="600" Y2="0" Stroke="Blue"/>
+            </Grid>
+            <RefreshView x:DataType="local:Pickings2RequirementsViewModel" Command="{Binding LoadItemsCommand}" IsRefreshing="{Binding IsBusy, Mode=TwoWay}">
+                <CollectionView x:Name="ItemsListView"
+                ItemsSource="{Binding Items}"
+                SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <StackLayout Padding="10,0,10,0" x:DataType="model:Picking2.Requirement">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="200"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Grid.Row="0" Grid.Column="0" Text="{Binding Name}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="14" />
+                                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding Value}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="14" />
+                                </Grid>
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer 
+                                NumberOfTapsRequired="1"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type local:Pickings2RequirementsViewModel}}, Path=ItemTapped}"		
+                                CommandParameter="{Binding .}">
+                                    </TapGestureRecognizer>
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

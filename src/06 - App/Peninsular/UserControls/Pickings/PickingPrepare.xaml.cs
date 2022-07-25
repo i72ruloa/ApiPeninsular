@@ -379,7 +379,10 @@ namespace Peninsular.UserControls.Pickings
 				BtCustomerDelete.IsEnabled = true;
 			}
 			else
+			{
+				LvOrders.ItemsSource = null;
 				BtCustomerDelete.IsEnabled = false;
+			}
 
 			var picking = (PickingItem)LvPickings.SelectedItem;
 			if (picking.Picking.Status == PickingStatus.Preparation)
@@ -436,6 +439,5 @@ namespace Peninsular.UserControls.Pickings
 			public Order Order { get; set; }
 		}
 		#endregion
-
 	}
 }
