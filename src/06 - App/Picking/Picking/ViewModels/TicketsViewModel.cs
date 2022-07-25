@@ -111,6 +111,7 @@ namespace Picking.ViewModels
 		private Tuple<string, int , bool> RetrieveScan(List<string> scanTexts)
 		{
 			var ticket = string.Empty;
+			var _bano = string.Empty;
 			var quantity = 0;
 			var reference = string.Empty;
 			var provider = string.Empty;
@@ -122,7 +123,10 @@ namespace Picking.ViewModels
 				if (!string.IsNullOrEmpty(scanText))
 				{
 					if (scanText.Substring(0, 1) == "S")
+					{
 						ticket = scanText.Substring(1);
+						_bano = scanText.Substring(1,6);
+					}
 					if (scanText.Substring(0, 1) == "P")
 						reference = scanText.Substring(1);
 					if (scanText.Substring(0, 1) == "T")
@@ -137,8 +141,16 @@ namespace Picking.ViewModels
 				}
 			}
 
-			if (ticket == string.Empty || reference == string.Empty || colada == string.Empty || provider == string.Empty || quantity == 0)
+			// Conrola que los ticket tienen una codigo QR correcto.
+			if (ticket == string.Empty || colada == string.Empty || provider == string.Empty || quantity == 0)
 				errorQr = true;
+			//Controlo referencia si cliente es Orkli
+			var result  = _tickets.Find(x => x.Bano == _bano);
+			if (result != null && result.Cuno == 2000074 && reference == string.Empty)
+			{
+				errorQr = true;
+			}
+
 			//return Tuple.Create("981349", 1021);
 			return Tuple.Create(ticket, quantity, errorQr);
 		}

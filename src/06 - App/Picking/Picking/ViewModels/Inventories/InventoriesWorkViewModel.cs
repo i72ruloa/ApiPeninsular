@@ -189,7 +189,7 @@ namespace Picking.ViewModels
 					//	break;
 				}
 			}
-			if (ticket == string.Empty || reference == string.Empty || colada == string.Empty || provider == string.Empty || quantity == 0)
+			if (ticket == string.Empty || colada == string.Empty || provider == string.Empty || quantity == 0)
 				errorQr = true;
 			//return Tuple.Create("981349", 1021);
 			return Tuple.Create(ticket, quantity,errorQr);
