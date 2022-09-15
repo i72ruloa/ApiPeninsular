@@ -18,6 +18,7 @@ namespace Agsw.Peninsular.Data.Interfaces.INV
 		#region Sync Methods
 		IEnumerable<Inventory> GetAll();
 		IEnumerable<Inventory> GetByDate(DateTime date);
+		IEnumerable<Inventory> GetByDateRange(DateTime dateFrom, DateTime dateTo);
 		IEnumerable<Inventory> GetAvailable();
 		Inventory GetByInventoryId(int InventoryId);
 		int GetNextInventoryId();
@@ -31,6 +32,7 @@ namespace Agsw.Peninsular.Data.Interfaces.INV
 		#region Async Methods
 		Task<IEnumerable<Inventory>> GetAllAsync();
 		Task<IEnumerable<Inventory>> GetByDateAsync(DateTime date);
+		Task<IEnumerable<Inventory>> GetByDateRangeAsync(DateTime dateFrom, DateTime dateTo);
 		Task<IEnumerable<Inventory>> GetAvailableAsync();
 		Task<Inventory> GetByInventoryIdAsync(int InventoryId);
 		Task<int> GetNextInventoryIdAsync();

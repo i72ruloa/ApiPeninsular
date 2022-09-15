@@ -183,7 +183,7 @@ namespace Agsw.Peninsular.Business.Pickings
 		/// </summary>
 		public async Task<PickingGetByDateRS> PickingGetByDateAsync(PickingGetByDateRQ pickingGetByDateRQ)
 		{
-			var pickingGetAllRS = new PickingGetByDateRS
+			var pickingGetByDateRS = new PickingGetByDateRS
 			{
 				Status = ResponseStatus.Success,
 				ResponseTime = 0,
@@ -198,7 +198,7 @@ namespace Agsw.Peninsular.Business.Pickings
 					foreach (var picking in await _dalPicking.GetByDateAsync(pickingGetByDateRQ.Date).ConfigureAwait(false))
 					{
 						var weight = await _dalPickingItem.GetWeightByPickingIdAsync(picking.PickingId).ConfigureAwait(false);
-						pickingGetAllRS.Pickings.Add(new Models.Pickings.Picking
+						pickingGetByDateRS.Pickings.Add(new Models.Pickings.Picking
 						{
 							PickingId = picking.PickingId,
 							Warehouse = picking.Warehouse,
@@ -211,22 +211,74 @@ namespace Agsw.Peninsular.Business.Pickings
 						});
 					}
 
-					pickingGetAllRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+					pickingGetByDateRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
 				}
 				catch (Exception ex)
 				{
-					pickingGetAllRS.Status = ResponseStatus.Error;
-					pickingGetAllRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					pickingGetByDateRS.Status = ResponseStatus.Error;
+					pickingGetByDateRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
 					Core.Log.Write(ex);
 				}
 				finally
 				{
-					pickingGetAllRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					pickingGetByDateRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 					watch.Tap("Response Time");
 				}
 			}
 
-			return pickingGetAllRS;
+			return pickingGetByDateRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Picking Get By Date Range
+		/// </summary>
+		public async Task<PickingGetByDateRangeRS> PickingGetByDateRangeAsync(PickingGetByDateRangeRQ pickingGetByDateRangeRQ)
+		{
+			var pickingGetByDateRangeRS = new PickingGetByDateRangeRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Pickings = new List<Models.Pickings.Picking>()
+			};
+
+			using (var watch = Watch.Create("Picking Get By Date Range request process", LogLevel.Stats))
+			{
+				try
+				{
+					foreach (var picking in await _dalPicking.GetByDateRangeAsync(pickingGetByDateRangeRQ.DateFrom, pickingGetByDateRangeRQ.DateTo).ConfigureAwait(false))
+					{
+						var weight = await _dalPickingItem.GetWeightByPickingIdAsync(picking.PickingId).ConfigureAwait(false);
+						pickingGetByDateRangeRS.Pickings.Add(new Models.Pickings.Picking
+						{
+							PickingId = picking.PickingId,
+							Warehouse = picking.Warehouse,
+							User = picking.User,
+							CreatedDate = picking.CreatedDate,
+							ClosedDate = picking.ClosedDate.HasValue ? picking.ClosedDate.Value : DateTime.MinValue,
+							Device = picking.Device,
+							Status = picking.Status,
+							Weight = weight
+						});
+					}
+
+					pickingGetByDateRangeRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingGetByDateRangeRS.Status = ResponseStatus.Error;
+					pickingGetByDateRangeRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingGetByDateRangeRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingGetByDateRangeRS;
 		}
 
 		/// <inheritdoc />

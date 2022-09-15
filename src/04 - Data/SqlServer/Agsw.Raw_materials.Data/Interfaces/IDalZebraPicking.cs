@@ -19,6 +19,7 @@ namespace Agsw.RawMaterials.Data.Interfaces
 		IEnumerable<ZebraPicking> GetAll();
 		IEnumerable<ZebraPicking> GetAvailable();
 		IEnumerable<ZebraPicking> GetByDate(DateTime date);
+		IEnumerable<ZebraPicking> GetByDateRange(DateTime dateFrom, DateTime dateTo);
 		ZebraPicking GetById(Guid id);
 		int Insert(ZebraPicking entity);
 		int Update(ZebraPicking entity);
@@ -31,6 +32,7 @@ namespace Agsw.RawMaterials.Data.Interfaces
 		Task<IEnumerable<ZebraPicking>> GetAllAsync();
 		Task<IEnumerable<ZebraPicking>> GetAvailableAsync();
 		Task<IEnumerable<ZebraPicking>> GetByDateAsync(DateTime date);
+		Task<IEnumerable<ZebraPicking>> GetByDateRangeAsync(DateTime dateFrom, DateTime dateTo);
 		Task<ZebraPicking> GetByIdAsync(Guid id);
 		Task<int> InsertAsync(ZebraPicking entity);
 		Task<int> UpdateAsync(ZebraPicking entity);

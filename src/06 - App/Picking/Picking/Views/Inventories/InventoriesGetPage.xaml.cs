@@ -23,5 +23,11 @@ namespace Picking.Views.Inventories
 			base.OnAppearing();
 			_viewModel.OnAppearing();
 		}
+
+		private void ToolbarItem_Clicked(object sender, EventArgs e)
+		{
+			Navigation.PushAsync(new InventoriesWarehousePage(), true);
+		}
+
 	}
 }

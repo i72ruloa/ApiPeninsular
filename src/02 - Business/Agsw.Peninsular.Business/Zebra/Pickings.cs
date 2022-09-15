@@ -100,6 +100,67 @@ namespace Agsw.Peninsular.Business.Zebra
 
 		/// <inheritdoc />
 		/// <summary>
+		/// Pickings Get By Date Range
+		/// </summary>
+		public async Task<PickingGetByDateRangeRS> PickingsGetByDateRangeAsync(PickingGetByDateRangeRQ pickingGetByDateRangeRQ)
+		{
+			var pickingGetByDateRangeRS = new PickingGetByDateRangeRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Pickings = new List<Picking>()
+			};
+
+			using (var watch = Watch.Create("Pickings Get By Date Range request process", LogLevel.Stats))
+			{
+				try
+				{
+					#region Mapping fields
+					foreach (var picking in await _dalZebraPicking.GetByDateRangeAsync(pickingGetByDateRangeRQ.DateFrom, pickingGetByDateRangeRQ.DateTo).ConfigureAwait(false))
+					{
+						pickingGetByDateRangeRS.Pickings.Add(new Picking
+						{
+							Id = picking.Id,
+							Id_Entry = picking.Id_Entry,
+							Timestamp = picking.Timestamp,
+							Device = picking.Device,
+							User = picking.User,
+							Status = picking.Status,
+							Id_Company = picking.Id_Company,
+							Id_Transporter = picking.Id_Transporter,
+							Name_Transporter = picking.Name_Transporter,
+							Code = picking.Code,
+							Code_Number = picking.Code_Number,
+							Plate_1 = picking.Plate_1,
+							Plate_2 = picking.Plate_2,
+							Nif = picking.Nif,
+							Weight = picking.Weight,
+							Comment = picking.Comment
+						});
+					}
+					#endregion
+
+					pickingGetByDateRangeRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					pickingGetByDateRangeRS.Status = ResponseStatus.Error;
+					pickingGetByDateRangeRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					pickingGetByDateRangeRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return pickingGetByDateRangeRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
 		/// Pickings Get Available
 		/// </summary>
 		public async Task<PickingGetAvailableRS> PickingsGetAvailableAsync(PickingGetAvailableRQ pickingGetAvailableRQ)

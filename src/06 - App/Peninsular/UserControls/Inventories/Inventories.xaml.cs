@@ -27,6 +27,7 @@ namespace Peninsular.UserControls.Inventories
 		public event EventHandler EhOpacity;
 		private Inventory _inventory;
 		private bool _inventoryLoad = false;
+		private bool _loading = false;
 
 		public Inventories()
 		{
@@ -35,7 +36,10 @@ namespace Peninsular.UserControls.Inventories
 
 		private void UserControl_Loaded(object sender, RoutedEventArgs e)
 		{
-			DpInventoryDate.SelectedDate = DateTime.Today;
+			_loading = true;
+			DpInventoryDateFrom.SelectedDate = DateTime.Today;
+			DpInventoryDateTo.SelectedDate = DateTime.Today;
+			_loading = false;
 			InventoryDisplayPanel(1);
 			LvInventoriesRefresh();
 		}
@@ -55,15 +59,20 @@ namespace Peninsular.UserControls.Inventories
 		}
 		private void LvInventoriesRefresh(int inventoryId)
 		{
+			if (_loading) return;
 			this.Cursor = Cursors.Wait;
 			var settings = Settings.GetInstance();
-			var inventoryGetByDateApi = new InventoryGetByDateApi();
-			var inventoryGetByDateRQ = new InventoryGetByDateRQ { Date = DpInventoryDate.SelectedDate.Value };
-			var inventoryGetByDateRS = inventoryGetByDateApi.Post(inventoryGetByDateRQ);
-			if (inventoryGetByDateRS.Status == "Ok" && inventoryGetByDateRS.Response.Status == ResponseStatus.Success)
+
+			var dateFrom = new DateTime(DpInventoryDateFrom.SelectedDate.Value.Year, DpInventoryDateFrom.SelectedDate.Value.Month, DpInventoryDateFrom.SelectedDate.Value.Day);
+			var dateTo = new DateTime(DpInventoryDateTo.SelectedDate.Value.Year, DpInventoryDateTo.SelectedDate.Value.Month, DpInventoryDateTo.SelectedDate.Value.Day, 23, 59, 59);
+
+			var inventoryGetByDateRangeApi = new InventoryGetByDateRangeApi();
+			var inventoryGetByDateRangeRQ = new InventoryGetByDateRangeRQ { DateFrom = dateFrom, DateTo = dateTo };
+			var inventoryGetByDateRangeRS = inventoryGetByDateRangeApi.Post(inventoryGetByDateRangeRQ);
+			if (inventoryGetByDateRangeRS.Status == "Ok" && inventoryGetByDateRangeRS.Response.Status == ResponseStatus.Success)
 			{
 				var items = new List<InventoryItem>();
-				foreach (var item in inventoryGetByDateRS.Response.Inventories)
+				foreach (var item in inventoryGetByDateRangeRS.Response.Inventories)
 				{
 					items.Add(new InventoryItem
 					{
@@ -98,6 +107,7 @@ namespace Peninsular.UserControls.Inventories
 			}
 			LvInventories_SelectionChanged(LvInventories, null);
 			this.Cursor = Cursors.Arrow;
+			LvInventories.Focus();
 		}
 		private void LvInventories_SelectionChanged(object sender, SelectionChangedEventArgs e)
 		{
@@ -234,8 +244,16 @@ namespace Peninsular.UserControls.Inventories
 			}
 			this.Cursor = Cursors.Wait;
 		}
-		private void DpInventoryDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+		private void DpInventoryDateFrom_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
 		{
+			if (DpInventoryDateTo.SelectedDate != null && DpInventoryDateFrom.SelectedDate.Value > DpInventoryDateTo.SelectedDate.Value)
+				DpInventoryDateTo.SelectedDate = DpInventoryDateFrom.SelectedDate.Value;
+			LvInventoriesRefresh();
+		}
+		private void DpInventoryDateTo_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+		{
+			if (DpInventoryDateTo.SelectedDate.Value < DpInventoryDateFrom.SelectedDate.Value)
+				DpInventoryDateFrom.SelectedDate = DpInventoryDateTo.SelectedDate.Value;
 			LvInventoriesRefresh();
 		}
 

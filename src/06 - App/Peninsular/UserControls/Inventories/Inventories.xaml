@@ -21,7 +21,10 @@
                     <Separator/>
                     <Button x:Name="BtInventoryRefresh" ToolTip="Actualizar" Click="BtInventoryRefresh_Click" Content="{materialDesign:PackIcon Kind=Refresh}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                     <Separator/>
-                    <DatePicker  x:Name="DpInventoryDate" SelectedDateChanged="DpInventoryDate_SelectedDateChanged"/>
+                    <Label Content="Desde:" Margin="0,6,0,0"/>
+                    <DatePicker  x:Name="DpInventoryDateFrom" SelectedDateChanged="DpInventoryDateFrom_SelectedDateChanged"/>
+                    <Label Content="Hasta:" Margin="15,6,0,0"/>
+                    <DatePicker  x:Name="DpInventoryDateTo" SelectedDateChanged="DpInventoryDateTo_SelectedDateChanged"/>
                 </ToolBar>
 
                 <Border Grid.Row="1" Margin="3 0 3 3" BorderThickness="1" BorderBrush="LightGray">

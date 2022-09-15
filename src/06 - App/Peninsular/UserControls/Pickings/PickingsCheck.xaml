@@ -24,7 +24,10 @@
                     <Separator/>
                     <Button x:Name="BtPickingRefresh" ToolTip="Actualizar" Click="BtPickingRefresh_Click" Content="{materialDesign:PackIcon Kind=Refresh}" Width="60" Height="60" Cursor="Hand" Foreground="{DynamicResource PrimaryBlueColor}"/>
                     <Separator/>
-                    <DatePicker  x:Name="DpDate" SelectedDateChanged="DpDate_SelectedDateChanged"/>
+                    <Label Content="Desde:" Margin="0,6,0,0"/>
+                    <DatePicker  x:Name="DpDateFrom" SelectedDateChanged="DpDateFrom_SelectedDateChanged"/>
+                    <Label Content="Hasta:" Margin="15,6,0,0"/>
+                    <DatePicker  x:Name="DpDateTo" SelectedDateChanged="DpDateTo_SelectedDateChanged"/>
                 </ToolBar>
 
                 <Border Grid.Row="1" Margin="3 0 3 3" BorderThickness="1" BorderBrush="LightGray">

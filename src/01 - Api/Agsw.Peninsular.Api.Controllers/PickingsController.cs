@@ -93,9 +93,24 @@ namespace Agsw.Peninsular.Api.Controllers
 		[ApiExplorerSettings(GroupName = "v1")]
 		[FormatFilter]
 		[ProducesResponseType(typeof(ApiResponse<PickingGetByDateRS>), 200)]
-		public PickingGetByDateRS PickingByDateAll([FromBody] PickingGetByDateRQ pickingGetByDateRQ, CancellationToken cancellationToken)
+		public PickingGetByDateRS PickingByDate([FromBody] PickingGetByDateRQ pickingGetByDateRQ, CancellationToken cancellationToken)
 		{
 			return _pickings.PickingGetByDateAsync(pickingGetByDateRQ).WaitAndResults();
+		}
+
+		/// <summary>
+		/// Post Picking Get By Date Range request
+		/// </summary>
+		/// <param name="pickingGetByDateRangeRQ">Picking Get By Date Range Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Picking Get By Date Range api response</returns>
+		[HttpPost("pickings/getbydaterange")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingGetByDateRangeRS>), 200)]
+		public PickingGetByDateRangeRS PickingByDateRange([FromBody] PickingGetByDateRangeRQ pickingGetByDateRangeRQ, CancellationToken cancellationToken)
+		{
+			return _pickings.PickingGetByDateRangeAsync(pickingGetByDateRangeRQ).WaitAndResults();
 		}
 
 		/// <summary>

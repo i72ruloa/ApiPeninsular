@@ -18,6 +18,7 @@ namespace Agsw.Peninsular.Data.Interfaces.PKG
 		#region Sync Methods
 		IEnumerable<Picking> GetAll();
 		IEnumerable<Picking> GetByDate(DateTime date);
+		IEnumerable<Picking> GetByDateRange(DateTime dateFrom, DateTime dateTo);
 		IEnumerable<Picking> GetAvailable();
 		Picking GetByPickingId(int PickingId);
 		int GetNextPickingId();
@@ -31,6 +32,7 @@ namespace Agsw.Peninsular.Data.Interfaces.PKG
 		#region Async Methods
 		Task<IEnumerable<Picking>> GetAllAsync();
 		Task<IEnumerable<Picking>> GetByDateAsync(DateTime date);
+		Task<IEnumerable<Picking>> GetByDateRangeAsync(DateTime dateFrom, DateTime dateTo);
 		Task<IEnumerable<Picking>> GetAvailableAsync();
 		Task<Picking> GetByPickingIdAsync(int PickingId);
 		Task<int> GetNextPickingIdAsync();

@@ -6,6 +6,11 @@
              xmlns:local="clr-namespace:Picking.ViewModels"  
              xmlns:model="clr-namespace:Picking.Models"  
              x:Name="BrowsePickingsGetPage">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nuevo" Clicked="ToolbarItem_Clicked"/>
+    </ContentPage.ToolbarItems>
+
     <ContentPage.Content>
         <StackLayout>
             <Grid Margin="10,10,10,0">
