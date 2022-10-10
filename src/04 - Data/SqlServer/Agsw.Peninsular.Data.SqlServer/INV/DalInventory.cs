@@ -25,6 +25,9 @@ namespace Agsw.Peninsular.Data.SqlServer.INV
 		public IEnumerable<Inventory> GetByDate(DateTime date)
 			=> Data.SelectElements("sp_INV_INVENTORIES_GetByDate", new { Date = date }, FillEntity);
 
+		public IEnumerable<Inventory> GetByDateRange(DateTime dateFrom, DateTime dateTo)
+			=> Data.SelectElements("sp_INV_INVENTORIES_GetByDateRange", new { DateFrom = dateFrom, DateTo = dateTo }, FillEntity);
+
 		public IEnumerable<Inventory> GetAvailable()
 			=> Data.SelectElements("sp_INV_INVENTORIES_GetAvailable", FillEntity);
 
@@ -56,6 +59,9 @@ namespace Agsw.Peninsular.Data.SqlServer.INV
 
 		public Task<IEnumerable<Inventory>> GetByDateAsync(DateTime date)
 			=> DataAsync.SelectElementsAsync("sp_INV_INVENTORIES_GetByDate", new { Date = date }, FillEntity);
+
+		public Task<IEnumerable<Inventory>> GetByDateRangeAsync(DateTime dateFrom, DateTime dateTo)
+			=> DataAsync.SelectElementsAsync("sp_INV_INVENTORIES_GetByDateRange", new { DateFrom = dateFrom, DateTo = dateTo }, FillEntity);
 
 		public Task<IEnumerable<Inventory>> GetAvailableAsync()
 			=> DataAsync.SelectElementsAsync("sp_INV_INVENTORIES_GetAvailable", FillEntity);

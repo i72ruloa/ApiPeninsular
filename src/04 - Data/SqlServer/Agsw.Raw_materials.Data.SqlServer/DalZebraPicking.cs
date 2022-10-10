@@ -28,6 +28,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 		public IEnumerable<ZebraPicking> GetByDate(DateTime date)
 			=> Data.SelectElements("sp_zebra_pickings_GetByDate", new { Date = date }, FillEntity);
 
+		public IEnumerable<ZebraPicking> GetByDateRange(DateTime dateFrom, DateTime dateTo)
+			=> Data.SelectElements("sp_zebra_pickings_GetByDateRange", new { DateFrom = dateFrom, DateTo = dateTo }, FillEntity);
+
 		public ZebraPicking GetById(Guid id)
 			=> Data.SelectElement("sp_zebra_pickings_GetById", new { Id = id }, FillEntity);
 
@@ -56,6 +59,9 @@ namespace Agsw.RawMaterials.Data.SqlServer
 
 		public Task<IEnumerable<ZebraPicking>> GetByDateAsync(DateTime date)
 			=> DataAsync.SelectElementsAsync("sp_zebra_pickings_GetByDate", new { Date = date }, FillEntity);
+
+		public Task<IEnumerable<ZebraPicking>> GetByDateRangeAsync(DateTime dateFrom, DateTime dateTo)
+			=> DataAsync.SelectElementsAsync("sp_zebra_pickings_GetByDateRange", new { DateFrom = dateFrom, DateTo = dateTo }, FillEntity);
 
 		public Task<ZebraPicking> GetByIdAsync(Guid id)
 			=> DataAsync.SelectElementAsync("sp_zebra_pickings_GetById", new { Id = id }, FillEntity);

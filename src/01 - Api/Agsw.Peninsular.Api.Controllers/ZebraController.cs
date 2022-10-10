@@ -101,6 +101,22 @@ namespace Agsw.Peninsular.Api.Controllers
 		}
 
 		/// <summary>
+		/// Post Pickings Get By Date Range request
+		/// </summary>
+		/// <param name="pickingGetByDateRangeRQ">Pickings Get By Date Range Api request model</param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Pickings Get By Date Range api response</returns>
+		[HttpPost("zebra/pickingsgetbydaterange")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<PickingGetByDateRangeRS>), 200)]
+		public PickingGetByDateRangeRS PickingsGetByDateRange([FromBody] PickingGetByDateRangeRQ pickingGetByDateRangeRQ, CancellationToken cancellationToken)
+		{
+			var pickings = new Pickings();
+			return pickings.PickingsGetByDateRangeAsync(pickingGetByDateRangeRQ).WaitAndResults();
+		}
+
+		/// <summary>
 		/// Post Pickings Get Available request
 		/// </summary>
 		/// <param name="pickingGetAvailableRQ">Pickings Get Available Api request model</param>

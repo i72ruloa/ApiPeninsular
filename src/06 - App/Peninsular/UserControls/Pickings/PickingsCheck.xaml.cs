@@ -14,6 +14,7 @@ using Agsw.Peninsular.Models.Enums;
 using System.IO;
 using System.Windows.Media.Imaging;
 using Agsw.Peninsular.Models.QueryAnalyzer.Security;
+using Microsoft.VisualBasic;
 
 namespace Peninsular.UserControls.Pickings
 {
@@ -51,6 +52,7 @@ namespace Peninsular.UserControls.Pickings
 			imgSrc = biImg as ImageSource;
 			BtPictureNext.Source = imgSrc;
 		}
+		private bool _loading = false;
 
 		protected virtual void MainOpacity(object e)
 		{
@@ -62,8 +64,11 @@ namespace Peninsular.UserControls.Pickings
 		}
 		private void UserControl_Loaded(object sender, RoutedEventArgs e)
 		{
+			_loading = true;
+			DpDateFrom.SelectedDate = DateTime.Today;
+			DpDateTo.SelectedDate = DateTime.Today;
+			_loading = false;
 			PickingDisplayPanel(1);
-			DpDate.SelectedDate = DateTime.Today;
 			LvPickingsRefresh();
 			LvEntriesRefresh();
 		}
@@ -75,14 +80,19 @@ namespace Peninsular.UserControls.Pickings
 		}
 		private void LvPickingsRefresh(Guid id_picking)
 		{
+			if (_loading) return;
 			this.Cursor = Cursors.Wait;
-			var pickingGetByDateApi = new PickingGetByDateApi();
-			var pickingGetByDateRQ = new PickingGetByDateRQ { Date = DpDate.SelectedDate.Value };
-			var pickingGetByDateRS = pickingGetByDateApi.Post(pickingGetByDateRQ);
-			if (pickingGetByDateRS.Status == "Ok" && pickingGetByDateRS.Response.Status == ResponseStatus.Success)
+
+			var dateFrom = new DateTime(DpDateFrom.SelectedDate.Value.Year, DpDateFrom.SelectedDate.Value.Month, DpDateFrom.SelectedDate.Value.Day);
+			var dateTo = new DateTime(DpDateTo.SelectedDate.Value.Year, DpDateTo.SelectedDate.Value.Month, DpDateTo.SelectedDate.Value.Day, 23, 59, 59);
+
+			var pickingGetByDateRangeApi = new PickingGetByDateRangeApi();
+			var pickingGetByDateRangeRQ = new PickingGetByDateRangeRQ { DateFrom = dateFrom, DateTo = dateTo };
+			var pickingGetByDateRangeRS = pickingGetByDateRangeApi.Post(pickingGetByDateRangeRQ);
+			if (pickingGetByDateRangeRS.Status == "Ok" && pickingGetByDateRangeRS.Response.Status == ResponseStatus.Success)
 			{
 				var pickingList = new List<PickingList>();
-				foreach (var picking in pickingGetByDateRS.Response.Pickings)
+				foreach (var picking in pickingGetByDateRangeRS.Response.Pickings)
 				{
 					pickingList.Add(new PickingList
 					{
@@ -123,6 +133,7 @@ namespace Peninsular.UserControls.Pickings
 			}
 			LvPickings_SelectionChanged(LvEntries, null);
 			this.Cursor = Cursors.Arrow;
+			LvPickings.Focus();
 		}
 		private void LvPickings_SelectionChanged(object sender, SelectionChangedEventArgs e)
 		{
@@ -474,8 +485,16 @@ namespace Peninsular.UserControls.Pickings
 					break;
 			}
 		}
-		private void DpDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+		private void DpDateFrom_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
 		{
+			if (DpDateTo.SelectedDate != null && DpDateFrom.SelectedDate.Value > DpDateTo.SelectedDate.Value)
+				DpDateTo.SelectedDate = DpDateFrom.SelectedDate.Value;
+			LvPickingsRefresh();
+		}
+		private void DpDateTo_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+		{
+			if (DpDateTo.SelectedDate.Value < DpDateFrom.SelectedDate.Value)
+				DpDateFrom.SelectedDate = DpDateTo.SelectedDate.Value;
 			LvPickingsRefresh();
 		}
 

@@ -233,7 +233,7 @@ namespace Agsw.Peninsular.Business.Inventories
 		/// </summary>
 		public async Task<InventoryGetByDateRS> InventoryGetByDateAsync(InventoryGetByDateRQ inventoryGetByDateRQ)
 		{
-			var inventoryGetAllRS = new InventoryGetByDateRS
+			var inventoryGetByDateRS = new InventoryGetByDateRS
 			{
 				Status = ResponseStatus.Success,
 				ResponseTime = 0,
@@ -247,7 +247,7 @@ namespace Agsw.Peninsular.Business.Inventories
 				{
 					foreach (var inventory in await _dalInventory.GetByDateAsync(inventoryGetByDateRQ.Date).ConfigureAwait(false))
 					{
-						inventoryGetAllRS.Inventories.Add(new Models.Inventories.Inventory
+						inventoryGetByDateRS.Inventories.Add(new Models.Inventories.Inventory
 						{
 							InventoryId = inventory.InventoryId,
 							Warehouse = inventory.Warehouse,
@@ -259,22 +259,72 @@ namespace Agsw.Peninsular.Business.Inventories
 						});
 					}
 
-					inventoryGetAllRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+					inventoryGetByDateRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
 				}
 				catch (Exception ex)
 				{
-					inventoryGetAllRS.Status = ResponseStatus.Error;
-					inventoryGetAllRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					inventoryGetByDateRS.Status = ResponseStatus.Error;
+					inventoryGetByDateRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
 					Core.Log.Write(ex);
 				}
 				finally
 				{
-					inventoryGetAllRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					inventoryGetByDateRS.ResponseTime = watch.GlobalElapsedMilliseconds;
 					watch.Tap("Response Time");
 				}
 			}
 
-			return inventoryGetAllRS;
+			return inventoryGetByDateRS;
+		}
+
+		/// <inheritdoc />
+		/// <summary>
+		/// Inventory Get By Date Range
+		/// </summary>
+		public async Task<InventoryGetByDateRangeRS> InventoryGetByDateRangeAsync(InventoryGetByDateRangeRQ inventoryGetByDateRQ)
+		{
+			var inventoryGetByDateRangeRS = new InventoryGetByDateRangeRS
+			{
+				Status = ResponseStatus.Success,
+				ResponseTime = 0,
+				Messages = new List<Message>(),
+				Inventories = new List<Models.Inventories.Inventory>()
+			};
+
+			using (var watch = Watch.Create("Inventory Get By Date Range request process", LogLevel.Stats))
+			{
+				try
+				{
+					foreach (var inventory in await _dalInventory.GetByDateRangeAsync(inventoryGetByDateRQ.DateFrom, inventoryGetByDateRQ.DateTo).ConfigureAwait(false))
+					{
+						inventoryGetByDateRangeRS.Inventories.Add(new Models.Inventories.Inventory
+						{
+							InventoryId = inventory.InventoryId,
+							Warehouse = inventory.Warehouse,
+							User = inventory.User,
+							CreatedDate = inventory.CreatedDate,
+							ClosedDate = inventory.ClosedDate.HasValue ? inventory.ClosedDate.Value : DateTime.MinValue,
+							Device = inventory.Device,
+							Status = inventory.Status
+						});
+					}
+
+					inventoryGetByDateRangeRS.Messages.Add(new Message { Category = MessageCategory.Information, Text = "Successful transaction" });
+				}
+				catch (Exception ex)
+				{
+					inventoryGetByDateRangeRS.Status = ResponseStatus.Error;
+					inventoryGetByDateRangeRS.Messages.Add(new Message { Category = MessageCategory.Error, Text = ex.Message });
+					Core.Log.Write(ex);
+				}
+				finally
+				{
+					inventoryGetByDateRangeRS.ResponseTime = watch.GlobalElapsedMilliseconds;
+					watch.Tap("Response Time");
+				}
+			}
+
+			return inventoryGetByDateRangeRS;
 		}
 
 		/// <inheritdoc />

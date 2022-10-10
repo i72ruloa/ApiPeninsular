@@ -25,6 +25,9 @@ namespace Agsw.Peninsular.Data.SqlServer.INV
 		public IEnumerable<Picking2> GetByDate(DateTime date)
 			=> Data.SelectElements("sp_PKG_PICKING2_GetByDate", new { Date = date }, FillEntity);
 
+		public IEnumerable<Picking2> GetByDateRange(DateTime dateFrom, DateTime dateTo)
+			=> Data.SelectElements("sp_PKG_PICKING2_GetByDateRange", new { DateFrom = dateFrom, DateTo = dateTo }, FillEntity);
+
 		public IEnumerable<Picking2> GetAvailable()
 			=> Data.SelectElements("sp_PKG_PICKING2_GetAvailable", FillEntity);
 
@@ -56,6 +59,9 @@ namespace Agsw.Peninsular.Data.SqlServer.INV
 
 		public Task<IEnumerable<Picking2>> GetByDateAsync(DateTime date)
 			=> DataAsync.SelectElementsAsync("sp_PKG_PICKING2_GetByDate", new { Date = date }, FillEntity);
+
+		public Task<IEnumerable<Picking2>> GetByDateRangeAsync(DateTime dateFrom, DateTime dateTo)
+			=> DataAsync.SelectElementsAsync("sp_PKG_PICKING2_GetByDateRange", new { DateFrom = dateFrom, DateTo = dateTo }, FillEntity);
 
 		public Task<IEnumerable<Picking2>> GetAvailableAsync()
 			=> DataAsync.SelectElementsAsync("sp_PKG_PICKING2_GetAvailable", FillEntity);

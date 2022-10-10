@@ -13,7 +13,7 @@ using System.Xml.Serialization;
 
 namespace Peninsular.Api.Client.Models.Inventories
 {
-	[XmlRoot(Namespace = "http://agsw.es/QueryAnalyzer/models/enums")]
+	[XmlRoot(Namespace = "http://agsw.es/peninsular/models/enums")]
 	[JsonConverter(typeof(JsonStringEnumConverter))]
 	public enum InventoryStatus
 	{
