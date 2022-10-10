@@ -11,5 +11,5 @@ namespace Picking.Views
         {
             InitializeComponent();
         }
-    }
+	}
 }
