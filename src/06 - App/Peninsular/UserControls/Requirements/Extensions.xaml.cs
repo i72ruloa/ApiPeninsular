@@ -348,11 +348,11 @@ namespace Peninsular.UserControls.Requirements
 			TbExtensionDecimalToMax.TextBoxValue = _extension.DecimalToMax;
 			TbExtensionDecimalRangePlaces.TextBoxValue = _extension.DecimalPlaces;
 			if (IsDecimal(_extension.DefaultValue1))
-				TbExtensionDecimalFromDefaultValue.TextBoxValue = int.Parse(_extension.DefaultValue1);
+				TbExtensionDecimalFromDefaultValue.TextBoxValue = decimal.Parse(_extension.DefaultValue1);
 			else
 				TbExtensionDecimalFromDefaultValue.TextBoxValue = 0;
 			if (IsDecimal(_extension.DefaultValue2))
-				TbExtensionDecimalToDefaultValue.TextBoxValue = int.Parse(_extension.DefaultValue2);
+				TbExtensionDecimalToDefaultValue.TextBoxValue = decimal.Parse(_extension.DefaultValue2);
 			else
 				TbExtensionDecimalToDefaultValue.TextBoxValue = 0;
 			TbExtensionDecimalRangePlaces_LostFocus(TbExtensionDecimalPlaces, new RoutedEventArgs());
