@@ -12,6 +12,7 @@ using Agsw.Peninsular.Api.Common.Server.Controllers;
 using Agsw.Peninsular.Api.Common.Server;
 using Agsw.Peninsular.Models.Masters;
 using Agsw.Peninsular.Business.Masters;
+using Agsw.Peninsular.Models.Utils;
 
 namespace Agsw.Peninsular.Api.Controllers
 {
@@ -64,6 +65,23 @@ namespace Agsw.Peninsular.Api.Controllers
 		public WarehouseGetAllRS WarehouseGetAll([FromBody] WarehouseGetAllRQ warehouseGetAllRQ, CancellationToken cancellationToken)
 		{
 			return _masters.WarehouseGetAllAsync(warehouseGetAllRQ);
+		}
+		#endregion
+
+		#region Request/Response methods
+		/// <summary>
+		/// Post Inventory Get All request
+		/// </summary>
+		/// <param name="listItemGetAllRQ"></param>
+		/// <param name="cancellationToken">Cancellation token</param>
+		/// <returns>Inventory Get All api response</returns>
+		[HttpPost("masters/ticketgetall")]
+		[ApiExplorerSettings(GroupName = "v1")]
+		[FormatFilter]
+		[ProducesResponseType(typeof(ApiResponse<WarehouseGetAllRS>), 200)]
+		public ListItemRS ticketGetAllRQ([FromBody] ListItemRQ listItemGetAllRQ, CancellationToken cancellationToken)
+		{
+			return _masters.InventoryGetTicket(listItemGetAllRQ);
 		}
 		#endregion
 	}

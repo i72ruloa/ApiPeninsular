@@ -23,6 +23,6 @@ namespace Agsw.Peninsular.Models.Inventories
 		public int InventoryId { get; set; }
 
 		[XmlArray("Items"), XmlArrayItem("Item"), DataMember(Name = "items", EmitDefaultValue = false)]
-		public List<Item> Items { get; set; }
+		public List<TICKET> Items { get; set; }
 	}
 }

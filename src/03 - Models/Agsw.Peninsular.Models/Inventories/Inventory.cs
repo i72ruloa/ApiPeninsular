@@ -39,6 +39,6 @@ namespace Agsw.Peninsular.Models.Inventories
 		public InventoryStatus Status { get; set; }
 
 		[XmlArray("Items"), XmlArrayItem("Item"), DataMember(Name = "items", EmitDefaultValue = false)]
-		public List<Item> Items { get; set; }
+		public List<TICKET> Items { get; set; }
 	}
 }

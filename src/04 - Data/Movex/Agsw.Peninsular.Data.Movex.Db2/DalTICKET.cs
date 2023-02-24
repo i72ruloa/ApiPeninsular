@@ -74,5 +74,6 @@ namespace Agsw.Peninsular.Data.Movex.Db2
 
 			return rows;
 		}
+
 	}
 }

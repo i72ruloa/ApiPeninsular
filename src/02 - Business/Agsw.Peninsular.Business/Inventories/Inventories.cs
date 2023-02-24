@@ -412,12 +412,12 @@ namespace Agsw.Peninsular.Business.Inventories
 						ClosedDate = inventory.ClosedDate.HasValue ? inventory.ClosedDate.Value : DateTime.MinValue,
 						Device = inventory.Device,
 						Status = inventory.Status,
-						Items = new List<Item>()
+						Items = new List<TICKET>()
 					};
 
 					foreach (var inventoryItem in await _dalInventoryItem.GetByInventoryIdAsync(inventoryGetByInventoryIdRQ.InventoryId).ConfigureAwait(false))
 					{
-						inventoryGetByInventoryIdRS.Inventory.Items.Add(new Item
+						inventoryGetByInventoryIdRS.Inventory.Items.Add(new TICKET
 						{
 							Ticket = inventoryItem.Ticket,
 							Origin = inventoryItem.Origin,

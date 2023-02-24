@@ -14,5 +14,7 @@ namespace Agsw.Peninsular.Data.Movex.Interfaces
 	public interface IDalTICKET
 	{
 		IEnumerable<TICKET> GetByCono(decimal cono);
+		//IEnumerable<STOCK> GetByWh(decimal cono,string whlo);
+		
 	}
 }

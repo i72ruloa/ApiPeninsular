@@ -14,7 +14,7 @@ namespace Agsw.Peninsular.Models.Inventories
 {
     [XmlRoot("Items", Namespace = "http://agsw.es/peninsular/models/inventories")]
     [DataContract, Serializable]
-	public class Item
+	public class TICKET
 	{
 		[XmlAttribute, DataMember(Name = "ticket", EmitDefaultValue = false)]
 		public string Ticket { get; set; }

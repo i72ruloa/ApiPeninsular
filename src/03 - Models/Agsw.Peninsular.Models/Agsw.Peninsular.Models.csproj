@@ -9,6 +9,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\04 - Data\Movex\Agsw.Peninsular.Data.Movex\Agsw.Peninsular.Data.Movex.csproj" />
     <ProjectReference Include="..\Agsw.Peninsular.Models.Enums\Agsw.Peninsular.Models.Enums.csproj" />
   </ItemGroup>
 
