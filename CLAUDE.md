@@ -114,6 +114,46 @@ Three DAL registers are initialised at startup:
 
 Domain modules: Requirements (`REQ`), Pickings/Packaging (`PKG`), Inventories (`INV`), QueryAnalyzer (`QRY`), BatchOrders, Masters, Zebra device integration, Utils.
 
+## Workflow Orchestration
+
+### Plan Mode
+
+Use the `Plan` agent (or think through steps explicitly) for any task with 3+ steps or architectural decisions. If something goes sideways mid-task, stop and re-plan — don't keep pushing forward.
+
+### Subagent Strategy
+
+Offload research, exploration, and parallel analysis to subagents to keep the main context window clean. One focused task per subagent. For complex problems, throw more compute at it via parallel subagents.
+
+### Self-Improvement Loop
+
+After any correction from the user: update `tasks/lessons.md` with the pattern and a rule to prevent the same mistake. Review `tasks/lessons.md` at the start of relevant sessions.
+
+### Verification Before Done
+
+Never mark a task complete without proving it works. Run builds, check logs, demonstrate correctness. Ask: "Would a staff engineer approve this?"
+
+### Elegance Check
+
+For non-trivial changes, pause and ask "is there a more elegant way?" If a fix feels hacky: "Knowing everything I know now, implement the elegant solution." Skip for simple, obvious fixes.
+
+### Autonomous Bug Fixing
+
+When given a bug report: just fix it. Point at logs, errors, failing tests — then resolve them without asking for hand-holding. Go fix failing CI without being told how.
+
+## Task Management
+
+1. **Plan First**: Write plan to `tasks/todo.md` with checkable items before starting implementation.
+2. **Verify Plan**: Check in with the user before starting if the scope is large.
+3. **Track Progress**: Mark items complete as you go using `TodoWrite`.
+4. **Explain Changes**: Provide a high-level summary at each significant step.
+5. **Capture Lessons**: Update `tasks/lessons.md` after any user correction.
+
+## Core Principles
+
+- **Simplicity First**: Make every change as simple as possible. Minimal code impact.
+- **No Laziness**: Find root causes. No temporary fixes. Senior developer standards.
+- **Minimal Impact**: Changes should only touch what's necessary.
+
 ## Adding a New Endpoint
 
 1. Add request/response model classes in the appropriate `src/03 - Models/` module.
